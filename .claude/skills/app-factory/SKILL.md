@@ -34,6 +34,7 @@ Nếu việc chủ yếu là UI/frontend, dùng skill riêng `appweb-frontend` �
 - In ấn (hóa đơn nhiệt/phiếu A4-A5/tem): `references/print-contract.md`.
 - Thông báo/Zalo Business/nhắc hạn/gia hạn: `references/notify-contract.md`.
 - Lớp đẳng cấp (tốc độ cảm nhận/phím tắt/autosave/offline/onboarding/báo cáo so kỳ/bảo mật nhìn thấy): `references/polish-contract.md` — soi ở bước verify cuối.
+- **Backend/server pattern cho 16 nghiệp vụ bắt buộc** (middleware chain, scopeWhere, audit impl, cấp mã atomic, webhook idempotent, notify pipeline + cron, R2 quyền ảnh, AI tool-calling, offline sync, optimistic lock, backup): `references/backend-contract.md` — đọc ở PHA 3 và PHA 5.
 Các file này cùng `templates/frontend-kit/` là "screen contract": nếu BRD hoặc code thiếu mục áp dụng thì chưa qua cổng UI.
 
 ---
@@ -115,6 +116,7 @@ Bắt buộc phải tạo hoặc viết lại tài liệu `<App>/docs/BRD.md` (�
 ## PHA 3 — THIẾT KẾ KỸ THUẬT CHI TIẾT
 - **Data Model**: Thiết kế cấu trúc các bảng SQL tương thích với các thực thể trong BRD. Xác định rõ khóa ngoại, ràng buộc UNIQUE bảo vệ trùng lặp (ví dụ: `payment_webhooks.event_id`).
 - **API Spec**: Tài liệu hóa các endpoint RESTful và payloads tương ứng. Đảm bảo phân quyền chi tiết tới từng API endpoint dựa trên ma trận quyền ở BRD.
+- **Server patterns theo `references/backend-contract.md`**: kê đủ checklist PHA 3 cuối file đó — bảng hạ tầng (audit_logs, counters, files, notifications, message_log, ai_logs, payment_webhooks), middleware chain + helper scopeWhere/audit, 3 cron (nhắc hạn/báo cáo/backup), danh sách AI tool phủ ≥80% nghiệp vụ, /api/sync nếu có POS.
 - **UI Component Architecture**: Lên kế hoạch sử dụng các components của shadcn/ui. Đảm bảo thiết kế riêng biệt cho Mobile (BottomNav có nút FAB `h-14 w-14` nhô cao ở chính giữa thanh nav) và Desktop (Sidebar thu gọn được). Thiết kế phải map từng màn hình vào contract trong `references/`: bảng theo `data-table-contract.md`, form theo `form-workflow-contract.md`, mobile/PWA theo `mobile-pwa-contract.md`, màn lõi theo `screen-catalog-contract.md`.
 - **Preset ngành — KHÔNG đoán màu/logo/tab**: tra entry ngành trong `appweb-frontend/references/industry-design-registry.md` (+ file `industries-*.md`) → chốt primary/secondary/accent, logo recipe, 4 tab BottomNav + FAB, 4 dashboard card, thuật ngữ. Ngành chưa có entry → derive theo registry §5 và ghi sổ TRƯỚC khi thiết kế. Trình tự lắp UI khi sang PHA 5 theo `appweb-frontend/references/ui-build-steps.md` (căn lề, lưới, thứ tự màn, 7 trạng thái).
 - **Việc ĐƯỢC LÀM**:
@@ -144,6 +146,7 @@ Bắt buộc phải tạo hoặc viết lại tài liệu `<App>/docs/BRD.md` (�
 - Đúng stack: shadcn/ui (lấy qua `npx shadcn add`, KHÔNG tự dựng lại) + TanStack Table + RHF/Zod + Recharts.
 - Đủ rule UI SẮT: desktop/mobile tách biệt (BottomNav+FAB, form full-screen mobile, bảng→card mobile), Ctrl+K, dark mode 3 chế độ, skeleton, empty-state 3 trạng thái, xóa confirm+undo, lỗi tiếng Việt, format qua `shared/format.ts`, lazy-load lib nặng.
 - Đủ **Frontend contracts** trong `references/`: DataTable có selection rail/checkbox, cột dữ liệu 1 STT, cột dữ liệu 2 ảnh/admin chụp-tải ảnh, bulk action, inline workflow; form có link-field kiểu ERPNext và nút bước tiếp theo; mobile có BottomNav+FAB+PWA install/update; màn lõi đúng catalog.
+- Backend build đúng pattern `references/backend-contract.md`: mọi input qua Zod, error format chuẩn 1 kiểu, scope qua helper, audit cùng transaction, cấp mã qua counters atomic, webhook idempotent, adapter notify chung.
 - Permission enforce **ở SERVER** (không chỉ ẩn nút). Bản ghi nhạy cảm/cư dân: bất biến "không xóa cứng".
 - Commit nhỏ theo Conventional Commits trên nhánh. **KHÔNG commit thẳng `main`.**
 - **Việc ĐƯỢC LÀM**:
@@ -165,7 +168,9 @@ Bắt buộc phải tạo hoặc viết lại tài liệu `<App>/docs/BRD.md` (�
   - [ ] Test quyền truy cập trực tiếp bằng các tool gọi REST API.
 - **Việc CẤM LÀM**:
   - [ ] CẤM mở PR hoặc deploy nếu `npm run verify` báo đỏ bất kỳ cổng bắt buộc nào.
-- **Cổng 6**: Verify xanh + QA phân quyền đạt. Đỏ = quay lại pha 5, KHÔNG mở PR.
+- **Đối chiếu 16 nghiệp vụ bắt buộc** (danh sách ở PHA 2): rà từng mục áp dụng với app này — mục nào có nghiệp vụ mà thiếu là chưa qua cổng; chạy checklist cuối `references/polish-contract.md` và checklist PHA 3 của `references/backend-contract.md`.
+- **Bằng chứng UI**: chụp screenshot từng màn chính ở 390/412/768/1280 (theo luật tách desktop/mobile + autofix của `frontend-360-contract.md`) đính vào PR.
+- **Cổng 6**: Verify xanh + QA phân quyền đạt + đối chiếu 16 mục đủ + có bộ screenshot breakpoint. Đỏ/thiếu = quay lại pha 5, KHÔNG mở PR.
 
 ## PHA 7 — DOCS + PR/RELEASE
 - Cập nhật **cùng lượt**: `AI_PROJECT_CONTEXT.md` + `PROJECT_STRUCTURE.md` + `changelog.md` của app. Tài nguyên mới (D1/R2/secret) → `.env.local` + note, KHÔNG file công khai.
@@ -212,6 +217,7 @@ Bắt buộc phải tạo hoặc viết lại tài liệu `<App>/docs/BRD.md` (�
    - [ ] Code frontend: Thiết kế AppShell desktop (sidebar thu gọn) & BottomNav mobile có nút FAB nhô cao `h-14 w-14` nằm chính tâm (sử dụng margin âm `-mt-8` và bọc 2 bên bằng flex-1).
    - [ ] Code các trang chính (Login, Dashboard, Data table, FormDrawer full-screen mobile/right drawer desktop, Settings).
    - [ ] Sử dụng skeleton loader thay thế cho spinner tròn khi tải trang.
+   - [ ] Viết seed script dữ liệu mẫu đúng ngành (bản ghi đánh dấu `is_demo`, tạo/xóa 1 nút theo `polish-contract.md`).
 6. **Verify & QA**:
    - [ ] Chạy `npm run verify` kiểm tra cục bộ (Typecheck, Build, Secret-scan, Dep-audit).
    - [ ] Thực hiện test thực tế trên trình duyệt bằng tài khoản phân quyền thấp để đảm bảo bị chặn đúng ở cả UI và API.
