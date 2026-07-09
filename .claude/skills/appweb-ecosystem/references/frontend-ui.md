@@ -46,6 +46,7 @@
 - **media-capture-contract.md** — ảnh chụp mọi điểm nghiệp vụ (sản phẩm, chân dung hồ sơ, bằng chứng chứng từ, proof-of-delivery, trước/sau, tình trạng tiếp nhận, sự cố, selfie chấm công), chữ ký tay, sinh QR (VietQR thanh toán, check-in, QR trên phiếu in, chia sẻ, truy xuất), OCR & parse tập tin gợi ý điền (CCCD/hóa đơn/danh thiếp/bảng kê/text Zalo).
 - **print-contract.md** — in ấn: hóa đơn nhiệt 58/80mm, phiếu A4/A5 (chữ ký + số chứng từ + QR + tiền bằng chữ), tem mã vạch in hàng loạt, print CSS + Settings in.
 - **notify-contract.md** — thông báo đa kênh: in-app bell, Web Push, cổng nối Zalo Business (OA/ZNS) bắt buộc, SMS/email; nhắc T-7/T-3/T-1, template biến + log gửi + opt-out; chu kỳ–hạn–gia hạn 1 chạm.
+- **polish-contract.md** — lớp đẳng cấp: <100ms/virtualize/prefetch, micro-interaction + beep/rung quét mã, phím tắt + Ctrl+K hành động, autosave draft + chống sửa đè, hàng đợi offline (POS offline), setup wizard + demo data 1 nút, KPI so kỳ + drill-down + báo cáo tự động qua Zalo, che số nhạy cảm + quản lý phiên + 2FA; có checklist verify riêng.
 
 ## Nguồn thẩm quyền
 - `C:\AppWeb\.claude\skills\appweb-frontend\SKILL.md` (+ `references\shell-mobile-pwa.md`, `frontend-retrofit-playbook.md`).

@@ -9,6 +9,9 @@
 - Làm mobile shell, PWA, bottom nav, install/update banner: đọc thêm `mobile-pwa-contract.md`.
 - Làm Login, Landing, Dashboard, Settings, Nhập liệu, Đặt hàng/POS, Inventory, Kanban/Pipeline, AI, layout 3 cột: đọc thêm `screen-catalog-contract.md`.
 - Làm chụp ảnh, file đính kèm, chữ ký tay, sinh mã QR/VietQR: đọc thêm `media-capture-contract.md`.
+- Làm in ấn (hóa đơn nhiệt, phiếu, tem): đọc thêm `print-contract.md`.
+- Làm thông báo, Zalo, nhắc hạn, gia hạn: đọc thêm `notify-contract.md`.
+- Hoàn thiện cảm giác xịn trước khi bàn giao (tốc độ, phím tắt, autosave, offline, onboarding, báo cáo so kỳ): đọc thêm `polish-contract.md` ở bước verify cuối.
 - Làm app mới: đọc đủ các file reference màn hình này trước khi viết BRD màn hình.
 
 ## Nguyên tắc 360 độ

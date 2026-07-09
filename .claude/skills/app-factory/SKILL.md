@@ -33,6 +33,7 @@ Nếu việc chủ yếu là UI/frontend, dùng skill riêng `appweb-frontend` �
 - Ảnh chụp/đính kèm/chữ ký/QR sinh mã/OCR-parse gợi ý điền: `references/media-capture-contract.md`.
 - In ấn (hóa đơn nhiệt/phiếu A4-A5/tem): `references/print-contract.md`.
 - Thông báo/Zalo Business/nhắc hạn/gia hạn: `references/notify-contract.md`.
+- Lớp đẳng cấp (tốc độ cảm nhận/phím tắt/autosave/offline/onboarding/báo cáo so kỳ/bảo mật nhìn thấy): `references/polish-contract.md` — soi ở bước verify cuối.
 Các file này cùng `templates/frontend-kit/` là "screen contract": nếu BRD hoặc code thiếu mục áp dụng thì chưa qua cổng UI.
 
 ---
@@ -82,6 +83,7 @@ Bắt buộc phải tạo hoặc viết lại tài liệu `<App>/docs/BRD.md` (�
     13. **Mã sinh tự động MỌI loại** (mã KH/SP/đơn/phiếu/nhân viên/hợp đồng): ô mã tự điền sẵn — người dùng không phải nghĩ mã; chứng từ cấp số lúc lưu, hủy giữ số; server cấp số duy nhất — spec ở `references/screen-catalog-contract.md` mục Mã & đánh số.
     14. **Calendar view** Ngày/Tuần/Tháng, desktop kéo-thả dời hẹn, khi app có lịch/phòng/ca — spec ở `references/screen-catalog-contract.md` mục Calendar.
     15. **Tiện VN + niềm tin dữ liệu**: SĐT bấm gọi + chat Zalo, địa chỉ 2 cấp mới + mở Maps, tìm không dấu; nút xuất TOÀN BỘ dữ liệu trong Settings; [TÍCH HỢP] đối soát ngân hàng tự động khớp VietQR; biểu đồ thống nhất theo token — spec ở `references/screen-catalog-contract.md` mục Tiện ích VN.
+    16. **Lớp đẳng cấp (polish)**: phản hồi <100ms + virtualize + prefetch; micro-interaction có chủ đích + beep/rung khi quét; phím tắt toàn app + Ctrl+K hành động; autosave draft form + chống sửa đè nhau; hàng đợi offline (POS bán được khi mất mạng); setup wizard lần đầu + dữ liệu mẫu 1 nút tạo/xóa; KPI so sánh kỳ + drill-down 100% + báo cáo tự động gửi chủ qua Zalo; che số nhạy cảm + quản lý phiên + 2FA owner — spec + checklist verify ở `references/polish-contract.md`.
 *   **Nguyên tắc "Giao diện thật, không placeholder" (No UI Placeholders)**:
     *   Tất cả các đặc tả màn hình (MVP Screens) phải mô tả chi tiết 100% các component được sử dụng, các trạng thái rỗng (empty state 3 trạng thái), skeleton loader khớp cấu trúc dữ liệu, các nút bấm inline action, các popup confirm, thông báo lỗi bằng tiếng Việt. Không dùng các cụm từ "sau này sẽ cập nhật", "hình ảnh tượng trưng", hoặc "dùng dữ liệu giả".
 
