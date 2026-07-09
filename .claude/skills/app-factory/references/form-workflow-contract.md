@@ -42,6 +42,35 @@ Desktop `sm:` trở lên:
 - Field bắt buộc có dấu `*` hoặc text rõ, nhưng không làm UI rối.
 - Error hiển thị dưới field bằng tiếng Việt.
 
+## Bắt buộc điền & validate — BRD phải kê rõ từng field, không để dev tự đoán
+
+**BRD mỗi form kèm bảng field**: tên field · bắt buộc/tùy chọn · kiểu · rule validate · câu báo lỗi tiếng Việt. Thiếu bảng này = BRD chưa qua cổng 2.
+
+Chọn field bắt buộc theo nguyên tắc: **chỉ bắt buộc thứ mà nghiệp vụ KHÔNG CHẠY ĐƯỢC nếu thiếu** (tên khách, số tiền, ngày chứng từ) — còn lại để tùy chọn. Form dài toàn dấu sao đỏ là người dùng bỏ form; muốn dữ liệu giàu thì dùng lớp tự động điền + nhắc bổ sung sau, không ép lúc tạo.
+
+Hiển thị & thời điểm validate:
+
+- Field bắt buộc: `*` đỏ cạnh label (đã chuẩn). Field hay bị hiểu nhầm là bắt buộc thì ghi chú "(không bắt buộc)".
+- **Validate on-blur + on-submit** — KHÔNG đỏ lòe ngay từ ký tự đầu tiên khi người ta chưa gõ xong; đang sửa lại field lỗi thì lỗi tắt ngay khi hợp lệ.
+- Lỗi hiển thị theo mục "Toast & báo lỗi" của `frontend-360-contract.md`: inline đỏ dưới field, submit thì scroll + focus field lỗi đầu, đếm tổng ở nút.
+- **Check trùng on-blur** với khóa tự nhiên (SĐT/mã/email): cảnh báo vàng kèm link mở bản ghi trùng — chặn hay cho phép là rule nghiệp vụ ghi trong BRD.
+
+Bộ validate chuẩn VN — dùng chung MỘT chỗ (`shared/validation.ts`), cấm mỗi form tự viết regex:
+
+| Loại | Rule chuẩn | Câu báo lỗi mẫu |
+|---|---|---|
+| SĐT VN | 10 số, đầu 0, đầu số 03/05/07/08/09; tự normalize (+84→0, bỏ khoảng trắng/chấm) | "SĐT phải 10 số, bắt đầu 03/05/07/08/09" |
+| Email | chuẩn email, lowercase hóa | "Email chưa đúng định dạng" |
+| CCCD | 12 chữ số | "CCCD phải đủ 12 số" |
+| Mã số thuế | 10 hoặc 13 số (10-3) | "MST phải 10 hoặc 13 số" |
+| Tiền | số nguyên ≥ 0 (hoặc > 0 theo nghiệp vụ), có phân cách khi gõ | "Số tiền phải lớn hơn 0" |
+| Ngày | giới hạn theo nghiệp vụ (ngày sinh không tương lai, ngày hẹn không quá khứ) | "Ngày hẹn không thể ở quá khứ" |
+| Tên người/đơn vị | trim, gộp khoảng trắng thừa, viết hoa chữ cái đầu từng từ | — (normalize im lặng) |
+| Số lượng/tồn | ≥ 0, cảnh báo khi xuất vượt tồn | "Xuất 15 nhưng tồn chỉ còn 8" |
+
+- **Zod 2 phía dùng CHUNG một schema** (file share giữa frontend/worker): client validate để UX nhanh, **server validate là chốt** (backend-contract) — hai bên lệch nhau là bug.
+- Normalize chạy TRƯỚC validate (trim/chuẩn hóa SĐT xong mới check) và trước khi lưu — DB không chứa "  Nguyễn   văn a ".
+
 ## Trường liên kết kiểu ERPNext/Frappe
 
 Áp dụng cho field liên kết record khác: khách hàng, nhà cung cấp, phòng, sản phẩm, nhân sự, dịch vụ, hợp đồng, khu vực, người phụ trách.

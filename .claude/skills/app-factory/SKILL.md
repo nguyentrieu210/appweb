@@ -34,7 +34,9 @@ Nếu việc chủ yếu là UI/frontend, dùng skill riêng `appweb-frontend` �
 - In ấn (hóa đơn nhiệt/phiếu A4-A5/tem): `references/print-contract.md`.
 - Thông báo/Zalo Business/nhắc hạn/gia hạn: `references/notify-contract.md`.
 - Lớp đẳng cấp (tốc độ cảm nhận/phím tắt/autosave/offline/onboarding/báo cáo so kỳ/bảo mật nhìn thấy): `references/polish-contract.md` — soi ở bước verify cuối.
-- **Backend/server pattern cho 16 nghiệp vụ bắt buộc** (middleware chain, scopeWhere, audit impl, cấp mã atomic, webhook idempotent, notify pipeline + cron, R2 quyền ảnh, AI tool-calling, offline sync, optimistic lock, backup): `references/backend-contract.md` — đọc ở PHA 3 và PHA 5.
+- **Backend/server pattern cho các nghiệp vụ bắt buộc** (middleware chain, scopeWhere, audit impl, cấp mã atomic, webhook idempotent, notify pipeline + cron, R2 quyền ảnh, AI tool-calling, offline sync, optimistic lock, backup): `references/backend-contract.md` — đọc ở PHA 3 và PHA 5.
+- **Sổ trường dữ liệu (Field Ledger)** — mỗi bảng 1 ledger, mỗi trường 1 dòng đủ 9 cột (D1/Zod/UI control/validate/autofill/quyền), PHA 5 dịch máy móc thành code, AI nào đọc cũng code được: `references/field-ledger.md` — artifact BẮT BUỘC của PHA 3.
+- **58 chi tiết thuận tiện người vận hành** (nhập nhanh, tìm 4 số cuối SĐT, dòng tổng ghim, queue duyệt, Settings tự chỉnh ngưỡng, gộp khách trùng, nút ? hướng dẫn 30s...): `references/operator-convenience.md` — rà ở PHA 5, PR ghi x/58.
 Các file này cùng `templates/frontend-kit/` là "screen contract": nếu BRD hoặc code thiếu mục áp dụng thì chưa qua cổng UI.
 
 ---
@@ -77,7 +79,7 @@ Bắt buộc phải tạo hoặc viết lại tài liệu `<App>/docs/BRD.md` (�
     6.  **Mã vạch cho hàng hóa – tồn kho**: app có sản phẩm/tồn kho bắt buộc có trường barcode + quét mã (súng quét & camera, cả QR lẫn 1D) ở nhập/xuất/kiểm kê/POS — spec chi tiết ở `references/screen-catalog-contract.md` mục Inventory.
     7.  **Kanban/Pipeline**: dữ liệu chảy theo giai đoạn (khách hàng/lead, công đoạn sản xuất, đơn hàng, việc giao nhân viên) bắt buộc có view kanban kéo-thả song song với bảng — spec ở `references/screen-catalog-contract.md` mục Kanban/Pipeline.
     8.  **Tích hợp AI**: mỗi app tối thiểu 1 điểm AI hữu dụng thật (hỏi đáp dữ liệu / soạn thảo / gợi ý); trợ lý hỏi đáp PHẢI query database thật để trả lời và đúng phân quyền người hỏi (tool-calling theo session, hoặc SQL read-only + scope server tự chèn); output AI ghi/gửi luôn là bản nháp người duyệt — spec ở `references/screen-catalog-contract.md` mục Tích hợp AI.
-    9.  **Layout 3 cột (list–detail–context)** cho các trang xử lý hàng đợi (duyệt, hội thoại/CSKH, giao việc, đối soát) — spec ở `references/screen-catalog-contract.md` mục Layout 3 cột.
+    9.  **Layout 3 cột kiểu Codex (list–detail–context) — 100% màn hình BẢNG desktop, không ngoại lệ**: bấm dòng → bảng co cột trái + chi tiết cột giữa + ngữ cảnh/AI cột phải; hàng đợi duyệt/CSKH/đối soát xử lý xong tự nhảy bản ghi kế — spec ở `references/screen-catalog-contract.md` mục Layout 3 cột.
     10. **Ảnh chụp – chữ ký – QR sinh mã**: rà bảng điểm-chụp-bắt-buộc (ảnh sản phẩm, chân dung nhân sự/hồ sơ người, ảnh bằng chứng gắn chứng từ thu-chi/nhập-xuất, proof-of-delivery, trước/sau dịch vụ, tình trạng tiếp nhận, sự cố, selfie chấm công); chữ ký tay cho bàn giao/nhận tiền; VietQR khi có thu tiền + QR trên mọi phiếu in; **OCR & parse tập tin gợi ý điền** (CCCD, hóa đơn giấy, danh thiếp, bảng kê NCC, text dán từ Zalo → prefill bản nháp) — spec chi tiết ở `references/media-capture-contract.md`.
     11. **In ấn**: hóa đơn máy in nhiệt 58/80mm (POS bắt buộc, in tự động sau thanh toán), phiếu A4/A5 có khu chữ ký + số chứng từ + QR + tiền bằng chữ, tem mã vạch in hàng loạt — spec ở `references/print-contract.md`.
     12. **Nhắc & nhắn khách đa kênh**: in-app + Web Push + **cổng nối Zalo Business (OA/ZNS) BẮT BUỘC có ở mọi app** (Settings kết nối, adapter chung, chưa nối vẫn chạy) + SMS/email tùy chọn; nhắc T-7/T-3/T-1 hết hạn, nhắc lịch hẹn, nhắc nợ; chu kỳ–hạn–**gia hạn 1 chạm** — spec ở `references/notify-contract.md`.
@@ -126,7 +128,8 @@ Bắt buộc phải tạo hoặc viết lại tài liệu `<App>/docs/BRD.md` (�
 - **Việc CẤM LÀM**:
   - [ ] CẤM chạy scaffold hoặc thực thi database migration.
   - [ ] CẤM viết bất kỳ dòng code React/Hono/Frappe nào.
-- **Cổng 3**: Xác định rõ ràng các bảng cần tạo, các trường, các API route và logic kiểm tra quyền ở server trước khi gõ dòng code đầu tiên.
+- **Sổ trường dữ liệu**: lập Field Ledger cho MỌI bảng theo `references/field-ledger.md` (mỗi trường 1 dòng đủ 9 cột + state machine cho bảng có status) — đây là artifact chính của pha này; PHA 5 chỉ được code đúng theo ledger.
+- **Cổng 3**: Field Ledger đủ mọi bảng + các API route + logic kiểm tra quyền ở server xác định rõ trước khi gõ dòng code đầu tiên.
 
 ## PHA 4 — SCAFFOLD (app mới) / chuẩn bị nhánh (app cũ)
 - **App mới — 1 lệnh sinh khung:** `mkdir <App> && cd <App> && node ../templates/scaffold.mjs <slug-kebab> "<Tên App>"` → ra cấu trúc chuẩn (`src/frontend/` + `src/worker/` Hono `/api/health` thật, wrangler 2-DB, tsconfig, vite, migrations, docs stub) **kèm sẵn cổng chặn** (verify.mjs + CI + .gitignore). Rồi: `npm install` → `npx shadcn init` → `wrangler d1 create <slug>-platform/-customer` điền `database_id`. Chi tiết: xem `scaffold-checklist.md` (cùng thư mục skill này). **App mẫu KIẾN TRÚC để soi code thật:** tra mục "App mẫu" trong `appweb-ecosystem/references/app-inventory.md` — đó là nơi DUY NHẤT ghi tên app mẫu hiện hành (ảnh chụp 2026-07: `KeToan`; crudFactory lấy từ `QuanLyLuuTru`). **LƯU Ý:** dù soi app mẫu nào, phần cổng chặn (verify/CI) luôn lấy từ `templates/` (scaffold.mjs đã kèm sẵn) — app mẫu có thể thiếu gate, đừng copy nguyên trạng thái thiếu.

@@ -292,9 +292,9 @@ Hai chỉ tiêu cứng, BRD phải kê bảng chứng minh:
 - Dữ liệu AI đọc luôn đúng phân quyền người dùng đang hỏi (như mục 1); AI không thấy gì mà người đó không thấy.
 - UI: entry point thống nhất — nút AI ở header (cạnh Ctrl+K) + panel ngữ cảnh ở cột phải layout 3 cột; điểm nhúng trong form/bảng theo đúng 2 danh mục trên, không rải nút AI lung tung mỗi màn một kiểu.
 
-## Layout 3 cột kiểu Codex (list – detail – context) — MẶC ĐỊNH ~80% màn hình desktop
+## Layout 3 cột kiểu Codex (list – detail – context) — 100% màn hình BẢNG trên desktop
 
-- **Luật mặc định**: mọi màn hình nghiệp vụ chính trên desktop dùng 3 cột — danh sách khách, sản phẩm, đơn hàng, phiếu thu/chi, hợp đồng, học viên/hội viên, tồn kho, công việc, ticket/hội thoại, hàng đợi duyệt, deal pipeline… Chỉ nhóm sau ĐƯỢC MIỄN (~20%, BRD phải nêu tên + lý do): Dashboard (grid số liệu), POS (2 vùng món–giỏ), Kanban (bảng cột riêng), Calendar (toàn màn), Settings (2 cột), Login/Landing, trang in.
+- **Luật cứng**: **MỌI màn hình bảng/danh sách dữ liệu trên desktop dùng 3 cột, không ngoại lệ** — khách, sản phẩm, đơn hàng, phiếu thu/chi, hợp đồng, học viên/hội viên, tồn kho, công việc, ticket/hội thoại, hàng đợi duyệt, deal, audit log… Cứ là bảng thì bấm dòng phải ra 3 cột. Chỉ các màn KHÔNG PHẢI BẢNG mới đứng ngoài: Dashboard (grid số liệu), POS (2 vùng món–giỏ), Kanban (view cột riêng — nhưng bấm thẻ mở panel chi tiết phải), Calendar (toàn màn), Settings, Login/Landing, trang in.
 - **Cách chạy với bảng CRUD** (kết hợp Data Table Contract): chưa chọn dòng → bảng full-width bình thường; **bấm 1 dòng → bảng co thành cột trái** (giữ các cột chính), **chi tiết mở ở cột giữa**, **ngữ cảnh + hành động ở cột phải** — xem chi tiết KHÔNG rời trang, không drawer che bảng. FormDrawer chỉ còn dùng cho TẠO MỚI / SỬA. Nút đóng (Esc) trả bảng về full-width.
 - Cấu trúc: **trái** = danh sách hẹp (~280–360px) có tìm/lọc + trạng thái, chuyển bằng phím ↑↓; **giữa** = chi tiết bản ghi (thông tin, timeline, nội dung); **phải** (~280–320px) = ngữ cảnh & hành động: thông tin liên quan, audit trail, nút bước-tiếp-theo theo trạng thái, **panel trợ lý AI** (đúng chuẩn Tích hợp AI).
 - Responsive: ≥1280px đủ 3 cột; 1024–1279px → cột phải thu thành drawer bật từ cạnh; <768px → 3 màn stack tiến/lùi theo luật tách desktop/mobile của `frontend-360-contract.md`.

@@ -27,6 +27,38 @@
 9. Text trong nút/card/badge không được tràn. Trên mobile, ẩn bớt chữ phụ bằng `hidden sm:inline`, không để nút xuống nhiều dòng lộn xộn.
 10. App vận hành nội bộ phải ưu tiên tốc độ thao tác, đọc nhanh, mật độ hợp lý. Không dùng layout marketing trong dashboard.
 
+## Toast & báo lỗi — nói rõ CHUYỆN GÌ và LÀM GÌ TIẾP
+
+Chọn đúng kênh theo tình huống — dùng sai kênh là hỏng trải nghiệm (toast cho lỗi form, banner cho lỗi nhẹ... đều sai):
+
+| Tình huống | Kênh bắt buộc |
+|---|---|
+| Thành công thao tác nhẹ | Toast ngắn 2–3s ("Đã lưu khách hàng") |
+| Thành công có việc tiếp theo | Toast + nút hành động: `Xem`, `Hoàn tác`, `In phiếu` |
+| Lỗi validate form | **Inline đỏ dưới TỪNG field** + tự scroll tới field lỗi đầu tiên + focus vào đó + đếm tổng ở nút submit ("3 trường chưa hợp lệ"). KHÔNG bắn toast từng lỗi field |
+| Server từ chối lúc submit (409/422/500) | Toast lỗi + form GIỮ NGUYÊN dữ liệu + nút `Thử lại` |
+| Lỗi tải trang/khối dữ liệu | Error state ngay trong khối (câu tiếng Việt + nút `Thử lại`) — không toast |
+| Mất mạng | Banner offline cố định + hàng đợi đồng bộ (polish-contract) — KHÔNG toast lặp mỗi request fail |
+| Hết phiên đăng nhập | Toast "Phiên đã hết hạn, đăng nhập lại nhé" TRƯỚC khi chuyển /login; draft form giữ nguyên |
+| Không có quyền | Empty-state không-quyền (cả trang) hoặc toast "Bạn không có quyền làm việc này" (1 thao tác) |
+| Crash bất ngờ | Error boundary THEO KHU VỰC: khối lỗi "Có lỗi xảy ra" + nút `Tải lại` — không trắng cả trang; tự gửi log về server |
+
+Nội dung lỗi chuẩn — công thức **1 dòng CHUYỆN GÌ (tiếng người thường) + 1 dòng LÀM GÌ TIẾP**; map code→câu tập trung một chỗ (`shared/errors.ts`), không dịch rải rác:
+
+- Sai: `Request failed with status 409`, `VALIDATION_ERROR`, `Đã có lỗi xảy ra` (chung chung vô dụng).
+- Đúng: "SĐT 0901 234 567 đã có ở khách **Nguyễn Văn A** — mở khách đó hoặc dùng số khác." (kèm link mở luôn)
+- Đúng: "Không lưu được vì mất mạng — bản nháp đã giữ, sẽ tự gửi khi có mạng."
+- Đúng: "Không xóa được dịch vụ này vì còn 3 lịch hẹn đang dùng — hủy các lịch đó trước."
+
+Quy tắc vận hành toast:
+
+- Vị trí cố định MỘT chỗ toàn app: desktop góc phải-dưới; mobile trượt từ đỉnh (dưới topbar, không che BottomNav/FAB).
+- Lỗi đứng 5–7s + nút đóng; success 2–3s tự tắt; toast có nút `Hoàn tác/Thử lại` phải bấm được bằng bàn phím.
+- **Dedupe**: cùng một lỗi bắn liên tiếp → gộp 1 toast (đếm ×N), tối đa 3 toast cùng lúc — không xếp chồng che màn hình.
+- Toast không chứa nội dung dài: quá 2 dòng → chuyển dialog hoặc khối lỗi trong trang.
+- Lỗi 500/bất ngờ: toast kèm **mã tra cứu ngắn copy được** ("Mã lỗi #A1B2") — server log đầy đủ theo mã đó để support tra ngược; người dùng không bao giờ thấy stack/SQL.
+- Nút submit sau khi bấm: loading → thành công đổi thoáng qua "Đã lưu ✓" — người dùng không phải đoán.
+
 ## Tách desktop ↔ mobile — LUẬT CỨNG, KHÔNG THƯƠNG LƯỢNG
 
 Hai giao diện là HAI BẢN RIÊNG RẼ, không dùng chung phần render:
