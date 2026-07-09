@@ -24,7 +24,7 @@ fix: FAB bottom nav lệch tâm khi số tab 2 bên khác nhau
 ## 3. Pull Request — CI là cổng cứng
 
 - Mở PR vào `main`. Mô tả PR dán **Definition of Done** (`docs/DEFINITION_OF_DONE.md`) và tick từng mục.
-- **CI (`.github/workflows/ci.yml`) phải XANH mới merge.** Bật Branch protection cho `main`: *Settings → Branches → Require status checks → `ci`* + *Require a pull request before merging*.
+- **CI (`.github/workflows/ci.yml`) phải XANH mới merge.** Bật Branch protection cho `main`: *Settings → Branches → Require status checks → `verify`* (tên JOB trong ci.yml, KHÔNG phải tên workflow `ci`) + *Require a pull request before merging*.
 - Solo/ít người: vẫn mở PR (tự review theo DoD) — PR + CI là bản ghi "đã kiểm", không phải thủ tục thừa. Merge kiểu **squash** để `main` gọn.
 - Sửa theo review → push tiếp lên nhánh, CI chạy lại. Chỉ merge khi xanh.
 

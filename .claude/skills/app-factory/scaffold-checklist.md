@@ -1,7 +1,7 @@
 # Scaffold checklist — dựng app MỚI trong `C:\AppWeb\<TenApp>\`
 
-> Dùng ở PHA 4 của skill app-factory. Khuôn tham chiếu KIẾN TRÚC: **`CanHoDichVu`**.
-> LƯU Ý: CanHoDichVu là mẫu KIẾN TRÚC (2-DB, Hono, license). Phần **cổng chặn** (verify/CI/deploy) hiện CanHoDichVu CHƯA có — PHẢI copy từ `templates/` (mục 4), đừng copy trạng thái thiếu verify của nó.
+> Dùng ở PHA 4 của skill app-factory. **App mẫu KIẾN TRÚC**: tra mục "App mẫu" trong `appweb-ecosystem/references/app-inventory.md` (nơi DUY NHẤT ghi tên app mẫu hiện hành; ảnh chụp 2026-07: `KeToan`).
+> LƯU Ý: dù soi app mẫu nào, phần **cổng chặn** (verify/CI/deploy) luôn copy từ `templates/` (mục 4) — app mẫu có thể thiếu gate, đừng copy nguyên trạng thái thiếu.
 > Chỉ scaffold SAU khi qua Cổng 3 (đã có data model + route + permission trên giấy).
 
 ## 0. Thư mục khách (rule "mỗi khách 1 thư mục riêng")
@@ -10,11 +10,11 @@
 ## 1. Khung dự án (theo chuẩn app MỚI — RULES.md "Backend + Deploy")
 - 1 package duy nhất: `src/frontend/` (React SPA) + `src/worker/` (Hono). KHÔNG tách `apps/web`+`apps/worker` như app cũ.
 - `package.json` scripts tối thiểu: `dev`, `build` (vite), `check` (tsc app+worker), `verify`, và cho deploy: `deploy:staging` / `deploy:production` / `db:migrate:remote` / `db:backup:remote` (deploy.yml gọi các script này — xem RELEASE_AND_OPS.md mục 1).
-- `wrangler.toml`: `name`, `[assets]` binding `ASSETS` (serve SPA), **2 D1** `[[d1_databases]]` binding `PLATFORM_DB` + `CUSTOMER_DB` (mô hình single-tenant: license/platform tách dữ liệu nghiệp vụ), `[[r2_buckets]]` binding `FILES` (**R2 bật ngay, không comment**). **KHÔNG dùng `[env.*]`** — staging/prod tách bằng file `wrangler.staging.toml` + database_id riêng (mỗi khách 1 instance). Xem `CanHoDichVu/wrangler.toml`.
+- `wrangler.toml`: `name`, `[assets]` binding `ASSETS` (serve SPA), **2 D1** `[[d1_databases]]` binding `PLATFORM_DB` + `CUSTOMER_DB` (mô hình single-tenant: license/platform tách dữ liệu nghiệp vụ), `[[r2_buckets]]` binding `FILES` (**R2 bật ngay, không comment**). **KHÔNG dùng `[env.*]`** — staging/prod tách bằng file `wrangler.staging.toml` + database_id riêng (mỗi khách 1 instance). Xem `wrangler.toml` của app mẫu (2026-07: `KeToan/wrangler.toml`).
 - `vite.config.ts`: React + PWA plugin (KHÔNG `selfDestroying` cho app sẽ deploy), `manualChunks` tách vendor.
 
 ## 2. Backend (src/worker)
-- Hono app + route REST thật (`GET/POST/PUT/DELETE /api/<resource>`), `crudFactory.ts` cho CRUD lặp lại (lấy từ CanHoDichVu).
+- Hono app + route REST thật (`GET/POST/PUT/DELETE /api/<resource>`), `crudFactory.ts` cho CRUD lặp lại (lấy từ app mẫu; 2026-07: `QuanLyLuuTru/src/worker/lib/crudFactory.ts`).
 - Auth (session token) + middleware kiểm permission **server-side** + license check (nếu SaaS đa tổ chức).
 - `audit` (ghi audit_logs) + `errors` (mã lỗi → tiếng Việt) + `storage` (R2 `/api/files`).
 - D1: `migrations/platform/*.sql` + `migrations/customer/*.sql`, áp bằng `wrangler d1 execute <db> --file=...` (script `db:migrate`). Seed role/permission + owner đầu. (Muốn bản-ghi-đã-áp idempotent thì nâng dần sang `wrangler d1 migrations` + `[[migrations]]` — chốt 1 cơ chế, đừng lẫn.)
@@ -38,7 +38,7 @@
 - [ ] `git status` → **KIỂM `.env.local`/`.dev.vars` KHÔNG có trong danh sách sẽ commit** (checkbox riêng, làm trước commit).
 - [ ] `git add -A && git commit -m "chore: scaffold + cổng chặn"`.
 - [ ] `npm run verify` xanh gate bắt buộc (test/lint WARN lúc scaffold là chấp nhận).
-- [ ] Tạo repo GitHub → push → **bật Branch protection `main`: require PR + require status check `ci`** (không bật = CI vô nghĩa).
+- [ ] Tạo repo GitHub → push → **bật Branch protection `main`: require PR + require status check `verify`** (tên JOB trong ci.yml, KHÔNG phải tên workflow `ci`; không bật = CI vô nghĩa).
 - [ ] App dữ liệu khách: có `db:backup:remote` + **đã test restore 1 lần** trước khi deploy production.
 
 ## 5. Tài liệu khởi tạo (theo RULES.md đầu file)

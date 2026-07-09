@@ -1,5 +1,7 @@
-# Inventory 12 app trong `C:\AppWeb\`
+# Inventory app trong `C:\AppWeb\`
 
+> _Cập nhật lần cuối: 2026-07-10._ Đây là **nơi DUY NHẤT** ghi danh sách app + app mẫu — các skill/doc khác chỉ trỏ về đây, không tự liệt kê. **Luật kiểm kê: MỌI thư mục app trong `C:\AppWeb\` phải có 1 dòng ở bảng dưới** (kể cả app rỗng/chưa rõ — ghi rõ là chưa rõ); tạo app mới hoặc xóa app = cập nhật bảng này cùng lượt.
+>
 > Ảnh chụp trạng thái (đối chiếu `<App>/docs/AI_PROJECT_CONTEXT.md` + wrangler.toml). Trạng thái LIVE/đang-build đổi theo thời gian — **xác minh bằng `GET <domain>/api/health` hoặc `wrangler deployments list` khi cần chắc.** Kiến trúc: **new** = single Worker + `src/frontend`+`src/worker` + `wrangler.toml`; **old** = monorepo `apps/web`+`apps/worker` (+ Netlify/Pages).
 
 | App | Là gì | Trạng thái | Kiến trúc |
@@ -11,16 +13,19 @@
 | **QuanLyGym** | Quản lý **1 phòng gym** single-tenant: NV/PT/lễ tân, gói tập, booking PT, thanh toán/công nợ, hoa hồng; member/PT portal | **LIVE — gym.gpcds.site** | new (`gym-prod`); deploy prod 2026-07-05. Nợ: chưa git init, chưa test/lint, owner còn `smoketest_owner`. Nền copy CanHoDichVu (nay đã mất) |
 | **SpaGo** | Sàn **spa/làm đẹp on-demand tại nhà** kiểu Grab: 5 actor, dispatch, lương bậc thang, combo/thẻ tiền/membership, hoa hồng CTV, đánh giá 2 chiều | **LIVE — spa.gpcds.site** | new (`spago-prod`) + **Durable Object `BookingLock`** chống double-booking. 3 shell (Customer/Provider/Admin) + landing + AI Assistant (Workers AI). Verify PASS, 4 WARN |
 | **3B** | Quản lý **nhà trọ** chuyên nghiệp: cổng khách thuê, ghi điện nước, tự lập hóa đơn, báo sự cố (landlord/tenant) | **LIVE — 3b.gpcds.site** | new (`app-3b`); MVP v0.1.0, JWT+SHA-256, mobile BottomNav+FAB |
+| **NgocAnh** | **Điểm danh QR chuỗi trung tâm thể thao** (khách thật): HV quét QR cửa tự check-in (chặn trùng 1 lượt/ngày/bộ môn), form tập thử, xếp hạng chuyên cần, adapter Zalo GMF/ZNS; owner tự thêm cơ sở/bộ môn/QR | **LIVE — ngocanh.gpcds.site** | new (`ngocanh-prod`); bổ sung kiểm kê 2026-07-10 |
+| **GiaoViecPhongKham** | Giao việc **phòng khám Bảo Luân** — Tổng quan trong docs còn trống (placeholder) | **scaffold-only** — mới scaffold, chưa build UI/route | new (`giao-viec-phong-kham-prod`); bổ sung kiểm kê 2026-07-10 |
 | **TuiLy** | Quản lý **quán cà phê/trà sữa**: POS + đặt online, menu/tồn kho nguyên liệu (trừ theo recipe), nhân sự/ca, khuyến mãi, khách thân thiết, báo cáo | **building** — MVP xong local, CHƯA deploy; đích `tuly.gpcds.site` | new (`tuily-prod`); D1 id thật đã điền, R2 `tuily-files`. Còn: db:migrate:remote + deploy + secrets + xác nhận zone (việc USER làm) |
 | **DieuHanh** | App **điều hành nội bộ 1 công ty**: giao việc + thu chi/công nợ, 4 vai trò (không kế toán kép) | **scaffold-only** — code chưa build; nhưng `docs/BRD.md` + `TECHNICAL_DESIGN.md` đã có (BRD 360 xong, chờ Cổng 2). D1 chưa tạo (wrangler còn `REPLACE_ME`) | new (`dieu-hanh-prod`) |
 | **BinhDoan** | "Bình Đoàn" — mục tiêu/nghiệp vụ **chưa viết** (Tổng quan trống) | **scaffold-only** — chưa build UI/route (nhưng node_modules đã cài + D1 đã tạo, wrangler có database_id thật) | new (`binh-doan-prod`) |
 | **HKV** | "HKV" — mục tiêu **chưa viết** (Tổng quan trống) | **scaffold-only** | new (`hkv-prod`). ✅ ĐÃ SỬA 2026-07-09: từng copy trùng route `hkv1.gpcds.site` (domain của QuanLyLuuTru — khách công an thật); đã GỠ khỏi HKV/wrangler.toml để tránh deploy nhầm cướp domain khách. Khi HKV có mục đích thật phải đặt domain RIÊNG. (Khác `hkv.gpcds.site` = do CSDB phục vụ.) |
 | **Tuii** | Không xác định | **rỗng hoàn toàn** — không docs/README/src/wrangler | unknown. Có thể placeholder/gõ nhầm (dễ lẫn Tuii ↔ TuiLy) |
+| **PlatformAdmin** | **Control plane thương mại** của xưởng (tenant/billing/dunning/license, skill saas-platform): Workers for Platforms dispatch namespace, payOS chính + SePay đối soát, pilot = KeToan | **BRD-only** — PHA 2 chờ duyệt Cổng 2 (BRD v0.1, 2026-07-10); chưa scaffold | chưa có code/wrangler; bổ sung kiểm kê 2026-07-10 |
 
 ## Ghi nhớ nhanh
-- **App khách thật đang LIVE** (cẩn trọng tối đa, hỏi trước khi ghi đè): CSDB, QuanLyLuuTru, KeToan (+ các app SaaS đã deploy: QuanLyKho, QuanLyGym, SpaGo, 3B).
+- **App khách thật đang LIVE** (cẩn trọng tối đa, hỏi trước khi ghi đè): CSDB, QuanLyLuuTru, KeToan, NgocAnh (+ các app SaaS đã deploy: QuanLyKho, QuanLyGym, SpaGo, 3B).
 - **App công an / dữ liệu cư dân** (bất biến "không xóa cứng", cấm terminate tự động): **CSDB, QuanLyLuuTru**.
-- **App mẫu new-style để tham chiếu code**: **KeToan** (đầy đủ nhất) hoặc QuanLyLuuTru/SpaGo. **KHÔNG** dùng CanHoDichVu (đã mất).
+- **App mẫu** (new-style, để tham chiếu code — mục này là nguồn DUY NHẤT, các skill trỏ về đây): **KeToan** (đầy đủ nhất; wrangler/gates chuẩn) hoặc QuanLyLuuTru/SpaGo (`crudFactory.ts`: `QuanLyLuuTru/src/worker/lib/crudFactory.ts`). **KHÔNG** dùng CanHoDichVu (đã mất).
 - **Domain zone**: tất cả dưới `*.gpcds.site` (Cloudflare zone `gpcds.site`).
 - Mỗi app 1 git repo riêng; nhiều app chưa `git init` → hỏi user trước khi làm việc phá hủy.
 

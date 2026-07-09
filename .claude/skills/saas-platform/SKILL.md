@@ -29,18 +29,19 @@ Bạn làm tầng **control plane** quản NHIỀU khách (không phải nghiệ
 
 
 
-## PHA 1 — SCOPE & NGHIÊN CỨU (Nghiên cứu diện rộng bằng Web Search & Browser giống Deep Research, không tự bịa)
+## PHA 1 — SCOPE & NGHIÊN CỨU (Nghiên cứu diện rộng kiểu Deep Research, không tự bịa)
+> **Quy ước gọi tên tool (trường tồn):** skill này mô tả **NĂNG LỰC**, không khóa vào tên tool của một agent cụ thể — tên tool đổi theo agent/thời kỳ (Claude Code: WebSearch/WebFetch/Grep/Glob/Read; agent khác: search_web/browser_subagent/grep_search/list_dir/view_file…). Dùng đúng tool tương ứng của agent đang chạy.
 - **Xác định rõ ràng phạm vi**: Chốt xem tính năng đang làm có thuộc về control plane (PlatformAdmin, billing, license, provisioning, tenant lifecycle) hay là nghiệp vụ bên trong tenant app. Nếu thuộc về tenant app -> Bắt buộc dùng `app-factory`, KHÔNG dùng skill này.
 - **Nghiên cứu chuyên sâu trên Web (Domain & Technical Research - BẮT BUỘC)**:
-  - Khi nhận đề bài mới hoặc thêm tính năng lớn, AI **bắt buộc** phải sử dụng các công cụ nghiên cứu diện rộng: `search_web`, `browser_subagent`, `read_url_content`.
+  - Khi nhận đề bài mới hoặc thêm tính năng lớn, AI **bắt buộc** dùng năng lực *tìm kiếm web diện rộng* + *đọc kỹ từng trang nguồn* của agent đang chạy.
   - **Phải tìm kiếm và tham khảo thông tin từ tối thiểu 10 nguồn tài liệu/trang web khác nhau** trên Internet để học hỏi các mô hình SaaS platform, API Gateway, billing engine và các case study bảo mật tương tự.
 - **Khảo sát hệ thống cục bộ (Local System Research)**:
-  - Khi nghiên cứu cấu trúc control plane hiện tại, AI bắt buộc phải chạy các công cụ thực tế như `grep_search`, `list_dir`, và `view_file` để kiểm tra chi tiết cấu trúc thư mục, tệp cấu hình, dependencies, schema dữ liệu và cách hiện thực hóa API/Route hiện tại. Tuyệt đối không được đoán mò hoặc đưa ra giả định chủ quan.
+  - Khi nghiên cứu cấu trúc control plane hiện tại, AI bắt buộc dùng năng lực *liệt kê thư mục / grep nội dung / đọc file* để kiểm tra chi tiết cấu trúc thư mục, tệp cấu hình, dependencies, schema dữ liệu và cách hiện thực hóa API/Route hiện tại. Tuyệt đối không được đoán mò hoặc đưa ra giả định chủ quan.
 - **Việc ĐƯỢC LÀM**:
-  - [ ] Gọi `search_web` hoặc `browser_subagent` để nghiên cứu tài liệu/best practices trên Internet.
-  - [ ] Gọi `list_dir` kiểm tra thư mục Platform.
-  - [ ] Gọi `grep_search` để định vị routes, DDL, config của Platform DB và logic lifecycle.
-  - [ ] Gọi `view_file` đọc code.
+  - [ ] Chạy tool tìm kiếm web / đọc trang để nghiên cứu tài liệu/best practices trên Internet.
+  - [ ] Chạy tool liệt kê thư mục kiểm tra thư mục Platform.
+  - [ ] Chạy tool grep để định vị routes, DDL, config của Platform DB và logic lifecycle.
+  - [ ] Chạy tool đọc file để đọc code.
   - [ ] Trao đổi làm rõ phạm vi control plane (PlatformAdmin, billing, license, provisioning, dunning) vs. tenant app.
 - **Việc CẤM LÀM**:
   - [ ] CẤM tự đoán tên bảng DB, tên middleware hay cấu hình wrangler của Platform.
@@ -135,7 +136,7 @@ Bắt buộc phải tạo hoặc viết tài liệu đặc tả nghiệp vụ `<
    - [ ] Phỏng vấn/chốt rõ phạm vi điều phối của control plane và các bên thứ ba cần tích hợp.
    - [ ] Thống nhất các mốc thời gian dunning, billing cycle và chính sách suspend.
 2. **BRD**:
-   - [ ] Viết tài liệu đặc tả hoặc cập nhật [SAAS_PLATFORM_OPERATIONS.md](file:///C:/AppWeb/docs/SAAS_PLATFORM_OPERATIONS.md).
+   - [ ] Viết tài liệu đặc tả hoặc cập nhật `C:\AppWeb\docs\SAAS_PLATFORM_OPERATIONS.md`.
    - [ ] Định nghĩa chi tiết ma trận phân quyền RBAC cho 5 role cơ bản của Platform.
    - [ ] Định nghĩa máy trạng thái vòng đời của tenant và các sự kiện trigger tương ứng.
 3. **Thiết kế**:
@@ -151,7 +152,7 @@ Bắt buộc phải tạo hoặc viết tài liệu đặc tả nghiệp vụ `<
    - [ ] Viết integration test giả lập các request giả mạo chữ ký HMAC và request replay để xác nhận bị chặn.
    - [ ] Viết test đảm bảo tính idempotent của webhook nhận thanh toán (không xử lý trùng lặp).
 6. **Tài liệu & Release**:
-   - [ ] Cập nhật tài liệu [SAAS_PLATFORM_OPERATIONS.md](file:///C:/AppWeb/docs/SAAS_PLATFORM_OPERATIONS.md) và `changelog.md`.
+   - [ ] Cập nhật tài liệu `C:\AppWeb\docs\SAAS_PLATFORM_OPERATIONS.md` và `changelog.md`.
    - [ ] Deploy lên môi trường Staging và thực hiện smoke test luồng tạo mới tenant/subscription.
 
 ### LUỒNG B: Thêm Tính Năng Control Plane Lớn (e.g. Cổng Thanh Toán Mới)
@@ -203,4 +204,5 @@ Bắt buộc phải tạo hoặc viết tài liệu đặc tả nghiệp vụ `<
 - **Bắt buộc tuân thủ Gated Process (Không tự ý chuyển pha)**: Tuyệt đối không tự ý nhảy sang bước tiếp theo (đặc biệt là scaffold hoặc viết code trong file) khi chưa hoàn thành bước trước và chưa nhận được sự đồng ý rõ ràng từ user trong cuộc hội thoại (bằng chữ "Duyệt", "Đồng ý", "Proceed", hoặc tương đương). Nếu vi phạm, các dòng code tự sinh sẽ bị coi là vô hiệu và phải viết lại.
 - Không mở self-signup/checkout công khai cho app nội bộ/công an (chỉ app "public-saas" bán ngoài mới bật billing self-serve).
 - Nếu skill và file thật lệch → tin file thật (đọc lại RULES.md + SAAS_PLATFORM_OPERATIONS.md), báo user cập nhật.
+- **Tu chính skill này**: theo hiến chương `C:\AppWeb\.claude\skills\CANON.md` — sửa bản chuẩn ở đây trước, chạy `node scripts/check-canon.mjs` để đồng bộ/kiểm con trỏ, rồi commit vào repo canon `C:\AppWeb`.
 

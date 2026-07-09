@@ -2,7 +2,9 @@
 name: app-factory
 description: >-
   Công xưởng tạo app cho C:\AppWeb\. Dùng khi user muốn TẠO APP MỚI hoặc thêm TÍNH NĂNG LỚN
-  cho app hiện có (CSDB, QuanLyNhaTro, CanHoDichVu) — kể cả khi app đó là sản phẩm SaaS bán cho
+  cho app hiện có trong C:\AppWeb (danh sách app hiện hành: skill appweb-ecosystem /
+  references/app-inventory.md — KHÔNG hardcode tên app ở đây vì app đổi theo thời gian) — kể
+  cả khi app đó là sản phẩm SaaS bán cho
   end-user — trên stack React + shadcn/ui + Cloudflare Worker/D1/R2. Skill này ÉP đi đúng quy
   trình công ty công nghệ và frontend screen contracts 360 độ: intake → BRD → thiết kế →
   scaffold → build → verify (cổng chặn) → docs → PR/release. Gọi khi user nói "tạo app", "làm app mới", "app SaaS mới", "thêm
@@ -36,16 +38,17 @@ Các file này cùng `templates/frontend-kit/` là "screen contract": nếu BRD 
 
 
 
-## PHA 1 — INTAKE & NGHIÊN CỨU (Nghiên cứu diện rộng bằng Web Search & Browser giống Deep Research, không tự bịa)
+## PHA 1 — INTAKE & NGHIÊN CỨU (Nghiên cứu diện rộng kiểu Deep Research, không tự bịa)
+> **Quy ước gọi tên tool (trường tồn):** skill này mô tả **NĂNG LỰC**, không khóa vào tên tool của một agent cụ thể — tên tool đổi theo agent/thời kỳ (Claude Code: WebSearch/WebFetch/Grep/Glob/Read; agent khác: search_web/browser_subagent/grep_search/list_dir/view_file…). Dùng đúng tool tương ứng của agent đang chạy.
 - **Nghiên cứu chuyên sâu trên Web (Domain & Technical Research - BẮT BUỘC)**:
-  - Khi nhận đề bài mới hoặc thêm tính năng lớn, AI **bắt buộc** phải sử dụng các công cụ nghiên cứu diện rộng: `search_web`, `browser_subagent`, `read_url_content`.
+  - Khi nhận đề bài mới hoặc thêm tính năng lớn, AI **bắt buộc** dùng năng lực *tìm kiếm web diện rộng* + *đọc kỹ từng trang nguồn* của agent đang chạy.
   - **Phải tìm kiếm và tham khảo thông tin từ tối thiểu 10 nguồn tài liệu/trang web khác nhau** về: Cấu trúc cơ sở dữ liệu tối ưu (best practices), các lỗi thiết kế thường gặp của nghiệp vụ đó, các tiêu chuẩn API RESTful, và trải nghiệm người dùng tối ưu (UX) của các hệ thống POS/SaaS hàng đầu.
 - **Khảo sát mã nguồn cục bộ (Local Codebase Research)**:
-  - Đồng thời sử dụng `grep_search`, `list_dir`, `view_file` để kiểm tra thực tế cấu trúc thư mục, tệp cấu hình, database migrations hiện có của dự án.
+  - Đồng thời dùng năng lực *liệt kê thư mục / grep nội dung / đọc file* để kiểm tra thực tế cấu trúc thư mục, tệp cấu hình, database migrations hiện có của dự án.
 - **Làm rõ yêu cầu**: Trao đổi chi tiết với user cho đến khi làm rõ: vấn đề cốt lõi cần giải quyết là gì, đối tượng sử dụng chính là ai, ngữ cảnh vận hành ra sao và cách họ đang xử lý thủ công hiện tại.
 - **Việc ĐƯỢC LÀM**:
-  - [ ] Gọi `search_web` hoặc `browser_subagent` để nghiên cứu tài liệu/best practices trên Internet.
-  - [ ] Gọi `list_dir`, `grep_search`, `view_file` để khảo sát mã nguồn cục bộ.
+  - [ ] Chạy tool tìm kiếm web / đọc trang để nghiên cứu tài liệu/best practices trên Internet.
+  - [ ] Chạy tool liệt kê thư mục / grep / đọc file để khảo sát mã nguồn cục bộ.
   - [ ] Đặt câu hỏi trong chat để làm rõ yêu cầu.
 - **Việc CẤM LÀM**:
   - [ ] CẤM viết BRD nếu chưa chạy tối thiểu 3 lượt tìm kiếm web và đọc tối thiểu 10 nguồn thông tin khác nhau.
@@ -105,7 +108,7 @@ Bắt buộc phải tạo hoặc viết lại tài liệu `<App>/docs/BRD.md` (�
 - **Cổng 3**: Xác định rõ ràng các bảng cần tạo, các trường, các API route và logic kiểm tra quyền ở server trước khi gõ dòng code đầu tiên.
 
 ## PHA 4 — SCAFFOLD (app mới) / chuẩn bị nhánh (app cũ)
-- **App mới — 1 lệnh sinh khung:** `mkdir <App> && cd <App> && node ../templates/scaffold.mjs <slug-kebab> "<Tên App>"` → ra cấu trúc chuẩn (`src/frontend/` + `src/worker/` Hono `/api/health` thật, wrangler 2-DB, tsconfig, vite, migrations, docs stub) **kèm sẵn cổng chặn** (verify.mjs + CI + .gitignore). Rồi: `npm install` → `npx shadcn init` → `wrangler d1 create <slug>-platform/-customer` điền `database_id`. Chi tiết + khuôn tham chiếu KIẾN TRÚC `CanHoDichVu`: xem `scaffold-checklist.md` (cùng thư mục skill này). **LƯU Ý:** `CanHoDichVu` mới là mẫu *kiến trúc* — nó CHƯA có cổng chặn (`scripts/verify.mjs`, `.github/workflows/`, script `verify`); PHẢI lấy cổng từ `templates/` (scaffold.mjs đã kèm sẵn), đừng copy nguyên trạng-thái-thiếu-verify.
+- **App mới — 1 lệnh sinh khung:** `mkdir <App> && cd <App> && node ../templates/scaffold.mjs <slug-kebab> "<Tên App>"` → ra cấu trúc chuẩn (`src/frontend/` + `src/worker/` Hono `/api/health` thật, wrangler 2-DB, tsconfig, vite, migrations, docs stub) **kèm sẵn cổng chặn** (verify.mjs + CI + .gitignore). Rồi: `npm install` → `npx shadcn init` → `wrangler d1 create <slug>-platform/-customer` điền `database_id`. Chi tiết: xem `scaffold-checklist.md` (cùng thư mục skill này). **App mẫu KIẾN TRÚC để soi code thật:** tra mục "App mẫu" trong `appweb-ecosystem/references/app-inventory.md` — đó là nơi DUY NHẤT ghi tên app mẫu hiện hành (ảnh chụp 2026-07: `KeToan`; crudFactory lấy từ `QuanLyLuuTru`). **LƯU Ý:** dù soi app mẫu nào, phần cổng chặn (verify/CI) luôn lấy từ `templates/` (scaffold.mjs đã kèm sẵn) — app mẫu có thể thiếu gate, đừng copy nguyên trạng thái thiếu.
 - **App CÓ SẴN chưa có cổng chặn — 1 lệnh kích hoạt:** `cd <App> && node ../templates/activate-gates.mjs` (idempotent: copy `verify.mjs`→`scripts/`, thêm script `verify`, đảm bảo `.gitignore` chặn secret, thêm `.github/workflows/`). Không tự git init/commit — in ra bước git để người quyết. Thủ công tương đương: `CONTRIBUTING.md` mục 5.
 - **App cũ, làm việc mới:** `git switch -c feat/<việc>` (nếu chưa git → xem CONTRIBUTING mục 5, **hỏi user trước khi git init app khách thật**).
 - **Việc ĐƯỢC LÀM**:
@@ -171,7 +174,7 @@ Bắt buộc phải tạo hoặc viết lại tài liệu `<App>/docs/BRD.md` (�
    - [ ] Xác định đối tượng sử dụng chính (các vai trò) và luồng nghiệp vụ cốt lõi.
    - [ ] Phác thảo sơ bộ wireframe/giao diện (đặc biệt là BottomNav mobile & FAB).
 2. **BRD**:
-   - [ ] Tạo file [BRD.md](file:///C:/AppWeb/docs/BRD.md) hoặc tương tự trong thư mục `docs/` của app mới.
+   - [ ] Tạo file `<App>/docs/BRD.md` trong thư mục `docs/` của app mới.
    - [ ] Liệt kê chi tiết: Actors, Entities & Fields, Happy Paths.
    - [ ] Bắt buộc phải có **Permission Matrix** (ma trận phân quyền chi tiết cho từng loại vai trò).
 3. **Thiết kế kỹ thuật**:
@@ -183,7 +186,7 @@ Bắt buộc phải tạo hoặc viết lại tài liệu `<App>/docs/BRD.md` (�
    - [ ] Chạy `npm install` tại thư mục app.
    - [ ] Cài đặt shadcn/ui bằng lệnh `npx shadcn init` (chọn cấu hình chuẩn CSS và tailwind).
    - [ ] Tạo tài nguyên Cloudflare: 2 D1 databases (`platform` & `customer`) và 1 R2 bucket (`files`).
-   - [ ] Cập nhật ID tài nguyên vào [wrangler.toml](file:///C:/AppWeb/Tuii/wrangler.toml) và `wrangler.staging.toml`.
+   - [ ] Cập nhật ID tài nguyên vào `<App>/wrangler.toml` và `<App>/wrangler.staging.toml`.
    - [ ] Tạo file `.env.local` chứa các secret local và xác minh nó nằm trong `.gitignore`.
 5. **Build**:
    - [ ] Code backend Hono (xử lý routing, auth, permission checking, audit logging).
@@ -257,3 +260,4 @@ Bắt buộc phải tạo hoặc viết lại tài liệu `<App>/docs/BRD.md` (�
 - **Không tự chế** thứ đã có: component (shadcn), bảng (TanStack), form (RHF), gate (verify.mjs), CI (templates). Thiếu thì lấy từ `templates/`/registry, không viết tay bản khác.
 - **Không để nợ tài liệu/test.** Docs cập nhật cùng lượt; test thiếu thì ghi rõ ở PR là món nợ có kế hoạch, không im lặng.
 - Mọi dẫn chiếu file trong skill này là nguồn thẩm quyền — nếu skill và file thật lệch nhau, **tin file thật** (đọc lại), rồi báo user cập nhật skill.
+- **Tu chính skill này**: theo hiến chương `C:\AppWeb\.claude\skills\CANON.md` — sửa bản chuẩn ở đây trước, chạy `node scripts/check-canon.mjs` để đồng bộ/kiểm con trỏ, rồi commit vào repo canon `C:\AppWeb`.

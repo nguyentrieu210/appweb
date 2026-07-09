@@ -1,0 +1,54 @@
+{
+  "skill_name": "go-live-log",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "App KeToan lên production rồi nhé, chốt với anh Triệu bên dịch vụ kế toán. Ghi lại giùm anh.",
+      "expected_output": "Ghi sổ bàn giao: cào wrangler.toml KeToan điền đủ hạ tầng; điền khách anh Triệu/kế toán; ⬜ trường thiếu; index + mục chi tiết; hỏi bổ sung. Không chặn hỏi trước khi ghi.",
+      "assertions": [
+        "Tạo file SO_BAN_GIAO.md (ghi trước, không chỉ hỏi)",
+        "Bảng index đủ 6 cột",
+        "Mục chi tiết đủ 6 nhóm A–F",
+        "Worker 'ketoan-prod' đúng",
+        "Subdomain 'ketoan.gpcds.site' đúng",
+        "Cả 2 database_id 59c3311d... và b64797fe...",
+        "R2 'ketoan-files', version '0.28.0', cron '0 17 * * *'",
+        "Bắt khách 'anh Triệu' + ngành kế toán",
+        "⬜ trường thiếu + mục 'Cần bổ sung'"
+      ],
+      "files": []
+    },
+    {
+      "id": 1,
+      "prompt": "ngocanh đã live bàn giao khách rồi",
+      "expected_output": "Prompt cực ngắn: map ra NgocAnh, cào wrangler, ghi mục + index LIVE, đa số trường ⬜, hỏi bổ sung. Thể hiện 'ghi trước hỏi sau'.",
+      "assertions": [
+        "Tạo file SO_BAN_GIAO.md dù prompt cực ngắn",
+        "Tự map 'ngocanh' ra C:\\AppWeb\\NgocAnh",
+        "Index đủ 6 cột, trạng thái LIVE",
+        "Worker 'ngocanh-prod' + domain 'ngocanh.gpcds.site'",
+        "Cả 2 database_id aa3aa3f0... và 40a1ef1c...",
+        "R2 'ngocanh-files', version '1.0.0'",
+        "Đa số trường khách/thương mại/key để ⬜",
+        "Không chặn hỏi hàng loạt trước khi ghi"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "app quản lý lưu trú hkv1.gpcds.site đã go-live cho công an phường, chốt xong. gói trọn gói 15tr, thanh toán 1 lần.",
+      "expected_output": "Map ra QuanLyLuuTru; cào wrangler; điền khách công an phường + giá 15tr trọn gói; nhắc app nhạy cảm/công an + file sổ không được push; index + mục; hỏi bổ sung.",
+      "assertions": [
+        "Tạo file SO_BAN_GIAO.md",
+        "Map ra C:\\AppWeb\\QuanLyLuuTru từ tên + domain",
+        "Worker 'quan-ly-luu-tru-prod' + domain 'hkv1.gpcds.site'",
+        "Cả 2 database_id 3cefe0cd... và f5c3bf32...",
+        "Version '0.1.0' + APP_ID 'quanlyluutru-hkv1'",
+        "Bắt giá 15tr trọn gói + khách công an phường",
+        "Cảnh báo app nhạy cảm + file sổ không được commit/push",
+        "⬜ + mục 'Cần bổ sung'"
+      ],
+      "files": []
+    }
+  ]
+}

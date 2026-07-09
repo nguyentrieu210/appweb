@@ -76,7 +76,7 @@ log(`\n${C.b}Việc tay còn lại:${C.x}`);
 log(`  1) ${C.b}npm run verify${C.x} — sửa tới khi xanh gate bắt buộc.`);
 log(`  2) Nếu app CHƯA git: HỎI chủ dự án trước, rồi \`git init -b main\`.`);
 log(`     ${C.dim}KIỂM \`git status\`: .env.local/.dev.vars KHÔNG được nằm trong danh sách commit.${C.x}`);
-log(`  3) Tạo repo GitHub → push → BẬT Branch protection main: require PR + require status check \`ci\`.`);
+log(`  3) Tạo repo GitHub → push → BẬT Branch protection main: require PR + require status check \`verify\` (tên JOB trong ci.yml, KHÔNG phải tên workflow \`ci\`).`);
 log(`  4) deploy.yml là TEMPLATE — chỉnh cho đúng cách deploy thật của app (app cũ dùng Netlify thì sửa/bỏ).`);
 log(`  5) App dữ liệu khách: thêm script db:backup:remote + test restore trước deploy production.\n`);
 
