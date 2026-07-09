@@ -13,7 +13,7 @@
 | Docs thẩm quyền | `docs/*.md` | DoD, testing, release/ops, SaaS ops, roadmap |
 | Khuôn mẫu | `templates/` (+ `templates/frontend-kit/`) | scaffold, gate, CI/CD, UI kit — code chạy được |
 | Gate máy | `scripts/verify.mjs`, `scripts/check-canon.mjs` | chặn code hỏng / chặn kinh sử mục nát |
-| Skill | `.claude/skills/{app-factory, appweb-frontend, saas-platform, go-live-log, appweb-ecosystem}` | quy trình đóng gói, bản CHUẨN duy nhất |
+| Skill | `.claude/skills/{app-factory, appweb-frontend, saas-platform, go-live-log, kinh-doanh-app, appweb-ecosystem}` | quy trình đóng gói, bản CHUẨN duy nhất |
 
 Toàn bộ danh mục trên nằm trong **git repo `C:\AppWeb`** (whitelist trong `.gitignore` — app khách
 và `_BanGiao/` không bao giờ vào repo này). **Mọi sửa đổi canon = 1 commit** có message rõ lý do.
@@ -74,3 +74,4 @@ Chạy tay bất kỳ lúc nào, và BẮT BUỘC trước khi commit canon. Ki�
 | Ngày | Việc | Ghi chú |
 |---|---|---|
 | 2026-07-10 | **Tu chính lần 1 — lập canon.** | `git init` repo canon + hiến chương này + gate `check-canon.mjs`. Khử rot: app chết (`CanHoDichVu`, `QuanLyNhaTro`) khỏi app-factory/scaffold-checklist; sửa gốc status check `ci`→`verify` (CONTRIBUTING/scaffold-checklist/activate-gates); generalize tên tool theo năng lực; bỏ số đếm hardcode; bổ sung kiểm kê NgocAnh + GiaoViecPhongKham; go-live-log về canonical; đủ 5 con trỏ user-level. |
+| 2026-07-10 | **Tu chính lần 2 — tầng kiếm tiền + sổ ngành + research sâu.** | Skill mới `kinh-doanh-app` (đóng gói→bán→nhân bản→thu/gia hạn; sổ tiền `_BanGiao\SO_GIA_HAN.md`; runbook nhân bản instance; bảng giá 3 tầng + toán tiền tỷ; kit bán hàng). Sổ thiết kế ngành `appweb-frontend/references/industry-design-registry.md` + 5 file họ ~40 ngành (màu AA/logo grammar + luật pháp lý chữ thập đỏ/tab BottomNav/FAB/dashboard/thuật ngữ/demo seed) + research pack từng ngành (từ khóa 5 lớp, nỗi đau, soi Excel). PHA 1 nâng cấp `nghiep-vu-research-pack.md` (pain-drill 4 nấc, mổ Excel 7 lát); trình tự sinh UI `ui-build-steps.md` (căn lề/lưới/7 trạng thái). Làm theo phương pháp skill-creator chính chủ. |

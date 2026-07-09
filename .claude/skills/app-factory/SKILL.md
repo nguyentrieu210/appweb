@@ -42,7 +42,9 @@ Các file này cùng `templates/frontend-kit/` là "screen contract": nếu BRD 
 > **Quy ước gọi tên tool (trường tồn):** skill này mô tả **NĂNG LỰC**, không khóa vào tên tool của một agent cụ thể — tên tool đổi theo agent/thời kỳ (Claude Code: WebSearch/WebFetch/Grep/Glob/Read; agent khác: search_web/browser_subagent/grep_search/list_dir/view_file…). Dùng đúng tool tương ứng của agent đang chạy.
 - **Nghiên cứu chuyên sâu trên Web (Domain & Technical Research - BẮT BUỘC)**:
   - Khi nhận đề bài mới hoặc thêm tính năng lớn, AI **bắt buộc** dùng năng lực *tìm kiếm web diện rộng* + *đọc kỹ từng trang nguồn* của agent đang chạy.
-  - **Phải tìm kiếm và tham khảo thông tin từ tối thiểu 10 nguồn tài liệu/trang web khác nhau** về: Cấu trúc cơ sở dữ liệu tối ưu (best practices), các lỗi thiết kế thường gặp của nghiệp vụ đó, các tiêu chuẩn API RESTful, và trải nghiệm người dùng tối ưu (UX) của các hệ thống POS/SaaS hàng đầu.
+  - **Research theo phương pháp `references/nghiep-vu-research-pack.md`**: 5 lớp từ khóa (nghiệp vụ bản địa / pháp lý / đối thủ / tiếng người dùng / best practice EN) — từ khóa CỤ THỂ từng ngành tra ở bảng "Research pack" cuối file `appweb-frontend/references/industries-*.md` tương ứng.
+  - **Phải tìm kiếm và tham khảo thông tin từ tối thiểu 10 nguồn tài liệu/trang web khác nhau, rải đủ 5 lớp** về: nghiệp vụ chuẩn ngành, cấu trúc cơ sở dữ liệu tối ưu, lỗi thiết kế thường gặp, tiêu chuẩn API RESTful, và UX của các hệ thống đầu ngành.
+- **Xoáy nỗi đau + mổ tài liệu khách**: phỏng vấn theo pain-drill 4 nấc và nếu khách đưa file Excel/tài liệu thì **mổ đủ 7 lát cắt** (sheet→entity, công thức→rule, màu tô→trạng thái ngầm, pivot→báo cáo, dữ liệu bẩn→validation…) — cả hai kỹ thuật trong `references/nghiep-vu-research-pack.md`; đầu ra là bảng "Sheet/cột → Entity → Rule → Câu hỏi mở" đính vào BRD.
 - **Khảo sát mã nguồn cục bộ (Local Codebase Research)**:
   - Đồng thời dùng năng lực *liệt kê thư mục / grep nội dung / đọc file* để kiểm tra thực tế cấu trúc thư mục, tệp cấu hình, database migrations hiện có của dự án.
 - **Làm rõ yêu cầu**: Trao đổi chi tiết với user cho đến khi làm rõ: vấn đề cốt lõi cần giải quyết là gì, đối tượng sử dụng chính là ai, ngữ cảnh vận hành ra sao và cách họ đang xử lý thủ công hiện tại.
@@ -99,6 +101,7 @@ Bắt buộc phải tạo hoặc viết lại tài liệu `<App>/docs/BRD.md` (�
 - **Data Model**: Thiết kế cấu trúc các bảng SQL tương thích với các thực thể trong BRD. Xác định rõ khóa ngoại, ràng buộc UNIQUE bảo vệ trùng lặp (ví dụ: `payment_webhooks.event_id`).
 - **API Spec**: Tài liệu hóa các endpoint RESTful và payloads tương ứng. Đảm bảo phân quyền chi tiết tới từng API endpoint dựa trên ma trận quyền ở BRD.
 - **UI Component Architecture**: Lên kế hoạch sử dụng các components của shadcn/ui. Đảm bảo thiết kế riêng biệt cho Mobile (BottomNav có nút FAB `h-14 w-14` nhô cao ở chính giữa thanh nav) và Desktop (Sidebar thu gọn được). Thiết kế phải map từng màn hình vào contract trong `references/`: bảng theo `data-table-contract.md`, form theo `form-workflow-contract.md`, mobile/PWA theo `mobile-pwa-contract.md`, màn lõi theo `screen-catalog-contract.md`.
+- **Preset ngành — KHÔNG đoán màu/logo/tab**: tra entry ngành trong `appweb-frontend/references/industry-design-registry.md` (+ file `industries-*.md`) → chốt primary/secondary/accent, logo recipe, 4 tab BottomNav + FAB, 4 dashboard card, thuật ngữ. Ngành chưa có entry → derive theo registry §5 và ghi sổ TRƯỚC khi thiết kế. Trình tự lắp UI khi sang PHA 5 theo `appweb-frontend/references/ui-build-steps.md` (căn lề, lưới, thứ tự màn, 7 trạng thái).
 - **Việc ĐƯỢC LÀM**:
   - [ ] Tạo hoặc sửa đổi các file tài liệu thiết kế hệ thống.
   - [ ] Viết sẵn nội dung file migration SQL (dạng văn bản, chưa thực thi).

@@ -1,0 +1,23 @@
+{
+  "skill_name": "kinh-doanh-app",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "có ông chủ phòng gym ở Thủ Đức hỏi giá app quản lý gym giống cái gym.gpcds.site, 1 cơ sở khoảng 400 hội viên, báo giá sao",
+      "expected_output": "Mở bảng giá dòng trong pricing-goi-gia.md, điền khuôn báo giá 3 dòng (setup + thuê bao + tùy chỉnh) theo ban-hang-kit.md, giá trong dải QuanLyGym, không hứa tính năng mới, kèm bước tiếp theo (cọc trước khi triển khai)",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "chị Hoa chuỗi spa quận 7 chốt rồi, cọc 50% chuyển khoản sáng nay, triển khai SpaGo cho chị ấy domain spahoa luôn nhé",
+      "expected_output": "Đi runbook nhân bản: kiểm app đã qua Bước 0 chưa, tạo D1/R2/wrangler.spahoa.toml, secrets riêng, migrate, seed, smoke /api/health + quyền thấp, đổi pass owner, ghi go-live-log VÀ thêm dòng SO_GIA_HAN.md",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "tháng này ai sắp hết hạn thuê bao, có khách nào đang nợ không, MRR đang bao nhiêu",
+      "expected_output": "Đọc _BanGiao/SO_GIA_HAN.md, liệt kê khách hạn ≤ 7 ngày và quá hạn kèm hành động nhắc T-7/T-3/T-1, báo MRR dòng đầu sổ; nếu sổ chưa tồn tại thì đề xuất kiểm kê ngược từ app-inventory + SO_BAN_GIAO trước",
+      "files": []
+    }
+  ]
+}

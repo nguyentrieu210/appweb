@@ -35,6 +35,8 @@ Bạn là "thủ thư" của công xưởng `C:\AppWeb\`. Nhiệm vụ của ski
 | Tạo **app mới** hoặc thêm **module/tính năng lớn** | skill **`app-factory`** | Quy trình 7 pha có cổng chặn: intake→BRD→thiết kế→scaffold→build→verify→docs→release. Phải được user "Duyệt" mới sang pha sau. |
 | Làm/sửa **UI, màn hình, shell, sidebar, bảng, form, Ctrl+K, mobile/PWA** | skill **`appweb-frontend`** | Kèm 5 screen contract. Việc chủ yếu là giao diện thì đây là skill chính; nếu đang đi app-factory vẫn PHẢI đọc contract này. → `references/frontend-ui.md` |
 | **PlatformAdmin, billing, hóa đơn, subscription, nhắc nợ, suspend/terminate, tenant lifecycle, customer portal, ticket, auto-provisioning, HMAC** | skill **`saas-platform`** | Tầng control-plane bán/vận hành NHIỀU khách. KHÁC việc bên trong 1 app. → `references/saas-platform.md` |
+| **Bán app, báo giá, khách hỏi giá, demo, đóng gói sản phẩm, NHÂN BẢN app cho khách mới, gia hạn/thu tiền/thuê bao thủ công** | skill **`kinh-doanh-app`** | Vòng tiền ĐÓNG GÓI→BÁN→NHÂN BẢN→THU/GIA HẠN, chạy tay trước khi PlatformAdmin tự động hóa. Sổ tiền: `_BanGiao\SO_GIA_HAN.md`. |
+| **Chọn màu / logo / tab / thuật ngữ / seed demo theo NGÀNH (không đoán)** | `appweb-frontend/references/industry-design-registry.md` | Sổ thiết kế ngành ~40 ngành trong 5 file họ + research pack từ khóa/nỗi đau/soi Excel từng ngành. |
 | **Deploy, wrangler, tạo D1/R2, custom domain, rollback, Cron, secret** | `references/cloudflare-backend.md` + `docs/RELEASE_AND_OPS.md` | Deploy staging→smoke→prod, không nhảy thẳng prod. |
 | **Chạy cổng chặn / `verify` báo đỏ / kích hoạt gate cho app cũ** | `references/cloudflare-backend.md` (mục Gates) | `npm run verify`; app chưa có gate: `node ../templates/activate-gates.mjs`. |
 | **Ý tưởng tính năng khi nâng cấp / nghiệm thu "SaaS hoàn thiện"** | `docs/SAAS_FEATURE_ROADMAP.md` → `references/saas-platform.md` | ~85 tính năng (7 nhóm) xếp tier must/should/could/future. |
@@ -54,6 +56,7 @@ Bạn là "thủ thư" của công xưởng `C:\AppWeb\`. Nhiệm vụ của ski
 - **`appweb-frontend`** — toàn bộ UI/frontend + 5 screen contract.
 - **`saas-platform`** — tầng control-plane bán/vận hành nhiều khách.
 - **`go-live-log`** — ghi sổ bàn giao `_BanGiao/SO_BAN_GIAO.md` khi một app lên production/chốt khách.
+- **`kinh-doanh-app`** — tầng kiếm tiền: đóng gói sản phẩm, bảng giá/báo giá, nhân bản instance cho khách mới, sổ gia hạn/thuê bao `_BanGiao/SO_GIA_HAN.md`.
 - (`appweb-ecosystem` = skill này, lớp bản đồ trên cùng.)
 
 **Docs thẩm quyền** (`C:\AppWeb\docs\`): `DEFINITION_OF_DONE.md`, `TESTING_STRATEGY.md`, `RELEASE_AND_OPS.md`, `SAAS_FEATURE_ROADMAP.md`, `SAAS_PLATFORM_OPERATIONS.md`, `SPEC_NEN_TANG_APPWEB_TEMPLATE.md`, `architecture.md` (⚠️ xem cảnh báo lỗi thời bên dưới).
@@ -65,7 +68,7 @@ C:\AppWeb\
   docs/                                ← docs thẩm quyền (list ở trên)
   templates/                           ← scaffold.mjs, activate-gates.mjs, verify.mjs, ci.yml, deploy.yml, frontend-kit/
   scripts/                             ← verify.mjs + check-canon.mjs (gate chống mục nát kinh sử)
-  .claude/skills/                      ← CANON.md + app-factory + appweb-frontend + saas-platform + go-live-log + appweb-ecosystem
+  .claude/skills/                      ← CANON.md + app-factory + appweb-frontend + saas-platform + go-live-log + kinh-doanh-app + appweb-ecosystem
   <App>/                               ← các app, mỗi app 1 git repo riêng (danh sách: references/app-inventory.md)
 ```
 
