@@ -1,0 +1,53 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "appweb-ui-kit",
+  "type": "registry:block",
+  "title": "AppWeb UI Kit",
+  "description": "AppWeb frontend shell and admin UI contracts built on shadcn/ui. This file is a registry blueprint; wire concrete component files after the kit components are implemented.",
+  "registryDependencies": [
+    "button",
+    "input",
+    "label",
+    "checkbox",
+    "badge",
+    "table",
+    "sheet",
+    "dialog",
+    "alert-dialog",
+    "dropdown-menu",
+    "command",
+    "tabs",
+    "tooltip",
+    "skeleton",
+    "sonner",
+    "sidebar"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "@tanstack/react-table",
+    "@tanstack/react-query",
+    "react-hook-form",
+    "zod",
+    "@hookform/resolvers",
+    "next-themes",
+    "recharts"
+  ],
+  "files": [],
+  "cssVars": {
+    "theme": {
+      "radius": "0.5rem"
+    },
+    "light": {
+      "success": "142 70% 35%",
+      "warning": "38 92% 50%",
+      "danger": "0 72% 51%",
+      "surface": "0 0% 100%"
+    },
+    "dark": {
+      "success": "142 60% 45%",
+      "warning": "38 92% 55%",
+      "danger": "0 72% 61%",
+      "surface": "222 47% 8%"
+    }
+  }
+}

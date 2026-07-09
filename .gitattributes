@@ -1,0 +1,4 @@
+# Chuẩn hóa line-ending cho canon (tránh lệch CRLF/LF giữa máy)
+* text=auto
+*.mjs text eol=lf
+*.md text

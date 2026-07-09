@@ -1,0 +1,25 @@
+{
+  "note": "Trigger eval cho appweb-ecosystem (navigator NHẸ). should_trigger=true chỉ cho câu tổng-quan/inventory/onboard/kiến-trúc/tra-cứu-chéo mà KHÔNG skill anh em nào sở hữu rõ ràng. Task rõ ràng → nhường app-factory/appweb-frontend/saas-platform = should_trigger:false. Chạy bằng workflow judge (run_eval.py không chạy trên Windows: cp1252 + select-on-pipe).",
+  "queries": [
+    {"query": "mở lại máy sau mấy hôm nghỉ, tự nhiên quên mất C:\\AppWeb đang có mấy cái app rồi, cái nào deploy cho khách rồi cái nào còn dang dở vậy", "should_trigger": true},
+    {"query": "tôi muốn làm thêm 1 app quản lý phòng khám nha khoa trong AppWeb nhưng chưa biết bắt đầu từ đâu, quy trình bên mình làm sao với dùng skill nào", "should_trigger": false, "note": "task rõ = app mới → nhường app-factory"},
+    {"query": "giải thích giúp tôi kiến trúc mấy app AppWeb đang dùng, backend với deploy kiểu gì, D1 với R2 là cái gì", "should_trigger": true},
+    {"query": "ê giờ cần deploy app kho lên production xong lỡ lỗi thì rollback kiểu gì trong hệ AppWeb", "should_trigger": true},
+    {"query": "muốn nâng cấp mấy app cũ cho ra dáng SaaS hoàn thiện hơn, có danh sách tính năng nào để tham khảo chọn theo tier không", "should_trigger": true, "note": "hỏi tài nguyên/roadmap = navigator territory"},
+    {"query": "onboard giúp thằng dev mới vào dự án C:\\AppWeb đi, nó cần đọc file gì trước với luật gì tuyệt đối không được phá", "should_trigger": true},
+    {"query": "trong AppWeb tôi muốn làm cái trang admin quản lý nhiều khách hàng, tính tiền hàng tháng rồi tự khóa app khi hết hạn thì làm ở đâu", "should_trigger": false, "note": "task rõ = control-plane → nhường saas-platform"},
+    {"query": "app KeToan với QuanLyLuuTru của tôi đang chạy thật cho khách chưa hay mới có ở local thôi", "should_trigger": true},
+    {"query": "định làm màn hình bảng danh sách với form nhập cho khách trong một app AppWeb, muốn giống mấy app kia, nên theo skill hay contract nào", "should_trigger": false, "note": "task rõ = UI → nhường appweb-frontend"},
+    {"query": "nhắc lại giúp 5 luật vàng khi làm việc trong C:\\AppWeb với cả cấu trúc thư mục công xưởng để ở đâu", "should_trigger": true},
+    {"query": "sửa lỗi TypeScript ở file C:\\AppWeb\\KeToan\\src\\worker\\routes\\invoices.ts, hàm createInvoice báo type error dòng 42", "should_trigger": false},
+    {"query": "đổi màu nút primary trong app SpaGo từ tím sang xanh lá cho khớp logo mới", "should_trigger": false},
+    {"query": "viết cho tôi cái script ffmpeg quay màn hình rồi ghép giọng đọc tiếng Việt bằng edge-tts", "should_trigger": false},
+    {"query": "Cloudflare Workers giới hạn CPU time mỗi request bao nhiêu, KV với D1 khác nhau chỗ nào", "should_trigger": false},
+    {"query": "trong app QuanLyKho viết giúp unit test cho hàm tính giá vốn bình quân di động", "should_trigger": false},
+    {"query": "cài shadcn component dialog vào app 3B bằng lệnh gì thế", "should_trigger": false},
+    {"query": "review bảo mật giúp cái HMAC internal API tôi vừa viết cho PlatformAdmin xem có lỗ hổng replay không", "should_trigger": false},
+    {"query": "so sánh giúp Frappe với Cloudflare Workers cái nào hợp làm ERP hơn", "should_trigger": false},
+    {"query": "trong C:\\Toka\\vn_accounting sửa lại doctype Journal Entry thêm field ngày ghi sổ", "should_trigger": false},
+    {"query": "cái quán trà sữa TuiLy chạy dev local lên cổng nào để tôi mở xem thử", "should_trigger": false}
+  ]
+}

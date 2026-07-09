@@ -1,0 +1,4 @@
+interface:
+  display_name: "AppWeb Frontend"
+  short_description: "Build AppWeb frontend UI from fixed shadcn contracts."
+  default_prompt: "Use AppWeb Frontend to design or implement a consistent AppWeb UI."

@@ -1,0 +1,30 @@
+# ============================================================
+# Repo này CHỈ version-control "bộ kinh sử" của công xưởng:
+# luật, docs, templates, scripts, skills (.claude/).
+# Mỗi app (<App>/) là MỘT git repo RIÊNG — không nest vào đây.
+# Kiểu whitelist: mặc định ignore hết, chỉ mở từng mục canon.
+# App mới tạo sau này TỰ ĐỘNG được ignore — không cần sửa file này.
+# (Khuôn .gitignore cho từng app: templates/gitignore.template)
+# ============================================================
+/*
+
+# --- Canon được theo dõi ---
+!/.gitignore
+!/.gitattributes
+!/AGENTS.md
+!/RULES.md
+!/CONTRIBUTING.md
+!/README.md
+!/docs/
+!/scripts/
+!/templates/
+!/.claude/
+
+# --- Cấm tuyệt đối (phòng khi ai đó sửa whitelist ở trên) ---
+# Sổ bàn giao chứa key/mật khẩu plaintext — KHÔNG BAO GIỜ commit.
+_BanGiao/
+*.env
+*.env.*
+.dev.vars
+.prod.vars
+node_modules/

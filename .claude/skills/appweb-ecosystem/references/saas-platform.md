@@ -1,0 +1,39 @@
+# SaaS — roadmap tính năng & tầng control-plane
+
+> 2 chủ đề tách bạch: (1) **roadmap tính năng** để nâng 1 app từ "CRUD chạy được" lên "SaaS hoàn thiện" — dùng khi lên kế hoạch/nghiệm thu BÊN TRONG 1 app; (2) **control-plane** bán/vận hành NHIỀU khách — dùng skill **`saas-platform`**. Nguồn: `docs/SAAS_FEATURE_ROADMAP.md`, `docs/SAAS_PLATFORM_OPERATIONS.md`, `RULES.md`.
+
+## Ranh giới app-factory vs saas-platform (nhớ kỹ để không lẫn)
+- **app-factory** = build/sửa tính năng BÊN TRONG 1 app nghiệp vụ (CSDB, KeToan, SpaGo…), kể cả app SaaS bán cho end-user. Row-level multi-tenant (`WHERE tenant_id=?`, 1 DB chung nhiều tổ chức) là việc của **app-factory**.
+- **saas-platform** = tầng CONTROL-PLANE bán + vận hành NHIỀU khách kiểu panel VPS/hosting: PlatformAdmin, billing/hóa đơn, subscription, license, dunning/nhắc nợ, suspend/terminate, tenant lifecycle, customer portal, support ticket, auto-provisioning, HMAC internal API. **Single-tenant/khách** (mỗi khách 1 D1/R2/domain/license riêng) là mặc định thương mại và thuộc **saas-platform**.
+- Việc nằm TRONG 1 app → app-factory. Việc quản NHIỀU app/khách → saas-platform. Đừng lẫn.
+
+## Roadmap tính năng SaaS (mục đích: menu gợi ý theo tier, KHÔNG phải lệnh làm hết)
+Tier: **must** (dùng thật được) / **should** (app hoàn chỉnh) / **could** (khi cần) / **future** (phức tạp, hoãn). Ràng buộc chung: admin-cấp-user (KHÔNG self-signup), real-time mặc định = polling, app cư dân/công an = bản ghi vĩnh viễn (chỉ soft-delete). **7 nhóm (~85 mục theo tier — đếm dòng thật trong doc; đừng dùng con số "72" cũ)**, ví dụ đại diện:
+1. **Nền tảng UI & chất lượng** — skeleton, bổ sung shadcn lõi, DataView chung, format nhất quán, theme 3 chế độ, empty-state 3 trạng thái, a11y tối thiểu (đa số must).
+2. **Bảo mật & quản trị** — cô lập tenant row-level, ma trận quyền enforce ở Worker, audit-log UI + diff, 2FA/TOTP, khóa brute-force, feature-flag theo license gate server, backup/export.
+3. **Cộng tác & thông báo** — chuông in-app (polling 30s), `notify()` backend, email + digest, bình luận/@nhắc, assignee, SSE (could).
+4. **Năng suất & vòng đời dữ liệu** — Ctrl+K search thật, bulk patch, thùng rác soft-delete, check trùng khi blur, đính kèm (R2), trung tâm báo cáo, state machine duyệt.
+5. **Onboarding & trợ giúp** — first-run checklist admin, demo data, wizard, tour, help center/changelog, status page.
+6. **Multi-tenant & billing (đa tổ chức / bán ngoài)** — workspace switcher, mời-qua-link (vẫn admin khởi tạo), xem plan/quota; Stripe self-serve công khai = future, chỉ "public-saas".
+7. **PlatformAdmin & SaaS thương mại (control-plane)** — platform DB + PlatformAdmin, RBAC 5 role + audit, HMAC internal API, enforce license ở server, billing+dunning+lifecycle 9 trạng thái, auto-provisioning, customer portal, support ticket.
+
+Thứ tự đề xuất: 5 đợt (must/rẻ → bảng dữ liệu → cộng tác+an toàn → nâng cao → platform). Ghi vị trí từng app trong `<App>/docs/AI_PROJECT_CONTEXT.md`.
+
+## Mô hình control-plane (khi dùng saas-platform)
+- **Kiến trúc**: PlatformAdmin (Worker + **platform D1 riêng**) chỉ giữ metadata vận hành, KHÔNG dữ liệu nghiệp vụ khách; nói chuyện với từng instance single-tenant qua **HMAC internal API**. Platform DB ~24 bảng (tenants, app_instances, plans, subscriptions, invoices, payments, payment_webhooks, tenant_licenses, usage snapshots, lifecycle_events, deploy/migration/backup jobs, support tickets, notification_logs, platform_audit_logs…).
+- **Tenant lifecycle 9 trạng thái**: `trial → active → past_due → grace → limited → suspended → cancelled → terminated` + `manual_hold`. `limited`=chỉ đọc, `suspended`=user thường bị khóa (owner thấy màn gia hạn), `terminated`=ngừng SAU khi backup verified. Mọi chuyển đổi ghi `tenant_lifecycle_events` + audit. **Owner KHÔNG BAO GIỜ lockout**. **Terminate = super_admin + `backup_jobs pre_terminate succeeded` verified**; app cư dân/công an cấm terminate tự động (export + 2 người/2FA).
+- **Billing/dunning**: invoice draft→issued→paid→overdue; **webhook idempotent = INSERT `payment_webhooks.event_id` UNIQUE ĐẦU TIÊN** (trùng → 200, không credit), rồi credit với guard `UPDATE … WHERE status!='paid'` rowcount=1 (D1 không có transaction serializable giữa invocation). `applyPaymentSuccess()` đưa về `active` từ MỌI state nợ — nhưng auto-unsuspend CHỈ khi khóa vì overdue; `manual_hold` KHÔNG tự gỡ do payment (cần review tay). Dunning Cron T-7/3/1 + D+1/3/7, **dedup_key kèm chu kỳ** (`tenant:sub:period_end:milestone`), idempotent + bù lỡ, cắt theo ngày lịch Asia/Ho_Chi_Minh.
+- **Provisioning** (paid→healthy): tạo tenant → D1/R2 → seed owner → license → domain → deploy → migrate → health → email bàn giao; state `pending→provisioning→deployed→healthy|failed|rolled_back`; fail → rollback sạch. Thực tế "bán tự động": tạo hạ tầng qua **Cloudflare REST API / wrangler ở CI** (token account-level ở môi trường provisioning RIÊNG, không nhét Worker khách) vì Worker runtime không tạo được D1/R2/deploy.
+- **HMAC internal API**: tenant expose `GET /api/platform/{health,usage,license,version}`, `POST /{reset-password,apply-license,maintenance-mode}`. Header: `X-Platform-Tenant/Timestamp/Nonce/Signature`. Canonical = `METHOD\nPATH\nTENANT\nTIMESTAMP\nNONCE\nbodyHash`; sig = HMAC-SHA256. Verify: 4 header → `|now−ts|≤300s` → **replay = INSERT UNIQUE nguyên tử vào `seen_nonces` trên D1** (không KV, không check-then-act) → `crypto.subtle.verify` (constant-time, không so hex tay) → audit action nhạy cảm. **2 KHÓA KHÁC NHAU**: transport = HMAC đối xứng per-tenant (`PLATFORM_HMAC_SECRET`, rotate được, 2-key overlap + `X-Platform-Key-Id`); **license = Ed25519 bất đối xứng** (Platform giữ private / tenant giữ public) — lộ secret 1 tenant không tự ký được license giả.
+- **RBAC 5 role**: super_admin / operator / billing_admin / support / viewer — enforce ở SERVER, action nguy hiểm cần `reason` + audit. Terminate super_admin-only; reset-password super_admin/support; sửa giá/refund super_admin/billing_admin. **Ticket + attachment = dữ liệu khách** → R2 signed URL ngắn hạn theo role, audit mọi lượt tải.
+
+## 10 bất biến bảo mật SẮT (SAAS_PLATFORM_OPERATIONS §11 / RULES.md) — không được vi phạm
+1. Nonce = INSERT UNIQUE nguyên tử D1 (không KV, không check-then-act). 2. Webhook dedup = INSERT `event_id` UNIQUE ĐẦU TIÊN + credit guard rowcount=1; trùng→200 không credit. 3. License ký khóa bất đối xứng (Ed25519), transport HMAC là khóa KHÁC per-tenant rotate được. 4. Verify chữ ký = `crypto.subtle.verify` (không so hex tay). 5. Mật khẩu tạm/reset-token/secret/nonce KHÔNG BAO GIỜ log. 6. Owner không bao giờ lockout. 7. Terminate = super_admin + backup verified; app cư dân cấm terminate tự động. 8. `manual_hold` không bị payment tự gỡ. 9. Ticket/attachment = dữ liệu khách (R2 signed URL theo role, audit tải). 10. Provisioning tạo hạ tầng qua Cloudflare REST API/CI, token account-level KHÔNG ở Worker khách.
+
+## Khi nào dùng skill `saas-platform`
+Khi việc là control-plane: build PlatformAdmin, quản tenant/khách, billing, thanh toán, invoice/subscription, dunning, suspend/unsuspend/terminate, tenant lifecycle, customer portal, support ticket, auto-provisioning, license/plan, HMAC internal API, hay "bán/vận hành app cho nhiều khách". Skill ép quy trình có cổng (7 pha + 4 luồng A/B/C/D) giống app-factory. **KHÔNG** bật self-signup/checkout công khai cho app nội bộ/công an.
+
+## Nguồn thẩm quyền
+- `C:\AppWeb\docs\SAAS_FEATURE_ROADMAP.md` — 72 tính năng xếp tier (7 nhóm) + thứ tự MVP.
+- `C:\AppWeb\docs\SAAS_PLATFORM_OPERATIONS.md` — spec control-plane: kiến trúc §1, platform DB ~24 bảng §2, lifecycle §3, billing/dunning §4, provisioning §5, HMAC §6, reset-password §7, RBAC §8, MVP checklist §9, gaps §10, 10 bất biến §11, ranh giới doc §12.
+- `C:\AppWeb\.claude\skills\saas-platform\SKILL.md` — quy trình có cổng (pha 1–7 + luồng A–D); thẩm quyền = RULES.md § "PlatformAdmin, Billing, Dunning & Tenant Lifecycle".

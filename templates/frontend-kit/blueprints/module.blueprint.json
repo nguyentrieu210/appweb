@@ -1,0 +1,50 @@
+{
+  "moduleKey": "customers",
+  "label": "Khách hàng",
+  "pluralLabel": "Khách hàng",
+  "icon": "Users",
+  "route": "/customers",
+  "permissions": {
+    "read": "customers.read",
+    "create": "customers.create",
+    "update": "customers.update",
+    "delete": "customers.delete",
+    "export": "customers.export",
+    "import": "customers.import"
+  },
+  "entity": {
+    "idField": "id",
+    "primaryField": "name",
+    "imageField": "avatarUrl",
+    "statusField": "status",
+    "searchFields": ["name", "phone", "email"],
+    "canHaveAvatar": true
+  },
+  "fields": [
+    { "name": "name", "label": "Tên", "type": "text", "required": true, "section": "main" },
+    { "name": "phone", "label": "Số điện thoại", "type": "phone", "required": true, "section": "main" },
+    { "name": "email", "label": "Email", "type": "email", "required": false, "section": "main" },
+    { "name": "status", "label": "Trạng thái", "type": "status", "required": true, "section": "main" },
+    { "name": "note", "label": "Ghi chú", "type": "textarea", "required": false, "section": "extra", "span": 2 }
+  ],
+  "table": {
+    "fixedColumns": ["selection", "index", "image", "primary"],
+    "columns": ["phone", "email", "status", "updatedAt"],
+    "filters": ["status", "createdAt"],
+    "bulkActions": ["delete", "export", "changeStatus"]
+  },
+  "workflow": {
+    "statuses": {
+      "active": { "label": "Đang hoạt động", "tone": "success" },
+      "inactive": { "label": "Tạm ngưng", "tone": "neutral" }
+    },
+    "transitions": [
+      { "key": "deactivate", "from": ["active"], "to": "inactive", "label": "Tạm ngưng", "requiresPermission": "customers.update" },
+      { "key": "activate", "from": ["inactive"], "to": "active", "label": "Kích hoạt", "requiresPermission": "customers.update" }
+    ]
+  },
+  "nextActions": [
+    { "key": "createAppointment", "label": "Tạo lịch hẹn", "target": "appointments.create" },
+    { "key": "createOrder", "label": "Tạo đơn hàng", "target": "orders.create" }
+  ]
+}

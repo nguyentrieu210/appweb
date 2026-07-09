@@ -1,0 +1,51 @@
+{
+  "name": "appweb-frontend-kit",
+  "version": "0.1.0",
+  "purpose": "Chuẩn UI dùng chung cho mọi app AppWeb: Vite + React + shadcn/ui + Tailwind + TanStack Table + React Hook Form + Zod.",
+  "authoritativeRules": [
+    "C:/AppWeb/.claude/skills/appweb-frontend/SKILL.md",
+    "C:/AppWeb/.claude/skills/appweb-frontend/references",
+    "C:/AppWeb/templates/frontend-kit/rules",
+    "C:/AppWeb/RULES.md"
+  ],
+  "referenceRepos": {
+    "shell": "https://github.com/satnaing/shadcn-admin",
+    "adminCrud": "https://github.com/marmelab/shadcn-admin-kit",
+    "officialBlocks": "https://ui.shadcn.com/blocks"
+  },
+  "fixedComponents": [
+    "AppWebShell",
+    "AppWebSidebar",
+    "AppWebTopbar",
+    "AppWebCommandPalette",
+    "AppWebBottomNav",
+    "AppWebPwaManager",
+    "AppWebDataView",
+    "AppWebImageCell",
+    "AppWebStatusBadge",
+    "AppWebBulkActionBar",
+    "AppWebFormDrawer",
+    "AppWebLinkField",
+    "AppWebStateBlock",
+    "AppWebLoginPage",
+    "AppWebImportWizard"
+  ],
+  "allowedPerAppVariation": [
+    "app name",
+    "logo or icon",
+    "primary color tokens",
+    "business entities",
+    "field definitions",
+    "workflow states and actions",
+    "role permission matrix"
+  ],
+  "forbiddenPerAppVariation": [
+    "sidebar collapse behavior",
+    "Ctrl+K command palette pattern",
+    "bottom nav and FAB structure",
+    "data table column order",
+    "form drawer layout",
+    "loading/empty/error state shape",
+    "PWA install and update UX"
+  ]
+}

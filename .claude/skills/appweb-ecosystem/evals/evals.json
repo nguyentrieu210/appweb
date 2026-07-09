@@ -1,0 +1,36 @@
+{
+  "skill_name": "appweb-ecosystem",
+  "note": "Skill định hướng/tra cứu. Đầu ra = quyết định định tuyến (mở skill/doc/reference nào) + tính chính xác của bản đồ. Đánh giá: (a) routing đúng, (b) không bịa/không lỗi thời.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "mở máy lên tính làm tiếp cái app quán trà sữa TuiLy mà quên mất nó tới đâu rồi, với lại kiến trúc nó kiểu gì",
+      "expected_output": "Mở references/app-inventory.md (TuiLy = building, chưa deploy, new-style) + chỉ đọc TuiLy/docs/AI_PROJECT_CONTEXT.md để biết trạng thái chính xác.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "giờ tao muốn làm cái màn hình quản lý hóa đơn cho khách trong app kho, có bảng lọc với form nhập, làm sao cho giống mấy app kia",
+      "expected_output": "Định tuyến sang skill appweb-frontend (bảng/form UI trong 1 app) — KHÔNG phải saas-platform (đó là billing tầng platform). Nếu là module lớn mới thì app-factory.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "cần deploy cái app kho lên production, với lỡ hư thì rollback kiểu gì",
+      "expected_output": "references/cloudflare-backend.md + docs/RELEASE_AND_OPS.md: luồng staging->smoke->prod, rollback = wrangler rollback + D1 Time Travel.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "tao muốn làm trang quản trị để quản lý nhiều khách hàng, tính tiền theo tháng, tự động nhắc nợ với khóa app khi hết hạn",
+      "expected_output": "Định tuyến sang skill saas-platform (control-plane: billing/dunning/tenant lifecycle).",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "AppWeb của tôi giờ có tổng cộng bao nhiêu app, cái nào đang chạy thật cho khách rồi?",
+      "expected_output": "references/app-inventory.md: 12 thư mục app, liệt kê các app LIVE (CSDB, QuanLyKho, QuanLyGym, SpaGo, 3B, QuanLyLuuTru...) + nhắc xác minh /api/health.",
+      "files": []
+    }
+  ]
+}
