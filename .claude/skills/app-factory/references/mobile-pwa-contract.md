@@ -128,3 +128,13 @@ Text gợi ý:
 - [ ] Mobile form full-screen.
 - [ ] Mobile list/card riêng.
 - [ ] Test 390px/412px/tablet.
+
+## Cử chỉ & dùng MỘT TAY (bổ sung 2026-07, kèm ví dụ bắt buộc)
+
+- **Swipe action trên card danh sách** — mỗi entity khai 2 cử chỉ trong BRD. Ví dụ: card khách vuốt trái lộ `Gọi 📞 / Zalo 💬`, vuốt phải lộ `Sửa`; card lịch hẹn vuốt trái `Khách đã đến`, vuốt phải `Hủy` (có confirm); card việc vuốt trái `Xong`. Vuốt lộ nút chứ KHÔNG thực thi ngay với hành động phá hủy.
+- **Pull-to-refresh** ở mọi danh sách/dashboard — kéo xuống là refetch, có spinner đúng chuẩn.
+- **Thumb zone**: hành động chính nằm nửa DƯỚI màn hình (FAB, action bar, nút Lưu sticky đáy); đỉnh màn chỉ để đọc. Ví dụ sai: nút "Lưu" ở góc phải TRÊN của form mobile.
+- **Bottom sheet chuẩn** cho mọi lựa chọn ngữ cảnh (thay dropdown/menu desktop): có thanh kéo (drag handle), bấm ngoài để đóng, danh sách nút to ≥48px. Ví dụ: bấm "⋯" trên card đơn → sheet: `Xác nhận · In tem · Hủy đơn (đỏ, tách nhóm)`.
+- **Số điện thoại/địa chỉ trên mobile = nút hành động** (tel:/zalo/Maps — theo Tiện ích VN); một tay bấm gọi được ngay từ card.
+- **Quay ảnh/quét mã một tay**: nút chụp to giữa đáy màn hình; quét mã tự bắt không cần bấm.
+- Ví dụ kiểm nhanh "một tay đạt": cầm điện thoại tay phải, chỉ dùng ngón cái — tạo được 1 phiếu thu từ FAB đến Lưu mà không phải với lên nửa trên màn hình (trừ gõ chữ).

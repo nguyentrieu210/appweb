@@ -37,6 +37,7 @@ Nếu việc chủ yếu là UI/frontend, dùng skill riêng `appweb-frontend` �
 - **Backend/server pattern cho các nghiệp vụ bắt buộc** (middleware chain, scopeWhere, audit impl, cấp mã atomic, webhook idempotent, notify pipeline + cron, R2 quyền ảnh, AI tool-calling, offline sync, optimistic lock, backup): `references/backend-contract.md` — đọc ở PHA 3 và PHA 5.
 - **Sổ trường dữ liệu (Field Ledger)** — mỗi bảng 1 ledger, mỗi trường 1 dòng đủ 9 cột (D1/Zod/UI control/validate/autofill/quyền), PHA 5 dịch máy móc thành code, AI nào đọc cũng code được: `references/field-ledger.md` — artifact BẮT BUỘC của PHA 3.
 - **58 chi tiết thuận tiện người vận hành** (nhập nhanh, tìm 4 số cuối SĐT, dòng tổng ghim, queue duyệt, Settings tự chỉnh ngưỡng, gộp khách trùng, nút ? hướng dẫn 30s...): `references/operator-convenience.md` — rà ở PHA 5, PR ghi x/58.
+- **Test máy móc từ Field Ledger** (validate/unique/state machine sinh từ ledger + bộ test pattern backend có ví dụ đích danh: counter race, RLS bypass, webhook idempotent, optimistic lock 409...): `references/testing-contract.md` — chạy ở PHA 6.
 Các file này cùng `templates/frontend-kit/` là "screen contract": nếu BRD hoặc code thiếu mục áp dụng thì chưa qua cổng UI.
 
 ---
@@ -165,7 +166,7 @@ Bắt buộc phải tạo hoặc viết lại tài liệu `<App>/docs/BRD.md` (�
 ## PHA 6 — VERIFY (cổng chặn cứng) + QA
 - Chạy `npm run verify` → **phải XANH mọi gate bắt buộc** (typecheck web+worker + build + secret-scan + audit không CRITICAL).
 - QA browser thật: luồng chính + **thử tài khoản quyền thấp + gọi thẳng API bypass UI** (biến thành integration test nếu có — `docs/TESTING_STRATEGY.md`).
-- Thêm test cho logic/permission/luồng mới theo Testing Strategy.
+- Thêm test cho logic/permission/luồng mới theo Testing Strategy + **sinh test máy móc từ Field Ledger và bộ pattern trong `references/testing-contract.md`** (mỗi pattern có ví dụ đích danh — không cần sáng tạo).
 - **Việc ĐƯỢC LÀM**:
   - [ ] Chạy lệnh `npm run verify` kiểm thử cục bộ.
   - [ ] Viết và chạy các unit test, integration test, E2E test.
@@ -287,5 +288,6 @@ Bắt buộc phải tạo hoặc viết lại tài liệu `<App>/docs/BRD.md` (�
 - **Bắt buộc tuân thủ Gated Process (Không tự ý chuyển pha)**: Tuyệt đối không tự ý nhảy sang bước tiếp theo (đặc biệt là scaffold hoặc viết code trong file) khi chưa hoàn thành bước trước và chưa nhận được sự đồng ý rõ ràng từ user trong cuộc hội thoại (bằng chữ "Duyệt", "Đồng ý", "Proceed", hoặc tương đương). Nếu vi phạm, các dòng code tự sinh sẽ bị coi là vô hiệu và phải viết lại.
 - **Không tự chế** thứ đã có: component (shadcn), bảng (TanStack), form (RHF), gate (verify.mjs), CI (templates). Thiếu thì lấy từ `templates/`/registry, không viết tay bản khác.
 - **Không để nợ tài liệu/test.** Docs cập nhật cùng lượt; test thiếu thì ghi rõ ở PR là món nợ có kế hoạch, không im lặng.
+- **Rule không ví dụ là rule chưa xong.** Mọi rule mới thêm vào contract phải kèm ít nhất 1 ví dụ cụ thể (đúng/sai hoặc điền sẵn) — để AI nào đọc cũng học được, không cần đoán ý.
 - Mọi dẫn chiếu file trong skill này là nguồn thẩm quyền — nếu skill và file thật lệch nhau, **tin file thật** (đọc lại), rồi báo user cập nhật skill.
 - **Tu chính skill này**: theo hiến chương `C:\AppWeb\.claude\skills\CANON.md` — sửa bản chuẩn ở đây trước, chạy `node scripts/check-canon.mjs` để đồng bộ/kiểm con trỏ, rồi commit vào repo canon `C:\AppWeb`.

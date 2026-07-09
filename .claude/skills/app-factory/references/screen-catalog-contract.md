@@ -71,10 +71,17 @@ Mobile:
 
 Stat card bắt buộc có:
 
-- Label, value, delta hoặc mô tả.
+- Label, value, **delta so kỳ trước** (mũi tên màu theo chiều tốt — polish-contract).
 - Icon.
-- Click action.
+- Click action (drill-down ra danh sách đã lọc — 100% số phải bấm được).
 - Skeleton lúc loading.
+
+**Ví dụ điền sẵn — dashboard app phòng khám/spa (học theo mẫu này, đổi theo ngành):**
+
+- 4 stat card: `Doanh thu hôm nay 12,5tr (↑18% vs hôm qua)` → bấm ra sổ quỹ lọc hôm nay · `Lịch hẹn hôm nay 14 (3 chưa xác nhận)` → bảng lịch lọc hôm nay · `Khách mới tuần này 9 (↑2)` → bảng khách lọc tuần · `Công nợ quá hạn 8,2tr (3 khách)` → bảng nợ lọc quá hạn.
+- Khối "Hôm nay": 14:00 Nguyễn A – triệt lông buổi 3/8 (KTV Lan) · Thẻ của Trần B hết hạn ngày mai [Gia hạn] · Tồn kem X dưới mức tối thiểu [Tạo phiếu nhập] — mỗi dòng có nút hành động ngay.
+- 2 chart: cột doanh thu 30 ngày (bấm cột ra sổ quỹ ngày đó) + tròn doanh thu theo dịch vụ.
+- Theo role: owner thấy tiền + so kỳ; lễ tân thấy lịch + khách, KHÔNG thấy tổng doanh thu (che theo ma trận quyền).
 
 ## CRUD list page
 
@@ -105,17 +112,20 @@ Nếu record chỉ cần sửa nhanh, dùng drawer thay page.
 
 Không dồn thành một trang dài.
 
-Nhóm chuẩn:
+Nhóm chuẩn — đây là NƠI GOM mọi thứ các contract khác bắt phải cấu hình được; mỗi nhóm kèm ví dụ mục cụ thể:
 
-- Tổ chức: tên app, logo, màu, chi nhánh, thông tin hóa đơn.
-- Cá nhân: hồ sơ, đổi mật khẩu, theme, ngôn ngữ.
-- Người dùng & phân quyền: users, roles, permission matrix.
-- Bảo mật: phiên đăng nhập, 2FA nếu có, brute-force, audit.
-- Thông báo: in-app/email, digest.
-- Tích hợp: email, payment, webhooks, import/export.
-- PWA & thiết bị: cài app, cập nhật bản mới, cache/offline.
+- **Tổ chức**: tên, logo (kèm bản in đen trắng), địa chỉ 2 cấp, SĐT, MST, chi nhánh + giờ mở cửa từng chi nhánh (lịch chỉ hiện khung giờ mở).
+- **Nghiệp vụ & ngưỡng**: mọi ngưỡng chỉnh được — vd `Bắt buộc đính ảnh khi chi > 500.000đ`, `Cảnh báo nợ quá hạn sau 3 ngày`, `Hủy đơn không cần lý do trong 10 phút`, `Tồn tối thiểu từng kho`.
+- **Mã & đánh số**: prefix từng loại (`PT-`, `KH-`), độ dài số, reset theo năm — kèm preview "Mã kế tiếp: PT-2026-0124".
+- **In ấn**: khổ hóa đơn 58/80mm/A5, logo in, dòng cảm ơn, in tự động sau thanh toán, nút "In thử phiếu mẫu".
+- **Thông báo & Zalo**: mục "Kết nối Zalo OA" (trạng thái + kiểm tra kết nối), công tắc TỪNG loại tin tự động (nhắc hẹn trước 24h: BẬT, chúc sinh nhật: TẮT), sửa template có biến + preview với 1 khách mẫu, giờ gửi báo cáo cuối ngày.
+- **Từ điển nhãn**: đổi chữ hiển thị theo ngành — vd "tiếp viên" → "nhân viên phục vụ", "học viên" → "hội viên".
+- **Người dùng & phân quyền**: users, roles, ma trận (mục Users & Roles).
+- **Bảo mật**: phiên đăng nhập từng thiết bị + đăng xuất từ xa, 2FA owner, dòng "Sao lưu tự động hằng ngày, bản gần nhất: 02:00 hôm nay".
+- **Dữ liệu của bạn**: nút xuất TOÀN BỘ dữ liệu, tạo/xóa dữ liệu mẫu (`is_demo`), thùng rác.
+- **Cá nhân**: hồ sơ, đổi mật khẩu, theme 3 chế độ, cỡ chữ, tắt âm/rung quét.
 
-Mobile: dùng list settings + route con hoặc accordion rõ, không form khổng lồ.
+Bắt buộc: ô tìm kiếm cài đặt (gõ "hóa đơn" ra mục in ấn + ngưỡng liên quan). Mobile: list + route con, không form khổng lồ. Mọi thay đổi Settings ghi audit (ai đổi ngưỡng nào, trước→sau).
 
 ## Nhập liệu / Import / Migrate
 
@@ -149,6 +159,19 @@ Roles:
 - Matrix permission theo module/action.
 - Preset role theo app.
 - Server enforce.
+
+**Preset 6 role mẫu (ví dụ cụ thể để AI học — đổi tên theo ngành, giữ logic):**
+
+| Role | Thấy | KHÔNG thấy | Làm được | KHÔNG được |
+|---|---|---|---|---|
+| Owner | tất cả, mọi chi nhánh | — | tất cả + Settings + xuất toàn bộ data | — |
+| Quản lý chi nhánh | mọi thứ TRONG chi nhánh mình | doanh thu chi nhánh khác, lương người khác | duyệt phiếu, sửa giá có lý do, quản ca | đổi Settings hệ thống, xóa cứng |
+| Thu ngân/Lễ tân | khách, lịch, đơn, phiếu thu trong ca/chi nhánh | tổng doanh thu (che ••••), giá vốn, lương | tạo đơn/phiếu thu, thu tiền, in hóa đơn | void phiếu đã ghi sổ, sửa giá, xem báo cáo |
+| Nhân viên kỹ thuật/phục vụ | lịch + việc CỦA MÌNH, hồ sơ khách mình phục vụ | tiền, khách người khác | check-in ca, cập nhật trạng thái việc, chụp ảnh nghiệm thu | tạo/sửa chứng từ tiền |
+| Kế toán | mọi chứng từ, sổ quỹ, công nợ, báo cáo | thao tác vận hành (tạo lịch, đơn) | ghi sổ, void có lý do, đối soát, xuất báo cáo | sửa hồ sơ khách, Settings |
+| Viewer (kiểm toán/đối tác) | báo cáo + danh sách được cấp | số nhạy cảm theo cờ che | chỉ xem + xuất được cấp phép | mọi thao tác ghi |
+
+Ví dụ enforce đúng: lễ tân gọi thẳng `GET /api/reports/revenue` (bypass UI) → server trả 403 "Bạn không có quyền xem báo cáo doanh thu" — không phải chỉ ẩn menu.
 
 ## Đặt hàng public / Menu / Checkout
 
