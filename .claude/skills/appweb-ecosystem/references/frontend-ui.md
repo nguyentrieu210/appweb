@@ -31,21 +31,22 @@
 - **QR CCCD autofill**: nút "Quét CCCD" + "Chụp ảnh QR" dùng **`jsqr`** (không BarcodeDetector), lazy `import("jsqr")` cache Promise module-level; format CCCD VN = 7 trường ngăn `|`, hàm `parseCccdQr`/`looksLikeCccd`; map field-by-field.
 - **Mã vạch 1D (EAN-13/Code128 trên hàng hóa)**: `jsqr` KHÔNG đọc được mã 1D — app có tồn kho/POS dùng lib đọc 1D (vd `@zxing/browser`, ảnh chụp 2026-07), cũng lazy-load; và luôn hỗ trợ **súng quét** (súng = bàn phím gõ nhanh + Enter, giữ focus ở ô quét, không cần camera). Spec nghiệp vụ ở `app-factory/references/screen-catalog-contract.md` mục Inventory.
 - **Lazy-load mọi lib >100KB** qua dynamic import cache Promise module-level, gọi trong handler (không lúc mount): xlsx ~430KB, jsqr ~250KB → chunk `dist/assets/*.js` riêng; export/import thành `async`.
-- **Bảng dữ liệu**: selection rail/checkbox pin trái (không tính cột 1); cột 1 = STT (theo vị trí, không phải field DB); cột 2 = ảnh/avatar nếu entity là người/sản phẩm/phòng (bấm ô → chụp/tải qua R2 `files.upload`); toolbar search+filter, Xuất/Nhập Excel (Nhập có preview + báo dòng lỗi), bulk xóa/đổi trạng thái/xuất-đã-chọn; inline action + nút bước tiếp; mobile → card gọn.
+- **Bảng dữ liệu**: cột 1 = checkbox chọn hàng loạt (pin trái, cố định); cột 2 = STT (cố định, theo vị trí, không phải field DB); cột 3 = ảnh/avatar nếu entity là người/sản phẩm/phòng (bấm ô → chụp/tải qua R2 `files.upload`); các cột sau **resize được** (kéo mép header, lưu localStorage theo user) + nút "Cột" chọn cột hiển thị; toolbar search+filter, Xuất Excel (theo lọc/trang/đã chọn, format VN) + Nhập Excel **wizard 5 bước** (file mẫu → upload → map cột → preview validate + xử lý trùng → kết quả + file lỗi); bulk xóa/đổi trạng thái/xuất-đã-chọn; inline action + nút bước tiếp; mobile → card gọn. Spec đầy đủ: `app-factory/references/data-table-contract.md`.
 - **Form thông minh (kiểu ERPNext)**: field bắt buộc `*` đỏ, gợi ý/placeholder, Link field = Combobox tìm được (Popover+Command) có dòng "+ Thêm mới" → tạo nhanh nested → tự chọn lại vào form; nút bước-tiếp hiện ngay sau khi lưu; nút Lưu disable+loading. Stat dashboard bấm được → danh sách đã lọc.
 - **Login**: card giữa (không split trừ SaaS công khai), nền gradient/họa tiết có bản dark, shadow/radius shadcn, nút hiện mật khẩu, "Ghi nhớ đăng nhập" (TTL dài hơn), "Quên/Đăng ký" = text tĩnh "Liên hệ quản trị viên" (không self-signup).
 - **A11y tối thiểu**: `aria-label` mọi nút icon (tooltip ≠ aria-label), giữ focus ring, focus-trap + Esc trên dialog.
 - **Tài khoản owner**: KHÔNG mật khẩu mặc định cố định (random mạnh, hiện 1 lần); owner không bao giờ bị lockout.
 
-## 5 screen contract (`app-factory/references/`)
+## Screen contracts (`app-factory/references/`)
 - **frontend-360-contract.md** — contract tổng: 10 nguyên tắc (2 thiết kế desktop+mobile, 6 trạng thái/màn, permission ép ở server, chỉ `shared/format.ts`, cấm placeholder "sẽ cập nhật sau", chỉ màu CSS-var, icon lucide+aria, không tràn chữ, layout dày kiểu nội bộ). Đọc ở Pha 2/3/5.
-- **data-table-contract.md** — bảng/danh sách chính: layout, toolbar bắt buộc (search 280-420px), bulk bar, DataView desktop / MobileRecordList mobile, thứ tự cột, pagination.
+- **data-table-contract.md** — bảng/danh sách chính: layout, toolbar bắt buộc (search 280-420px), cột 1 checkbox + cột 2 STT cố định, resize + chọn cột hiển thị, Xuất/Nhập Excel wizard 5 bước, bulk bar, DataView desktop / MobileRecordList mobile, pagination.
 - **form-workflow-contract.md** — FormDrawer sizing/layout, link field ERPNext, nested create, nút footer bước-tiếp.
 - **mobile-pwa-contract.md** — mobile shell (test 390/412/768px), BottomNav + FAB 56px + sheet "Danh sách", 1 cột không cuộn ngang, safe-area, PWA install/update/offline.
-- **screen-catalog-contract.md** — cookbook từng màn: Login, Landing, Dashboard, CRUD, Detail, Settings, Import, Users, Order/POS, Appointment, Payment, Inventory.
+- **screen-catalog-contract.md** — cookbook từng màn: Login, Landing, Dashboard, CRUD, Detail, Settings, Import, Users, Order/POS, Appointment, Payment, Inventory (mã vạch), Kanban/Pipeline, Tích hợp AI (query DB đúng phân quyền), layout 3 cột list–detail–context.
+- **media-capture-contract.md** — ảnh chụp mọi điểm nghiệp vụ (sản phẩm, chân dung hồ sơ, bằng chứng chứng từ, proof-of-delivery, trước/sau, tình trạng tiếp nhận, sự cố, selfie chấm công), chữ ký tay, sinh QR (VietQR thanh toán, check-in, QR trên phiếu in, chia sẻ, truy xuất), OCR/AI trên ảnh.
 
 ## Nguồn thẩm quyền
 - `C:\AppWeb\.claude\skills\appweb-frontend\SKILL.md` (+ `references\shell-mobile-pwa.md`, `frontend-retrofit-playbook.md`).
-- `C:\AppWeb\.claude\skills\app-factory\references\{frontend-360,data-table,form-workflow,mobile-pwa,screen-catalog}-contract.md`.
+- `C:\AppWeb\.claude\skills\app-factory\references\{frontend-360,data-table,form-workflow,mobile-pwa,screen-catalog,media-capture}-contract.md`.
 - `C:\AppWeb\templates\frontend-kit\` (manifest.json + rules/ + blueprints/ + registry/ + component-contracts/).
 - `C:\AppWeb\RULES.md` (§ Tech stack UI, § Frontend Screen Contracts, § desktop/mobile tách biệt, § catalog shadcn, § DataView, § skeleton/empty/a11y/format).

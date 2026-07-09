@@ -249,8 +249,11 @@ Form:
 ## Tích hợp AI trong app
 
 - Mỗi app phải có **tối thiểu 1 điểm AI hữu dụng thật** (ghi rõ trong BRD, không phải gimmick), chọn trong 3 dạng:
-  1. **Trợ lý hỏi đáp dữ liệu**: hỏi bằng tiếng Việt ("tháng này lãi bao nhiêu", "khách nào sắp hết hạn") → trả lời từ số liệu thật. Model KHÔNG truy vấn DB trực tiếp — chỉ gọi qua API nội bộ đã có phân quyền, row-level security giữ nguyên theo session người hỏi.
-  2. **Soạn thảo/tóm tắt**: nháp tin nhắn nhắc nợ/nhắc lịch cho khách, mô tả sản phẩm, tóm tắt lịch sử khách trước khi gọi.
+  1. **Trợ lý hỏi đáp dữ liệu — AI PHẢI QUERY DATABASE THẬT để trả lời, và ĐÚNG PHÂN QUYỀN người hỏi**: hỏi bằng tiếng Việt ("tháng này lãi bao nhiêu", "khách nào sắp hết hạn") → AI truy vấn D1 lấy số thật rồi trả lời, kèm nguồn (kỳ, bộ lọc). Cấm trả lời chay từ trí nhớ model, cấm số ước đoán. Cách query an toàn (chọn 1, ghi rõ trong BRD):
+     - **Tool-calling (mặc định)**: AI gọi bộ query/tool đã định nghĩa sẵn (doanh thu theo kỳ, tồn theo kho, công nợ theo khách…), mọi tool chạy DƯỚI SESSION CỦA NGƯỜI HỎI — role + row-level security áp y hệt như người đó tự bấm màn hình (staff chỉ hỏi được chi nhánh mình, không bao giờ thấy lương người khác).
+     - **AI sinh SQL (chỉ khi tool không phủ hết)**: bắt buộc connection read-only, whitelist bảng/cột được phép, server TỰ chèn điều kiện scope (tenant/chi nhánh/role) vào mọi query — không nhờ model tự giác, giới hạn số dòng + timeout.
+     - Câu hỏi chạm dữ liệu ngoài quyền → trả lời thẳng "bạn không có quyền xem dữ liệu này", không lộ một phần.
+  2. **Soạn thảo/tóm tắt**: nháp tin nhắn nhắc nợ/nhắc lịch cho khách, mô tả sản phẩm, tóm tắt lịch sử khách trước khi gọi — dữ liệu nền cũng lấy từ DB theo đúng phân quyền như trên.
   3. **Gợi ý theo ngữ cảnh**: gợi ý bước tiếp theo, phát hiện bất thường (tồn lệch, doanh thu tụt) đẩy lên dashboard/notification.
 - Chạy trên **Workers AI / AI Gateway** (rẻ, cùng hạ tầng Cloudflare); mặc định model nhỏ, chỉ nâng model khi nghiệp vụ cần.
 - **Mọi output AI là bản nháp**: người dùng duyệt/sửa trước khi lưu hay gửi đi (đặc biệt tin nhắn cho khách, số liệu tài chính). AI không tự ghi DB, không tự gửi tin.

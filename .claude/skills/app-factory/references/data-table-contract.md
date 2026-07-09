@@ -34,16 +34,46 @@ Mobile:
 
 ## Cột bắt buộc trên desktop
 
-Thứ tự chuẩn:
+Thứ tự chuẩn (đánh số theo cột NHÌN THẤY, từ trái sang):
 
-0. **Selection rail / checkbox chọn dòng**: nằm pin trái trước các cột dữ liệu, rộng 40-48px, có checkbox chọn tất cả ở header. Đây là vùng chọn hàng loạt, không tính là cột dữ liệu số 1. Bắt buộc để xóa hàng loạt/export theo lựa chọn/bulk status.
-1. **STT**: cột dữ liệu đầu tiên, rộng 56-72px. Hiển thị số thứ tự theo vị trí hiện tại sau filter/sort/pagination, không lưu DB, không dùng làm id.
-2. **Hình ảnh/Avatar**: cột dữ liệu thứ hai nếu entity có thể có ảnh hoặc liên quan người/vật/sản phẩm/phòng/dịch vụ. Rộng 64-88px.
-3. **Thông tin chính**: tên/mã/title + subtitle quan trọng. Đây là cột đầu tiên người dùng đọc thật.
-4. Các cột nghiệp vụ theo app: trạng thái, ngày, tiền, người phụ trách, chi nhánh, số lượng, hạn, ghi chú ngắn.
-5. **Hành động nhanh**: cột cuối, sticky right nếu bảng rộng.
+1. **Cột 1 — Checkbox chọn hàng loạt (CỐ ĐỊNH)**: pin trái, rộng 40-48px, checkbox chọn-tất-cả ở header. Không resize, không ẩn được, không di chuyển. Phục vụ xóa hàng loạt/export theo lựa chọn/bulk status.
+2. **Cột 2 — STT (CỐ ĐỊNH)**: pin trái cạnh checkbox, rộng 56-72px. Số thứ tự theo vị trí hiện tại sau filter/sort/pagination, không lưu DB, không dùng làm id. Không ẩn, không di chuyển.
+3. **Cột 3 — Hình ảnh/Avatar**: nếu entity có ảnh hoặc liên quan người/vật/sản phẩm/phòng/dịch vụ. Rộng 64-88px.
+4. **Thông tin chính**: tên/mã/title + subtitle quan trọng. Đây là cột đầu tiên người dùng đọc thật.
+5. Các cột nghiệp vụ theo app: trạng thái, ngày, tiền, người phụ trách, chi nhánh, số lượng, hạn, ghi chú ngắn.
+6. **Hành động nhanh**: cột cuối, sticky right nếu bảng rộng.
 
 Nếu bảng không có ảnh thật sự cần thiết (vd audit log thuần hệ thống), cột ảnh có thể bỏ nhưng phải ghi lý do trong BRD/screen spec. Bảng entity người/sản phẩm/phòng/dịch vụ/khách hàng/nhân sự không được bỏ ảnh.
+
+## Cột tự do: resize + chọn cột hiển thị (BẮT BUỘC)
+
+Áp cho mọi cột TRỪ cột 1 (checkbox), cột 2 (STT) và cột action:
+
+- **Resize theo ý người dùng**: kéo mép phải của header cột để đổi độ rộng (con trỏ `col-resize`, có vạch chỉ báo khi kéo); mỗi cột có `min-width` để không bóp nát nội dung; double-click mép header = auto-fit theo nội dung.
+- **Chọn cột hiển thị**: nút "Cột" trên toolbar mở dropdown/popover liệt kê mọi cột kèm checkbox bật/tắt; cột bắt buộc (checkbox, STT, thông tin chính, action) bị khóa không cho tắt; có nút "Mặc định" để khôi phục.
+- **Ghi nhớ theo người dùng**: độ rộng + tập cột hiển thị (+ thứ tự cột nếu có kéo-thả cột — nice-to-have) lưu `localStorage` theo key `<app>:<bảng>:<userId>`, tự áp lại lần sau; đúng phân tầng URL = nội dung lọc, localStorage = sở thích, D1 = saved view chia sẻ chung.
+- Đổi cột hiển thị KHÔNG đổi dữ liệu export mặc định (xem mục Excel dưới) nhưng phải có lựa chọn "xuất theo cột đang hiển thị".
+
+## Xuất / Nhập Excel — bảng nghiệp vụ chính LUÔN phải có
+
+### Xuất Excel
+
+- Luôn có trên toolbar; xuất theo đúng **bộ lọc + sort hiện tại** (không phải chỉ trang đang xem); nếu có dòng đang chọn → bulk bar có "Xuất Excel đã chọn".
+- Hộp thoại xuất cho chọn: phạm vi (tất cả theo lọc / trang hiện tại / đã chọn) và cột (tất cả cột nghiệp vụ / cột đang hiển thị).
+- Format đúng chuẩn VN qua `shared/format.ts`: ngày `dd/MM/yyyy`, tiền số nguyên có phân cách, trạng thái xuất label tiếng Việt (không xuất mã enum thô). Header đậm, khóa dòng đầu (freeze), độ rộng cột hợp lý.
+- Tên file: `<entity>_<dd-MM-yyyy_HHmm>.xlsx`. Lib `xlsx` lazy-load theo luật lib >100KB. Xuất xong toast + ghi audit log (ai xuất, bộ lọc gì, bao nhiêu dòng) với dữ liệu nhạy cảm.
+
+### Nhập Excel — WIZARD 5 BƯỚC CHUẨN (không được làm tắt)
+
+Bước nào cũng hiện thanh tiến trình wizard (1→5), có Quay lại, đóng giữa chừng phải confirm:
+
+1. **Tải file mẫu**: nút tải `.xlsx` mẫu sinh đúng cột hệ thống + 2-3 dòng ví dụ hợp lệ + sheet "Hướng dẫn" ghi cột nào bắt buộc, kiểu dữ liệu, giá trị cho phép (vd trạng thái nhận `Đang học/Nghỉ`). Người dùng có thể bỏ qua bước này nếu đã có file.
+2. **Upload file**: nhận `.xlsx`/`.csv`, kéo-thả hoặc chọn; chặn >5MB; đọc client bằng `xlsx` (lazy); nếu file nhiều sheet cho chọn sheet; hiện 5 dòng đầu để xác nhận đúng file.
+3. **Map cột**: bảng 2 phía "Cột trong file ↔ Trường hệ thống", tự khớp trước theo tên gần đúng (không phân biệt hoa thường/dấu); cột bắt buộc chưa map thì báo đỏ và chặn Next; cột thừa trong file được đánh dấu "bỏ qua"; lựa chọn map được ghi nhớ cho lần nhập sau.
+4. **Preview + validate TOÀN BỘ trước khi ghi**: bảng preview đánh dấu từng Ô lỗi (tooltip lý do tiếng Việt: sai kiểu, thiếu bắt buộc, SĐT sai định dạng, giá trị ngoài danh mục, ngày sai…); đếm rõ "X dòng hợp lệ / Y dòng lỗi"; **check trùng** theo khóa tự nhiên (SĐT/mã/email — khai báo trong BRD) với lựa chọn xử lý: Bỏ qua dòng trùng / Ghi đè bản ghi cũ / Vẫn tạo mới; radio "Chỉ nhập dòng hợp lệ" (mặc định) hoặc "Sửa file rồi thử lại".
+5. **Import + kết quả**: chạy theo batch có progress; server validate LẠI từng dòng bằng Zod + kiểm quyền (không tin client); kết quả hiện "Đã nhập X, ghi đè Y, bỏ qua Z, lỗi W" + nút **tải file lỗi** (`.xlsx` chứa nguyên các dòng lỗi kèm cột "Lý do lỗi" để sửa xong nhập lại); ghi audit log (ai nhập, file gì, bao nhiêu dòng); refetch bảng ngay.
+
+Quy tắc server cho import: endpoint riêng, batch transaction từng nhóm (lỗi nhóm nào rollback nhóm đó, không nhập nửa vời im lặng), rate-limit, và mọi dòng đi qua đúng validation/permission như tạo tay từng bản ghi.
 
 ## Cột hình ảnh/avatar
 
@@ -157,10 +187,15 @@ Phân biệt 3 trạng thái:
 
 ## Checklist bảng
 
-- [ ] Cột 1 checkbox.
-- [ ] Có selection rail/checkbox pin trái trước cột dữ liệu.
-- [ ] Cột dữ liệu 1 là STT.
-- [ ] Cột dữ liệu 2 là ảnh/avatar nếu entity cần.
+- [ ] Cột 1 = checkbox chọn hàng loạt, pin trái, cố định.
+- [ ] Cột 2 = STT, cố định.
+- [ ] Cột 3 = ảnh/avatar nếu entity cần.
+- [ ] Các cột còn lại resize được (kéo mép header, min-width, double-click auto-fit).
+- [ ] Nút "Cột" chọn cột hiển thị (cột bắt buộc bị khóa, có nút Mặc định).
+- [ ] Độ rộng + cột hiển thị lưu localStorage theo user, tự áp lại.
+- [ ] Xuất Excel: theo lọc hiện tại / trang / đã chọn; format VN; audit log.
+- [ ] Nhập Excel: đủ wizard 5 bước (file mẫu → upload → map cột → preview validate + xử lý trùng → kết quả + file lỗi tải về).
+- [ ] Server validate lại từng dòng import bằng Zod + quyền.
 - [ ] Bấm ảnh admin có chụp/tải lên.
 - [ ] Search theo trường rõ ràng.
 - [ ] Filter trạng thái/ngày/scope theo app.
