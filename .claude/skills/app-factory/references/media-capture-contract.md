@@ -45,11 +45,24 @@ Dùng MỘT helper sinh QR chung toàn app (lib nhẹ vd `qrcode`, ảnh chụp 
 4. **QR chia sẻ công khai**: menu bàn cho quán (mỗi bàn 1 QR kèm mã bàn), link khách tự tra cứu đơn/lịch hẹn, form đăng ký/tập thử.
 5. **QR truy xuất nguồn gốc**: tem lô/sản phẩm mở trang công khai lịch sử (nông trại VietGAP, thực phẩm).
 
-## OCR & AI trên ảnh (nối mục Tích hợp AI của screen-catalog)
+## OCR & Parse tập tin — gợi ý điền (AI intake, nối mục Tích hợp AI của screen-catalog)
 
-- CCCD autofill đã là chuẩn (frontend-ui.md).
-- Chụp hóa đơn giấy → AI đọc số tiền/ngày/tên NCC → **prefill bản nháp** phiếu chi, người dùng duyệt rồi mới lưu (đúng luật "output AI là bản nháp").
-- Nice-to-have: đọc số đồng hồ điện/nước từ ảnh (app lưu trú/căn hộ), gợi ý tên sản phẩm từ ảnh.
+Luật chung: **mọi form nhập liệu có nguồn gốc giấy tờ/file thật phải có nút "Điền từ ảnh/tệp"** — chụp/kéo-thả/paste vào là ra bản nháp đã điền sẵn; ô do AI điền đánh dấu nhìn thấy được (nền nhạt/icon ✨) chờ người kiểm rồi lưu. Trường AI không chắc (confidence thấp/ảnh mờ) → ĐỂ TRỐNG, không đoán bừa.
+
+Nguồn phải hỗ trợ:
+
+| Nguồn | Parse ra gì |
+|---|---|
+| Ảnh CCCD | Hồ sơ người: họ tên, ngày sinh, địa chỉ… (chuẩn jsqr có sẵn) |
+| Ảnh hóa đơn/biên nhận giấy | Phiếu chi: số tiền, ngày, tên NCC, hạng mục gợi ý |
+| Ảnh danh thiếp | Khách hàng mới: tên, SĐT, email, công ty |
+| Ảnh/PDF bảng kê NCC | Dòng hàng phiếu nhập kho: tên hàng, SL, đơn giá |
+| **Text dán từ Zalo/Messenger** | Khách nhắn "danh sách 20 bạn lớp A: Lan 09xx, Minh 09xx…" → parse thành 20 bản ghi nháp (tên + SĐT), duyệt hàng loạt rồi lưu |
+| Excel/CSV | Đi qua wizard nhập của `data-table-contract.md` (AI hỗ trợ map cột lạ) |
+| Ảnh đồng hồ điện/nước | Chỉ số kỳ này (app lưu trú/căn hộ) — kèm ảnh làm bằng chứng |
+
+- Điểm áp dụng BẮT BUỘC khi app có nghiệp vụ tương ứng: tạo khách nhanh từ danh thiếp/tin nhắn dán; phiếu chi từ ảnh hóa đơn; nhập kho từ bảng kê; hồ sơ từ CCCD; chỉ số điện nước từ ảnh.
+- Kỹ thuật: Workers AI (vision/OCR) qua AI Gateway; mọi kết quả là bản nháp theo luật AI; log các ca parse sai để chỉnh prompt.
 
 ## Nice-to-have media
 

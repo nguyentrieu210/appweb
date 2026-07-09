@@ -24,6 +24,51 @@
 9. Text trong nút/card/badge không được tràn. Trên mobile, ẩn bớt chữ phụ bằng `hidden sm:inline`, không để nút xuống nhiều dòng lộn xộn.
 10. App vận hành nội bộ phải ưu tiên tốc độ thao tác, đọc nhanh, mật độ hợp lý. Không dùng layout marketing trong dashboard.
 
+## Tách desktop ↔ mobile — LUẬT CỨNG, KHÔNG THƯƠNG LƯỢNG
+
+Hai giao diện là HAI BẢN RIÊNG RẼ, không dùng chung phần render:
+
+- Mỗi màn hình nghiệp vụ có bản desktop và bản mobile là **2 cây component render riêng** (vd `KhachHangTableDesktop` / `KhachHangListMobile`) — CẤM một cây JSX chung nhồi className responsive chằng chịt để "chạy cả hai": kết quả luôn là cả hai cùng dở, sửa bên này vỡ bên kia.
+- Cái gì DÙNG CHUNG: toàn bộ logic/data — hooks, query/mutation, validation, permission, `shared/format.ts` — viết một lần. Cái gì RIÊNG RẼ: toàn bộ render, bố cục, tương tác.
+- **Breakpoint duy nhất toàn app**: `< 768px` = mobile, `≥ 768px` = desktop. Switch tại MỘT chỗ (`useIsMobile()` hoặc cặp `hidden md:block` / `md:hidden` bọc 2 cây) — cấm mỗi màn tự chế breakpoint khác. Test bắt buộc ở 390 / 412 / 768 / 1280 / 1536px.
+- Bảng quy đổi bắt buộc từng cặp (chi tiết tới nhỏ nhất):
+
+| Desktop | Mobile |
+|---|---|
+| Sidebar trái thu gọn được | BottomNav + FAB (không hamburger-sidebar làm menu chính) |
+| DataView bảng đầy đủ cột | MobileRecordList dạng card (tuyệt đối không bảng cuộn ngang) |
+| FormDrawer trượt từ phải | FormDrawer full-screen, header + nút Lưu sticky |
+| Toolbar filter ngang | Search full-width + filter trong bottom sheet / chips |
+| Hover, tooltip | Không dựa vào hover — mọi thông tin phải bấm được |
+| Bulk bar nổi trên bảng | Bottom action bar (không bị BottomNav che) |
+| Dialog/modal giữa màn | Sheet trượt từ đáy |
+| Menu chuột phải / icon dày | Long-press hoặc nút ⋯ |
+| Phím tắt Ctrl+K, ↑↓, Esc | Nút tìm trên topbar, không phụ thuộc bàn phím |
+| Layout 3 cột list–detail–context | 3 màn stack điều hướng tiến/lùi |
+| Kanban kéo-thả | Bấm thẻ → action sheet "Chuyển giai đoạn…" |
+| In: mở tab preview | In: share sheet / tải PDF |
+
+- Touch target mobile ≥ 44×44px, khoảng cách giữa các nút bấm ≥ 8px; input `font-size ≥ 16px` (chặn iOS tự zoom).
+- CẤM tuyệt đối trên mobile: cuộn ngang cả trang (carousel chủ đích thì được), text tràn làm nút xuống 2 dòng, phần tử fixed che nội dung/FAB.
+
+## Autofix — phát hiện & tự sửa vi phạm (bắt buộc khi build/verify UI)
+
+Khi build xong một màn hoặc verify, tự soi ở đủ các breakpoint; gặp triệu chứng thì áp đúng thuốc, không hỏi lại:
+
+| Triệu chứng | Autofix |
+|---|---|
+| Trang cuộn ngang trên mobile | Truy phần tử vượt viewport (outline debug từng khối), thay width cứng bằng `w-full max-w-full`, thêm `min-w-0` cho con của flex, `overflow-x-auto` CHỈ cho khối dữ liệu chủ đích |
+| Bảng render trên mobile | Thay bằng MobileRecordList card theo `data-table-contract.md` — không bọc `overflow-x-auto` cho xong |
+| Chữ tràn / nút gãy 2 dòng | `truncate` + tooltip (desktop); mobile ẩn chữ phụ `hidden sm:inline`, giữ icon + aria-label |
+| Nội dung bị BottomNav/FAB che | Thêm padding đáy đúng chiều cao nav thật (`pb-20`+) + `safe-area-inset-bottom` |
+| Modal/drawer cao hơn màn hình | `max-h-[85vh] overflow-y-auto` + hàng nút sticky đáy |
+| Action chỉ hiện khi hover | Thêm đường bấm tương đương (nút ⋯ luôn hiển thị) |
+| Desktop "co nhỏ" giả làm mobile | Tách thành 2 cây component theo luật trên — không vá thêm className |
+| Bàn phím che input đang gõ | `scrollIntoView({block:"center"})` khi focus + form scroll được |
+| Một cây JSX chung 2 giao diện đã quá rối | Dừng vá — tách hẳn 2 cây, chuyển logic vào hook chung |
+
+Sau autofix: verify lại đủ 390/412/768/1280, chụp screenshot từng breakpoint làm bằng chứng hoàn thành.
+
 ## Shell bắt buộc
 
 Desktop:

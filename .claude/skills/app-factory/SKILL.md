@@ -30,7 +30,9 @@ Nếu việc chủ yếu là UI/frontend, dùng skill riêng `appweb-frontend` �
 - Form/field liên kết/workflow: `references/form-workflow-contract.md`.
 - Mobile shell/PWA/bottom nav/FAB: `references/mobile-pwa-contract.md`.
 - Login/Landing/Dashboard/CRUD/Settings/Import/Order/POS/Appointment/Payment/Inventory/Kanban/AI/3-cột: `references/screen-catalog-contract.md`.
-- Ảnh chụp/đính kèm/chữ ký/QR sinh mã: `references/media-capture-contract.md`.
+- Ảnh chụp/đính kèm/chữ ký/QR sinh mã/OCR-parse gợi ý điền: `references/media-capture-contract.md`.
+- In ấn (hóa đơn nhiệt/phiếu A4-A5/tem): `references/print-contract.md`.
+- Thông báo/Zalo Business/nhắc hạn/gia hạn: `references/notify-contract.md`.
 Các file này cùng `templates/frontend-kit/` là "screen contract": nếu BRD hoặc code thiếu mục áp dụng thì chưa qua cổng UI.
 
 ---
@@ -74,7 +76,12 @@ Bắt buộc phải tạo hoặc viết lại tài liệu `<App>/docs/BRD.md` (�
     7.  **Kanban/Pipeline**: dữ liệu chảy theo giai đoạn (khách hàng/lead, công đoạn sản xuất, đơn hàng, việc giao nhân viên) bắt buộc có view kanban kéo-thả song song với bảng — spec ở `references/screen-catalog-contract.md` mục Kanban/Pipeline.
     8.  **Tích hợp AI**: mỗi app tối thiểu 1 điểm AI hữu dụng thật (hỏi đáp dữ liệu / soạn thảo / gợi ý); trợ lý hỏi đáp PHẢI query database thật để trả lời và đúng phân quyền người hỏi (tool-calling theo session, hoặc SQL read-only + scope server tự chèn); output AI ghi/gửi luôn là bản nháp người duyệt — spec ở `references/screen-catalog-contract.md` mục Tích hợp AI.
     9.  **Layout 3 cột (list–detail–context)** cho các trang xử lý hàng đợi (duyệt, hội thoại/CSKH, giao việc, đối soát) — spec ở `references/screen-catalog-contract.md` mục Layout 3 cột.
-    10. **Ảnh chụp – chữ ký – QR sinh mã**: rà bảng điểm-chụp-bắt-buộc (ảnh sản phẩm, chân dung nhân sự/hồ sơ người, ảnh bằng chứng gắn chứng từ thu-chi/nhập-xuất, proof-of-delivery, trước/sau dịch vụ, tình trạng tiếp nhận, sự cố, selfie chấm công); chữ ký tay cho bàn giao/nhận tiền; VietQR khi có thu tiền + QR trên mọi phiếu in — spec chi tiết ở `references/media-capture-contract.md`.
+    10. **Ảnh chụp – chữ ký – QR sinh mã**: rà bảng điểm-chụp-bắt-buộc (ảnh sản phẩm, chân dung nhân sự/hồ sơ người, ảnh bằng chứng gắn chứng từ thu-chi/nhập-xuất, proof-of-delivery, trước/sau dịch vụ, tình trạng tiếp nhận, sự cố, selfie chấm công); chữ ký tay cho bàn giao/nhận tiền; VietQR khi có thu tiền + QR trên mọi phiếu in; **OCR & parse tập tin gợi ý điền** (CCCD, hóa đơn giấy, danh thiếp, bảng kê NCC, text dán từ Zalo → prefill bản nháp) — spec chi tiết ở `references/media-capture-contract.md`.
+    11. **In ấn**: hóa đơn máy in nhiệt 58/80mm (POS bắt buộc, in tự động sau thanh toán), phiếu A4/A5 có khu chữ ký + số chứng từ + QR + tiền bằng chữ, tem mã vạch in hàng loạt — spec ở `references/print-contract.md`.
+    12. **Nhắc & nhắn khách đa kênh**: in-app + Web Push + **cổng nối Zalo Business (OA/ZNS) BẮT BUỘC có ở mọi app** (Settings kết nối, adapter chung, chưa nối vẫn chạy) + SMS/email tùy chọn; nhắc T-7/T-3/T-1 hết hạn, nhắc lịch hẹn, nhắc nợ; chu kỳ–hạn–**gia hạn 1 chạm** — spec ở `references/notify-contract.md`.
+    13. **Mã sinh tự động MỌI loại** (mã KH/SP/đơn/phiếu/nhân viên/hợp đồng): ô mã tự điền sẵn — người dùng không phải nghĩ mã; chứng từ cấp số lúc lưu, hủy giữ số; server cấp số duy nhất — spec ở `references/screen-catalog-contract.md` mục Mã & đánh số.
+    14. **Calendar view** Ngày/Tuần/Tháng, desktop kéo-thả dời hẹn, khi app có lịch/phòng/ca — spec ở `references/screen-catalog-contract.md` mục Calendar.
+    15. **Tiện VN + niềm tin dữ liệu**: SĐT bấm gọi + chat Zalo, địa chỉ 2 cấp mới + mở Maps, tìm không dấu; nút xuất TOÀN BỘ dữ liệu trong Settings; [TÍCH HỢP] đối soát ngân hàng tự động khớp VietQR; biểu đồ thống nhất theo token — spec ở `references/screen-catalog-contract.md` mục Tiện ích VN.
 *   **Nguyên tắc "Giao diện thật, không placeholder" (No UI Placeholders)**:
     *   Tất cả các đặc tả màn hình (MVP Screens) phải mô tả chi tiết 100% các component được sử dụng, các trạng thái rỗng (empty state 3 trạng thái), skeleton loader khớp cấu trúc dữ liệu, các nút bấm inline action, các popup confirm, thông báo lỗi bằng tiếng Việt. Không dùng các cụm từ "sau này sẽ cập nhật", "hình ảnh tượng trưng", hoặc "dùng dữ liệu giả".
 

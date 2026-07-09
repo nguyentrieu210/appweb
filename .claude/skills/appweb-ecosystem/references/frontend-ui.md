@@ -43,7 +43,9 @@
 - **form-workflow-contract.md** — FormDrawer sizing/layout, link field ERPNext, nested create, nút footer bước-tiếp.
 - **mobile-pwa-contract.md** — mobile shell (test 390/412/768px), BottomNav + FAB 56px + sheet "Danh sách", 1 cột không cuộn ngang, safe-area, PWA install/update/offline.
 - **screen-catalog-contract.md** — cookbook từng màn: Login, Landing, Dashboard, CRUD, Detail, Settings, Import, Users, Order/POS, Appointment, Payment, Inventory (mã vạch), Kanban/Pipeline, Tích hợp AI (query DB đúng phân quyền), layout 3 cột list–detail–context.
-- **media-capture-contract.md** — ảnh chụp mọi điểm nghiệp vụ (sản phẩm, chân dung hồ sơ, bằng chứng chứng từ, proof-of-delivery, trước/sau, tình trạng tiếp nhận, sự cố, selfie chấm công), chữ ký tay, sinh QR (VietQR thanh toán, check-in, QR trên phiếu in, chia sẻ, truy xuất), OCR/AI trên ảnh.
+- **media-capture-contract.md** — ảnh chụp mọi điểm nghiệp vụ (sản phẩm, chân dung hồ sơ, bằng chứng chứng từ, proof-of-delivery, trước/sau, tình trạng tiếp nhận, sự cố, selfie chấm công), chữ ký tay, sinh QR (VietQR thanh toán, check-in, QR trên phiếu in, chia sẻ, truy xuất), OCR & parse tập tin gợi ý điền (CCCD/hóa đơn/danh thiếp/bảng kê/text Zalo).
+- **print-contract.md** — in ấn: hóa đơn nhiệt 58/80mm, phiếu A4/A5 (chữ ký + số chứng từ + QR + tiền bằng chữ), tem mã vạch in hàng loạt, print CSS + Settings in.
+- **notify-contract.md** — thông báo đa kênh: in-app bell, Web Push, cổng nối Zalo Business (OA/ZNS) bắt buộc, SMS/email; nhắc T-7/T-3/T-1, template biến + log gửi + opt-out; chu kỳ–hạn–gia hạn 1 chạm.
 
 ## Nguồn thẩm quyền
 - `C:\AppWeb\.claude\skills\appweb-frontend\SKILL.md` (+ `references\shell-mobile-pwa.md`, `frontend-retrofit-playbook.md`).

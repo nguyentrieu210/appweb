@@ -11,7 +11,8 @@ Thứ tự từ trên xuống:
 3. Thanh bulk action chỉ hiện khi có dòng được chọn.
 4. DataView desktop hoặc MobileRecordList mobile.
 5. Pagination/footer.
-6. FormDrawer/DetailDrawer nằm ngoài flow, mở khi tạo/sửa/xem.
+6. FormDrawer nằm ngoài flow, chỉ dùng cho TẠO MỚI/SỬA. XEM chi tiết trên desktop đi theo layout 3 cột mặc định (`screen-catalog-contract.md`): bấm dòng → bảng co thành cột trái + chi tiết cột giữa + ngữ cảnh/hành động cột phải; mobile mở màn chi tiết dạng stack.
+7. Toolbar bảng nghiệp vụ chính có ô **"Hỏi AI"** (dịch câu hỏi tự nhiên thành bộ lọc + câu trả lời) theo danh mục "AI trong bảng" của `screen-catalog-contract.md`.
 
 ## Toolbar bắt buộc
 

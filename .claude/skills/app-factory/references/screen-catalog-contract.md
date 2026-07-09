@@ -248,24 +248,84 @@ Form:
 
 ## Tích hợp AI trong app
 
-- Mỗi app phải có **tối thiểu 1 điểm AI hữu dụng thật** (ghi rõ trong BRD, không phải gimmick), chọn trong 3 dạng:
+Hai chỉ tiêu cứng, BRD phải kê bảng chứng minh:
+
+- **Hỏi đáp AI phủ ≥ 80% nghiệp vụ app**: bộ tool query phải phủ tối thiểu 80% nghiệp vụ chính — mỗi module (khách, đơn/lịch, thu chi, tồn kho, công nợ, nhân sự, báo cáo…) có đủ tool: đếm/tổng theo kỳ, danh sách theo trạng thái, tra cứu 1 bản ghi, so sánh kỳ trước. BRD kèm **danh mục câu hỏi mẫu ≥5 câu/module** và test trả lời đúng trước khi coi là xong; câu ngoài phạm vi → AI nói thẳng "chưa hỗ trợ", không đoán.
+- **≥ 80% form và bảng nghiệp vụ chính có ít nhất 1 điểm AI nhúng** — chọn đích danh từ 2 danh mục "AI trong form" / "AI trong bảng" bên dưới; BRD kê bảng "màn hình × điểm AI" cho từng form/bảng.
+
+3 dạng AI nền tảng:
   1. **Trợ lý hỏi đáp dữ liệu — AI PHẢI QUERY DATABASE THẬT để trả lời, và ĐÚNG PHÂN QUYỀN người hỏi**: hỏi bằng tiếng Việt ("tháng này lãi bao nhiêu", "khách nào sắp hết hạn") → AI truy vấn D1 lấy số thật rồi trả lời, kèm nguồn (kỳ, bộ lọc). Cấm trả lời chay từ trí nhớ model, cấm số ước đoán. Cách query an toàn (chọn 1, ghi rõ trong BRD):
      - **Tool-calling (mặc định)**: AI gọi bộ query/tool đã định nghĩa sẵn (doanh thu theo kỳ, tồn theo kho, công nợ theo khách…), mọi tool chạy DƯỚI SESSION CỦA NGƯỜI HỎI — role + row-level security áp y hệt như người đó tự bấm màn hình (staff chỉ hỏi được chi nhánh mình, không bao giờ thấy lương người khác).
      - **AI sinh SQL (chỉ khi tool không phủ hết)**: bắt buộc connection read-only, whitelist bảng/cột được phép, server TỰ chèn điều kiện scope (tenant/chi nhánh/role) vào mọi query — không nhờ model tự giác, giới hạn số dòng + timeout.
      - Câu hỏi chạm dữ liệu ngoài quyền → trả lời thẳng "bạn không có quyền xem dữ liệu này", không lộ một phần.
   2. **Soạn thảo/tóm tắt**: nháp tin nhắn nhắc nợ/nhắc lịch cho khách, mô tả sản phẩm, tóm tắt lịch sử khách trước khi gọi — dữ liệu nền cũng lấy từ DB theo đúng phân quyền như trên.
   3. **Gợi ý theo ngữ cảnh**: gợi ý bước tiếp theo, phát hiện bất thường (tồn lệch, doanh thu tụt) đẩy lên dashboard/notification.
+### AI trong FORM — danh mục điểm đặt cụ thể (chọn theo form app có)
+
+| Form | Điểm AI nhúng |
+|---|---|
+| Tạo khách hàng | Nút "Điền từ ảnh/tin nhắn": danh thiếp/CCCD/text dán từ Zalo → parse prefill (xem `media-capture-contract.md`); cảnh báo trùng khách (SĐT/tên gần giống) |
+| Phiếu chi | Chụp hóa đơn giấy → OCR prefill số tiền/ngày/NCC; gợi ý hạng mục chi theo lịch sử NCC đó |
+| Phiếu nhập kho | Parse bảng kê NCC (ảnh/PDF/Excel) → prefill dòng hàng; gợi ý giá nhập từ lần trước + cảnh báo giá lệch bất thường |
+| Sản phẩm/dịch vụ | Gợi ý mô tả bán hàng từ tên + ảnh; gợi ý danh mục; gợi ý giá bán từ giá vốn + biên lãi quen dùng |
+| Đặt lịch/hẹn | Gợi ý khung giờ trống hợp lý (nhân viên rảnh + thói quen khách); phát hiện trùng lịch ngay khi chọn |
+| Đơn hàng | Gợi ý sản phẩm theo lịch sử mua của khách đang chọn |
+| Tin nhắn/nhắc nợ/nhắc lịch | AI soạn nháp theo template + ngữ cảnh khách (nợ bao nhiêu, hẹn khi nào) — người bấm gửi |
+| Giao việc | Gợi ý người nhận phù hợp (đang ít việc, đúng kỹ năng/ca) |
+| Mọi ô mô tả/ghi chú dài | Nút "Viết giúp" / "Tóm tắt lại" |
+
+### AI trong BẢNG — danh mục điểm đặt cụ thể (chọn theo bảng app có)
+
+| Bảng/màn | Điểm AI nhúng |
+|---|---|
+| Mọi bảng nghiệp vụ chính | Ô **"Hỏi AI"** trên toolbar: gõ tự nhiên "khách 3 tháng chưa quay lại" → AI dịch thành bộ lọc áp luôn vào bảng + 1 câu trả lời tổng hợp |
+| Bảng có dòng bất thường | Badge cảnh báo AI trên dòng: tồn lệch kiểm kê, nợ quá hạn lâu, giá bán dưới vốn, lịch chồng chéo |
+| Cột giữa/phải layout 3 cột | "Tóm tắt bản ghi này": lịch sử mua/hẹn/nợ của khách thành 1 đoạn trước khi gọi/gặp |
+| Bulk bar | Chọn N dòng → "Soạn tin hàng loạt": AI viết nháp cá nhân hóa từng khách, duyệt từng tin rồi gửi qua `notify-contract.md` |
+| Import Excel (wizard bước map cột) | AI tự map khi tên cột lạ/viết tắt, kèm confidence |
+| Dashboard KPI | Nút "Vì sao?" trên số liệu: AI giải thích tăng/giảm từ dữ liệu thật (đúng phân quyền) |
+
+### Luật vận hành AI
+
 - Chạy trên **Workers AI / AI Gateway** (rẻ, cùng hạ tầng Cloudflare); mặc định model nhỏ, chỉ nâng model khi nghiệp vụ cần.
-- **Mọi output AI là bản nháp**: người dùng duyệt/sửa trước khi lưu hay gửi đi (đặc biệt tin nhắn cho khách, số liệu tài chính). AI không tự ghi DB, không tự gửi tin.
-- UI: entry point thống nhất — nút AI ở header (cạnh Ctrl+K) hoặc panel ngữ cảnh trong layout 3 cột (mục dưới); không rải nút AI lung tung mỗi màn một kiểu.
+- **Mọi output AI là bản nháp**: người dùng duyệt/sửa trước khi lưu hay gửi đi (đặc biệt tin nhắn cho khách, số liệu tài chính). AI không tự ghi DB, không tự gửi tin. Ô form do AI điền phải đánh dấu nhìn thấy được (nền nhạt/icon ✨) tới khi người dùng chạm vào.
+- Dữ liệu AI đọc luôn đúng phân quyền người dùng đang hỏi (như mục 1); AI không thấy gì mà người đó không thấy.
+- UI: entry point thống nhất — nút AI ở header (cạnh Ctrl+K) + panel ngữ cảnh ở cột phải layout 3 cột; điểm nhúng trong form/bảng theo đúng 2 danh mục trên, không rải nút AI lung tung mỗi màn một kiểu.
 
-## Layout 3 cột kiểu Codex (list – detail – context)
+## Layout 3 cột kiểu Codex (list – detail – context) — MẶC ĐỊNH ~80% màn hình desktop
 
-- **Dùng cho trang làm việc dạng "xử lý lần lượt từng bản ghi"** — nơi người dùng ngồi cả buổi đi qua hàng đợi: hộp thư duyệt (duyệt chứng từ/đề xuất/đơn), CSKH-hội thoại (tin nhắn, ticket, Zalo), giao việc & theo dõi task, đối soát giao dịch, màn chi tiết deal/khách trong pipeline.
-- Cấu trúc: **trái** = danh sách hẹp (~280–320px) có tìm/lọc + trạng thái đọc/chưa xử lý, chọn bằng phím ↑↓; **giữa** = chi tiết bản ghi đang chọn (form/timeline/nội dung); **phải** = ngữ cảnh & hành động (thông tin liên quan, audit trail, nút bước-tiếp-theo, trợ lý AI nếu có).
-- Responsive: ≥1280px đủ 3 cột; laptop nhỏ → cột phải thu thành drawer bật từ cạnh; mobile → 3 màn stack điều hướng tiến/lùi (list → detail → context).
-- Xử lý xong một bản ghi tự nhảy sang bản ghi kế tiếp trong danh sách (giữ mạch làm việc).
-- CRUD list thường **KHÔNG** dùng 3 cột — vẫn theo Data Table Contract; 3 cột chỉ cho luồng hàng đợi ở trên.
+- **Luật mặc định**: mọi màn hình nghiệp vụ chính trên desktop dùng 3 cột — danh sách khách, sản phẩm, đơn hàng, phiếu thu/chi, hợp đồng, học viên/hội viên, tồn kho, công việc, ticket/hội thoại, hàng đợi duyệt, deal pipeline… Chỉ nhóm sau ĐƯỢC MIỄN (~20%, BRD phải nêu tên + lý do): Dashboard (grid số liệu), POS (2 vùng món–giỏ), Kanban (bảng cột riêng), Calendar (toàn màn), Settings (2 cột), Login/Landing, trang in.
+- **Cách chạy với bảng CRUD** (kết hợp Data Table Contract): chưa chọn dòng → bảng full-width bình thường; **bấm 1 dòng → bảng co thành cột trái** (giữ các cột chính), **chi tiết mở ở cột giữa**, **ngữ cảnh + hành động ở cột phải** — xem chi tiết KHÔNG rời trang, không drawer che bảng. FormDrawer chỉ còn dùng cho TẠO MỚI / SỬA. Nút đóng (Esc) trả bảng về full-width.
+- Cấu trúc: **trái** = danh sách hẹp (~280–360px) có tìm/lọc + trạng thái, chuyển bằng phím ↑↓; **giữa** = chi tiết bản ghi (thông tin, timeline, nội dung); **phải** (~280–320px) = ngữ cảnh & hành động: thông tin liên quan, audit trail, nút bước-tiếp-theo theo trạng thái, **panel trợ lý AI** (đúng chuẩn Tích hợp AI).
+- Responsive: ≥1280px đủ 3 cột; 1024–1279px → cột phải thu thành drawer bật từ cạnh; <768px → 3 màn stack tiến/lùi theo luật tách desktop/mobile của `frontend-360-contract.md`.
+- Luồng hàng đợi (duyệt chứng từ, CSKH, đối soát): xử lý xong một bản ghi tự nhảy bản ghi kế tiếp, giữ mạch làm việc.
+
+## Mã & đánh số tự động — KHÔNG bắt người dùng tự nghĩ mã
+
+- Áp cho MỌI loại mã: mã khách, mã SP, mã đơn, số phiếu thu/chi/nhập/xuất, mã nhân viên, mã hợp đồng, mã lô, mã thẻ…
+- Form tạo: ô mã **tự điền sẵn mã kế tiếp** (vd `KH-000123`) — người dùng không phải gõ, không phải nghĩ; chỉ cho sửa tay khi nghiệp vụ thật cần (nhập lại mã từ hệ thống cũ), sửa thì validate trùng ngay khi rời ô.
+- Pattern cấu hình trong Settings theo từng loại: `<PREFIX>-<YYYY|YY>-<số chạy đệm 0>`, bật/tắt phần năm, độ dài số, reset theo năm.
+- **Chứng từ tài chính**: số cấp lúc LƯU thật (không giữ chỗ lúc mở form — tránh lỗ số khi bỏ dở); phiếu hủy/void GIỮ NGUYÊN số, không tái sử dụng, không đánh lại — dãy số liên tục cho kế toán soi.
+- Server là nơi cấp số duy nhất (atomic counter/transaction trong D1) + unique constraint; client chỉ hiển thị "mã dự kiến".
+- Import Excel: dòng thiếu mã → tự sinh; dòng có mã → validate trùng trong wizard.
+
+## Calendar view (Ngày / Tuần / Tháng)
+
+- **Bắt buộc khi app có đặt lịch / phòng / ca / sự kiện**: 3 chế độ Ngày–Tuần–Tháng + nút "Hôm nay"; đồng bộ 2 chiều với danh sách (cùng data, cùng filter).
+- Desktop: **kéo-thả dời hẹn** (confirm + audit log + tự hỏi có nhắn khách theo `notify-contract.md` không), kéo mép đổi thời lượng; bấm ô trống = tạo lịch mới prefill đúng giờ/nguồn lực.
+- Màu theo trạng thái HOẶC theo nhân viên/phòng (toggle chế độ tô màu, chú giải rõ); filter theo nhân viên/phòng/chi nhánh.
+- Cảnh báo trùng ngay khi kéo/tạo (nhân viên/phòng đã bận); hiện sức chứa nếu là lớp/phòng.
+- Mobile: xem + bấm mở chi tiết, dời hẹn qua form (không kéo-thả); mặc định chế độ Ngày/agenda.
+- Ngày lễ VN tô nhạt; nice-to-have: hiện âm lịch phụ dưới ngày dương.
+
+## Tiện ích VN bắt buộc + niềm tin dữ liệu
+
+- **SĐT ở mọi nơi** (bảng, chi tiết, card): bấm gọi được (`tel:`) + nút chat Zalo (`https://zalo.me/<sđt>`); desktop thêm copy 1 chạm.
+- **Địa chỉ**: form nhập theo **địa giới 2 cấp mới** (tỉnh/thành → xã/phường, sau sáp nhập 2025) — dropdown dataset chuẩn + ô số nhà/đường, lưu kèm mã đơn vị; hiển thị bấm mở Google Maps.
+- **Tìm không dấu**: gõ "nguyen van a" phải ra "Nguyễn Văn A" (normalize cả 2 phía); sort tên theo alphabet tiếng Việt.
+- **Xuất TOÀN BỘ dữ liệu**: Settings có mục "Dữ liệu của bạn" — 1 nút xuất toàn bộ dữ liệu nghiệp vụ ra Excel nhiều sheet/zip, ghi audit. Chủ DN không sợ bị giữ data = dễ chốt hợp đồng.
+- **Đối soát ngân hàng tự động [TÍCH HỢP]**: webhook tiền vào (SePay/Casso/API bank, ảnh chụp 2026-07) khớp nội dung chuyển khoản = mã đơn từ VietQR (`media-capture-contract.md`) → tự đánh dấu đã thanh toán; lệch số tiền → đưa vào hàng đợi đối soát (layout 3 cột) chờ người xác nhận.
+- **Biểu đồ thống nhất**: một lib chart cho cả app (vd recharts, ảnh chụp 2026-07), màu lấy từ token, trục/tooltip format số VN qua `shared/format.ts`, có skeleton + empty state như mọi màn.
 
 ## Nice-to-have toàn app
 
