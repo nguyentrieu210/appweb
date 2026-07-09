@@ -231,6 +231,38 @@ Form:
 - Action: Nhập kho, Xuất kho, Kiểm kê, Điều chỉnh.
 - Không sửa trực tiếp số tồn nếu đã có lịch sử; dùng phiếu điều chỉnh.
 - Cảnh báo tồn thấp trên dashboard.
+- **Mã vạch (BẮT BUỘC khi app có tồn kho/sản phẩm)**:
+  - Sản phẩm có trường `barcode` (unique, nullable) + nút sinh mã nội bộ khi hàng không có mã in sẵn; hỗ trợ in tem mã vạch (khổ tem phổ biến 35×22).
+  - Quét mã ở đủ 4 điểm chạm: Nhập kho, Xuất kho, Kiểm kê, và POS/bán hàng (quét là nhảy dòng, focus giữ ở ô quét để bắn liên tục bằng súng quét — súng quét = bàn phím, phải hoạt động không cần camera).
+  - Quét bằng camera phải đọc được cả **QR lẫn mã vạch 1D** (EAN-13/Code128 trên hàng thật) — `jsqr` chỉ đọc QR, mã 1D dùng lib đọc 1D (vd `@zxing/browser`), lazy-load theo luật lib >100KB; chuẩn kỹ thuật scanner xem `appweb-ecosystem/references/frontend-ui.md`.
+  - Tìm kiếm bảng sản phẩm/tồn kho phải match theo barcode (dán/quét vào ô tìm là ra ngay).
+
+## Kanban / Pipeline (kéo-thả theo giai đoạn)
+
+- **BẮT BUỘC** cho mọi dữ liệu chảy tuần tự qua giai đoạn: **khách hàng/lead (CRM pipeline)**, **công đoạn sản xuất/gia công**, đơn hàng chế biến-giao, việc giao nhân viên, deal/hợp đồng. Nếu entity có cột `status` dạng tiến trình (không phải chỉ on/off) thì phải có view kanban.
+- Cột = giai đoạn; thẻ hiện thông tin quyết định (tên, giá trị tiền, hạn, người phụ trách, tuổi thẻ — quá hạn đổi màu).
+- Kéo-thả đổi giai đoạn = đổi status thật (ghi audit log ai-lúc nào-từ đâu-sang đâu); chuyển lùi/nhảy cóc bị chặn theo luật nghiệp vụ (vd QC fail mới được quay lại).
+- Đầu mỗi cột: đếm số thẻ + tổng giá trị (tiền/số lượng) của cột.
+- Luôn có toggle **Bảng ↔ Kanban** dùng chung bộ lọc/tìm kiếm; kanban không thay thế bảng.
+- Mobile: không kéo-thả — bấm thẻ mở action sheet "Chuyển sang giai đoạn…".
+
+## Tích hợp AI trong app
+
+- Mỗi app phải có **tối thiểu 1 điểm AI hữu dụng thật** (ghi rõ trong BRD, không phải gimmick), chọn trong 3 dạng:
+  1. **Trợ lý hỏi đáp dữ liệu**: hỏi bằng tiếng Việt ("tháng này lãi bao nhiêu", "khách nào sắp hết hạn") → trả lời từ số liệu thật. Model KHÔNG truy vấn DB trực tiếp — chỉ gọi qua API nội bộ đã có phân quyền, row-level security giữ nguyên theo session người hỏi.
+  2. **Soạn thảo/tóm tắt**: nháp tin nhắn nhắc nợ/nhắc lịch cho khách, mô tả sản phẩm, tóm tắt lịch sử khách trước khi gọi.
+  3. **Gợi ý theo ngữ cảnh**: gợi ý bước tiếp theo, phát hiện bất thường (tồn lệch, doanh thu tụt) đẩy lên dashboard/notification.
+- Chạy trên **Workers AI / AI Gateway** (rẻ, cùng hạ tầng Cloudflare); mặc định model nhỏ, chỉ nâng model khi nghiệp vụ cần.
+- **Mọi output AI là bản nháp**: người dùng duyệt/sửa trước khi lưu hay gửi đi (đặc biệt tin nhắn cho khách, số liệu tài chính). AI không tự ghi DB, không tự gửi tin.
+- UI: entry point thống nhất — nút AI ở header (cạnh Ctrl+K) hoặc panel ngữ cảnh trong layout 3 cột (mục dưới); không rải nút AI lung tung mỗi màn một kiểu.
+
+## Layout 3 cột kiểu Codex (list – detail – context)
+
+- **Dùng cho trang làm việc dạng "xử lý lần lượt từng bản ghi"** — nơi người dùng ngồi cả buổi đi qua hàng đợi: hộp thư duyệt (duyệt chứng từ/đề xuất/đơn), CSKH-hội thoại (tin nhắn, ticket, Zalo), giao việc & theo dõi task, đối soát giao dịch, màn chi tiết deal/khách trong pipeline.
+- Cấu trúc: **trái** = danh sách hẹp (~280–320px) có tìm/lọc + trạng thái đọc/chưa xử lý, chọn bằng phím ↑↓; **giữa** = chi tiết bản ghi đang chọn (form/timeline/nội dung); **phải** = ngữ cảnh & hành động (thông tin liên quan, audit trail, nút bước-tiếp-theo, trợ lý AI nếu có).
+- Responsive: ≥1280px đủ 3 cột; laptop nhỏ → cột phải thu thành drawer bật từ cạnh; mobile → 3 màn stack điều hướng tiến/lùi (list → detail → context).
+- Xử lý xong một bản ghi tự nhảy sang bản ghi kế tiếp trong danh sách (giữ mạch làm việc).
+- CRUD list thường **KHÔNG** dùng 3 cột — vẫn theo Data Table Contract; 3 cột chỉ cho luồng hàng đợi ở trên.
 
 ## Nice-to-have toàn app
 

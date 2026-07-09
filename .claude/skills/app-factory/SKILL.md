@@ -69,6 +69,10 @@ Bắt buộc phải tạo hoặc viết lại tài liệu `<App>/docs/BRD.md` (�
     3.  **Nhật ký hoạt động (Audit log)**: Ghi log mọi hành động nhạy cảm (ai làm gì, thời gian nào, giá trị trước và sau).
     4.  **Báo cáo và thống kê thông minh**: Dashboard số liệu động, biểu đồ trực quan, bộ lọc đa chỉ mục, xuất/nhập Excel.
     5.  **Thông báo và ca làm việc (Shift/Notification management)**: Gửi thông báo in-app, cảnh báo hết hạn, quản lý chấm công/ca kíp (đối với app có nhân sự).
+    6.  **Mã vạch cho hàng hóa – tồn kho**: app có sản phẩm/tồn kho bắt buộc có trường barcode + quét mã (súng quét & camera, cả QR lẫn 1D) ở nhập/xuất/kiểm kê/POS — spec chi tiết ở `references/screen-catalog-contract.md` mục Inventory.
+    7.  **Kanban/Pipeline**: dữ liệu chảy theo giai đoạn (khách hàng/lead, công đoạn sản xuất, đơn hàng, việc giao nhân viên) bắt buộc có view kanban kéo-thả song song với bảng — spec ở `references/screen-catalog-contract.md` mục Kanban/Pipeline.
+    8.  **Tích hợp AI**: mỗi app tối thiểu 1 điểm AI hữu dụng thật (hỏi đáp dữ liệu / soạn thảo / gợi ý), output AI luôn là bản nháp người duyệt — spec ở `references/screen-catalog-contract.md` mục Tích hợp AI.
+    9.  **Layout 3 cột (list–detail–context)** cho các trang xử lý hàng đợi (duyệt, hội thoại/CSKH, giao việc, đối soát) — spec ở `references/screen-catalog-contract.md` mục Layout 3 cột.
 *   **Nguyên tắc "Giao diện thật, không placeholder" (No UI Placeholders)**:
     *   Tất cả các đặc tả màn hình (MVP Screens) phải mô tả chi tiết 100% các component được sử dụng, các trạng thái rỗng (empty state 3 trạng thái), skeleton loader khớp cấu trúc dữ liệu, các nút bấm inline action, các popup confirm, thông báo lỗi bằng tiếng Việt. Không dùng các cụm từ "sau này sẽ cập nhật", "hình ảnh tượng trưng", hoặc "dùng dữ liệu giả".
 
