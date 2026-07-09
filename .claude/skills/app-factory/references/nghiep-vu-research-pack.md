@@ -20,6 +20,11 @@ Vì sao 5 lớp: mỗi lớp trả về một LOẠI sự thật khác nhau — 
 Kỷ luật: đủ chỉ tiêu 10 nguồn của PHA 1, nhưng **10 nguồn rải trên 5 lớp** (mỗi lớp ≥ 1) mới đạt —
 10 bài "top phần mềm" cùng một lớp là research rởm. Ghi Nhật ký tra cứu: nguồn nào → rút ra sự thật gì.
 
+Lưu ý về bảng "Research pack" trong `industries-*.md`: đó là **hạt giống gợi ý, KHÔNG chắc phủ đủ 5 lớp**
+(nhiều dòng thiếu lớp 4 tiếng-người-dùng, lớp 2 không ghi số hiệu văn bản). Kế hoạch research của bạn vẫn
+phải TỰ phủ đủ 5 lớp theo khuôn trên — dòng nào bảng thiếu thì sinh từ khuôn (lớp 2 phải tra số hiệu +
+năm văn bản hiện hành, đừng tin số cũ; lớp 4 ghép "`<ngành>` + khổ nhất / mất tiền / group Facebook nghề").
+
 ## 2. Xoáy nỗi đau (pain-drill) — biến lời than thành spec
 
 Khi phỏng vấn user/khách, mỗi lời than phải đào qua 4 nấc trước khi ghi vào BRD:
@@ -34,7 +39,14 @@ và **đi theo một ngày** (mở cửa → đóng cửa, việc gì lặp mỗ
 
 ## 3. Mổ xẻ file Excel / tài liệu khách đưa (phân tích đa chiều — 7 lát cắt)
 
-File excel khách đang dùng là **BRD viết bằng đời thật** — mổ đủ 7 lát, đừng chỉ liếc tên cột:
+File excel khách đang dùng là **BRD viết bằng đời thật** — mổ đủ 7 lát, đừng chỉ liếc tên cột.
+
+**Bước 0 — đòi đúng định dạng gốc trước khi mổ.** Nếu khách đưa CSV/ảnh chụp/bản dán Zalo thì 3 lát
+(công thức, màu tô, pivot) bị MÙ — xin ngay file `.xlsx` gốc. Không xin được thì chạy checklist phỏng vấn
+thay thế (và ghi vào BRD là dữ liệu suy từ lời kể, cần xác nhận): (a) "File gốc chị có tô màu ô nào
+không — mỗi màu nghĩa là gì?"; (b) "Cột nào máy tự tính, cột nào chị gõ tay? Có ô nào chị gõ đè lên
+công thức không?"; (c) "Chị có sheet/bảng tổng cuối tháng không — nhìn số nào?"; (d) "Có sheet nào bỏ
+không dùng nữa không — giờ việc đó ghi ở đâu?"; (e) "Số tiền chị ghi tắt kiểu gì (500 = 500 nghìn?)".
 
 1. **Sheet = thực thể**: mỗi sheet/vùng bảng thường là 1 entity (DS khách, sổ thu, điểm danh…). Vẽ sơ đồ sheet → entity + quan hệ (cột nào tham chiếu sheet nào).
 2. **Cột = field + kiểu**: đọc TỪNG cột: kiểu dữ liệu thật (ngày ghi kiểu gì, tiền có chấm phẩy lẫn lộn?), cột bỏ trống nhiều (field không ai dùng — đừng bê vào app), cột "Ghi chú" (chứa cả một nghiệp vụ chưa có chỗ ghi — mỏ vàng).

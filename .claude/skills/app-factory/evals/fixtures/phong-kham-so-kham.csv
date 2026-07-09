@@ -1,0 +1,16 @@
+STT,NGAY,HO TEN,SDT,DICH VU,BAC SI,TIEN,GHI CHU
+1,05/01/2026,Nguyen Van Hung,0903111222,Kham tong quat,BS Tuan,300000,
+2,05/01/2026,Tran Thi Mai,0912333444,Sieu am bung,BS Lan,250000,tai kham 12/1
+3,06/01/2026,Le Van Son,0987555666,Kham tong quat,BS Tuan,300000,no - khach quen
+4,2026-01-06,Pham Thi Hoa,0909777888,Xet nghiem mau,BS Lan,450000,
+5,07/01/2026,Nguyen Van Hung,0903111222,Noi soi da day,BS Tuan,1200000,da dat coc 500
+6,7/1/26,Vo Minh Tri,0918999000,Kham tong quat,BS Tuan,350000,gia moi tu thang 1
+7,08/01/2026,Tran Thi Mai,0933222111,Kham phu khoa,BS Lan,400000,khac voi Mai 0912 - trung ten
+8,08/01/2026,Dang Quoc Bao,0977444555,Sieu am bung,BS Lan,250000,huy hen (o nay to xam trong file goc)
+9,09/01/2026,Le Van Son,0987555666,Xet nghiem mau,BS Lan,450000,thieu 200 - hen cuoi thang tra
+10,09/01/2026,Hoang Thi Thu,0966333222,Kham tong quat,BS Tuan,350000,hen tai kham 8h30 16/1 nho goi truoc
+11,10/01/2026,Nguyen V Hung,0903111222,Thay bang,BS Tuan,50,viet tat ten - cung khach so 1
+12,10/01/2026,Bui Thi Ngoc,0955111333,Kham tong quat,BS Tuan,350000,
+13,11/01/2026,Pham Thi Hoa,0909777888,Sieu am thai,BS Lan,300000,thai 12 tuan - hen moc 22 tuan
+14,12/01/2026,Ly Van Cuong,0944666777,Noi soi da day,BS Tuan,1200000,no
+15,12/01/2026,Tran Thi Mai,0912333444,Tai kham sau sieu am,BS Lan,150000,ket qua on

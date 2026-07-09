@@ -46,9 +46,12 @@ nỗi đau phải xoáy, file khách thường đưa & soi gì) — dùng ở PH
    link, focus ring, sidebar-accent. **Một app một primary** — không 2 màu cạnh tranh.
 2. **`secondary`** = trung tính cùng nhiệt độ với primary (xám lạnh đi với xanh; xám ấm/stone đi với nâu/cam).
 3. **`accent`** = màu nhấn nhỏ (badge, highlight, sparkline) — chọn lệch tông primary, KHÔNG dùng làm nền chữ trắng
-   trừ khi entry ghi rõ đạt AA. `success/warning/danger` giữ mặc định hệ thống (xanh lá/vàng/đỏ) — KHÔNG đổi theo ngành.
-4. **Dark mode**: primary giảm bão hòa 1 nấc để không gắt; ngành "dark-first" (karaoke, game, gym) thì
-   dark là mặc định, light vẫn phải đủ dùng.
+   trừ khi entry ghi rõ đạt AA. `success/warning/danger` + toàn bộ trung tính + sidebar: **KHÔNG tự chọn hex** —
+   lấy từ "Bảng hex baseline" trong `C:\AppWeb\templates\frontend-kit\rules\design-tokens-contract.md`
+   (chọn bộ lạnh/ấm theo nhiệt độ preset). Preset chỉ quyết primary + accent; baseline quyết phần còn lại.
+4. **Dark mode**: suy theo quy tắc trong bảng baseline (primary dark = shade 400 cùng họ, đảo foreground
+   nếu rớt AA; sidebar tối cả 2 mode); ngành "dark-first" (karaoke, game, gym) thì dark là mặc định,
+   light vẫn phải đủ dùng.
 5. **Kiểm 3 điểm trước khi chốt**: nút primary chữ trắng đọc rõ · badge accent trên nền card đọc rõ ·
    sidebar tối + sidebar-accent nhìn rõ mục active.
 
@@ -81,5 +84,10 @@ nỗi đau phải xoáy, file khách thường đưa & soi gì) — dùng ở PH
 
 - `app-factory` PHA 3 (thiết kế UI) và `appweb-frontend` (mọi task UI app ngành): **tra sổ này TRƯỚC khi chọn màu/logo/tab** — có entry thì dùng nguyên, chưa có thì derive §5 rồi ghi sổ.
 - `kinh-doanh-app` Mảng A (đóng gói): instance demo + seed data lấy đúng dòng "Demo seed" của entry ngành.
-- Preset là **điểm khởi đầu chuẩn**, không phải xiềng: khách có brand riêng (logo/màu sẵn) → brand khách THẮNG,
-  nhưng vẫn phải qua kiểm AA (§3.5) và map vào token — không hardcode màu trong component.
+- Preset là **điểm khởi đầu chuẩn**, không phải xiềng — luật trọng tài khi xung đột:
+  1. **Màu/logo**: brand riêng của khách THẮNG preset (vẫn qua kiểm AA §3.5 + map vào token, không hardcode).
+  2. **Tab/FAB/dashboard card**: kết quả research THẮNG preset — nỗi đau #1 xếp hạng ở PHA 1 quyết màn hình
+     chính và card đầu tiên (vd research phòng khám lộ công nợ ngầm là nỗi đau #1 → thêm/thay card "Công nợ
+     bệnh nhân" dù entry không có). Lệch preset thì ghi 1 dòng trong BRD "lệch chuẩn ngành vì <bằng chứng>";
+     lệch lặp lại ≥ 2 khách cùng ngành → tu chính entry preset luôn (sửa gốc, không treo ngoại lệ).
+  3. Chưa có research/brand → dùng nguyên preset, không tự biến tấu.

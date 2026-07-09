@@ -56,7 +56,7 @@ Các file này cùng `templates/frontend-kit/` là "screen contract": nếu BRD 
   - [ ] CẤM viết BRD nếu chưa chạy tối thiểu 3 lượt tìm kiếm web và đọc tối thiểu 10 nguồn thông tin khác nhau.
   - [ ] CẤM chỉnh sửa bất kỳ tệp tin nguồn nào của app.
   - [ ] CẤM chạy các lệnh scaffold, build, dev.
-- **Cổng 1**: Viết tóm tắt 3-5 dòng định hình rõ nét bài toán kèm danh sách 10 nguồn tài liệu đã nghiên cứu trên mạng, nhận được sự đồng ý rõ ràng từ user mới được đi tiếp.
+- **Cổng 1**: đạt ĐỦ "Cổng chất lượng research" (§4 của `references/nghiep-vu-research-pack.md` — đây là định nghĩa chi tiết của cổng này, hai nơi là MỘT cổng) + viết tóm tắt 3-5 dòng định hình bài toán kèm Nhật ký tra cứu ≥ 10 nguồn rải đủ 5 lớp, nhận được sự đồng ý rõ ràng từ user mới được đi tiếp.
 
 ## PHA 2 — BRD (Đặc tả yêu cầu nghiệp vụ 360 độ không góc chết)
 Bắt buộc phải tạo hoặc viết lại tài liệu `<App>/docs/BRD.md` (đối với app mới hoặc module lớn) theo cấu trúc chuẩn 360 độ nghiêm ngặt sau. **CẤM VIẾT CHUNG CHUNG HOẶC TÓM TẮT KHÁI QUÁT. PHẢI ĐẠT ĐỘ CHI TIẾT ĐỂ LẬP TRÌNH ĐƯỢC NGAY KHÔNG CẦN HỎI LẠI:**

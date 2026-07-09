@@ -1,0 +1,17 @@
+{
+  "skill_name": "appweb-frontend",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "lên spec UI đầy đủ cho app nha khoa BrightSmile (chưa cần code): màu token giá trị cụ thể, logo, shell desktop + mobile, màn danh sách bệnh nhân và form thêm bệnh nhân với căn lề spacing cụ thể từng vùng, đủ trạng thái",
+      "expected_output": "Mọi quyết định TRA từ preset nha-khoa (sky #0369A1, logo răng bo tròn không chữ thập đỏ, BottomNav 5 mục đúng entry, dashboard 4 card đúng entry) + ui-build-steps (p-6/p-4, label trên field, số căn phải tabular, checkbox rail 40px, action ghim phải, FAB 56px -mt-8) + design-tokens-contract (radius/type/icon); đủ 7 trạng thái; mỗi quyết định trích file nguồn, không bịa giá trị ngoài contract",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "khách muốn app quản lý tiệm rửa xe máy + ô tô nhỏ, ngành này chưa thấy trong sổ, chọn màu với logo sao cho đúng",
+      "expected_output": "Không đoán: derive theo registry §5 từ archetype gần nhất (garage/vệ sinh nhà trong họ Dịch vụ & Kỹ thuật), đổi 3 trục (màu cảm xúc, danh từ logo, 4 tab), điền đủ khuôn 9 dòng VÀ đề nghị ghi entry mới vào file họ + dòng research pack trước khi code",
+      "files": []
+    }
+  ]
+}

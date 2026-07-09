@@ -21,7 +21,7 @@
 - Chữ & icon: sans hình học; icon nha cụ tối giản
 - BottomNav: Lịch hẹn · Bệnh nhân · [FAB: Đặt hẹn] · Điều trị · Thu ngân
 - Dashboard 4 card: Hẹn hôm nay / Đang điều trị (liệu trình) / Doanh thu ngày / Tái hẹn tuần tới
-- Màn đặc thù: **sơ đồ răng 32 chiếc bấm được** (đánh dấu tình trạng từng răng); kế hoạch điều trị nhiều buổi có tiến độ
+- Màn đặc thù: **sơ đồ răng 32 chiếc bấm được** — 2 cung hàm trên/dưới, mỗi cung 16 răng đánh số FDI (18→11·21→28 / 48→41·31→38), mỗi răng 1 nút tròn 36px; màu tình trạng: khỏe = viền muted · sâu/cần điều trị = danger · đã trám/điều trị = primary · mất = muted gạch chéo · đang theo dõi = warning; bấm răng mở panel lịch sử + thêm ghi chú điều trị cho đúng răng đó. Hồ sơ bệnh nhân có ô DỊ ỨNG/thuốc đang dùng nổi đỏ luôn hiện (như phòng khám). Kế hoạch điều trị nhiều buổi có tiến độ
 - Ngôn ngữ: "bệnh nhân", "liệu trình", "cạo vôi", "trám/nhổ/tẩy trắng"; trang trọng nhưng trấn an
 - Demo seed: 10 bệnh nhân + sơ đồ răng có 3-4 răng đánh dấu + 2 kế hoạch điều trị dở
 

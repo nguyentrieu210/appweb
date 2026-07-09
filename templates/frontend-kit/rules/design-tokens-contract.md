@@ -80,3 +80,50 @@ Không dùng padding lẻ như 13px, 18px, 22px nếu không có lý do kỹ thu
 Mỗi app chỉ được đổi `primary`, `secondary`, `accent`, logo/icon và ảnh ngành. Không đổi component shape, spacing, sidebar, table, form drawer, state block.
 
 Màu trạng thái success/warning/danger không được bị đồng màu với brand.
+
+## Bảng hex baseline (light + dark) — "mặc định hệ thống" được ĐỊNH NGHĨA ở đây
+
+Vì sao có bảng này: preset ngành chỉ cho `primary`/`accent` (+ tên tông trung tính); mọi hex còn lại
+nếu để mỗi app tự chọn thì 100 app sẽ lệch nhau đúng chỗ contract muốn giống. App KHÔNG được tự chọn
+hex ngoài (a) preset ngành và (b) bảng này. (Bổ sung 2026-07-10 sau eval run nha khoa: 35% quyết định
+màu từng phải "tự quyết" — nay về 0.)
+
+### Trung tính — chọn 1 trong 2 bộ theo NHIỆT ĐỘ preset ngành (slate = lạnh, stone = ấm; zinc dùng bộ slate)
+
+| Token | Bộ LẠNH light / dark | Bộ ẤM light / dark |
+|---|---|---|
+| `background` | `#F8FAFC` / `#0F172A` | `#FAFAF9` / `#1C1917` |
+| `foreground` | `#0F172A` / `#F1F5F9` | `#1C1917` / `#F5F5F4` |
+| `surface` = `card` = `popover` | `#FFFFFF` / `#1E293B` | `#FFFFFF` / `#292524` |
+| `*-foreground` (của 3 token trên) | `#0F172A` / `#F1F5F9` | `#1C1917` / `#F5F5F4` |
+| `secondary` | `#F1F5F9` / `#334155` | `#F5F5F4` / `#44403C` |
+| `secondary-foreground` | `#0F172A` / `#F1F5F9` | `#1C1917` / `#F5F5F4` |
+| `muted` | `#F1F5F9` / `#1E293B` | `#F5F5F4` / `#292524` |
+| `muted-foreground` | `#64748B` / `#94A3B8` | `#78716C` / `#A8A29E` |
+| `border` = `input` | `#E2E8F0` / `#334155` | `#E7E5E4` / `#44403C` |
+
+### Trạng thái — CỐ ĐỊNH mọi app, không đổi theo ngành
+
+| Token | Light | Dark | Foreground (light / dark) |
+|---|---|---|---|
+| `success` | `#16A34A` | `#4ADE80` | `#FFFFFF` / `#052E16` |
+| `warning` | `#F59E0B` | `#FBBF24` | `#451A03` / `#451A03` (vàng KHÔNG đủ AA với chữ trắng) |
+| `danger` | `#DC2626` | `#F87171` | `#FFFFFF` / `#450A0A` |
+
+### Quy tắc suy dark-mode cho màu thương hiệu (không đoán)
+
+- `primary` dark = shade **400** cùng họ với primary light (thang Tailwind); nếu shade 400 không đạt AA
+  với chữ trắng → `primary-foreground` dark = shade **950** cùng họ (đảo chữ tối), KHÔNG đổi sang họ khác.
+- `accent` dark = đảo tối cùng họ (accent light nhạt → dark lấy shade 800–900 cùng họ; foreground đảo ngược lại).
+- `ring` = primary của mode đang chạy.
+
+### Sidebar — tối ở CẢ light lẫn dark mode
+
+| Token | Giá trị | Ghi chú |
+|---|---|---|
+| `sidebar` | shade **950** cùng họ primary | vd primary sky → `#082F49` |
+| `sidebar-foreground` | shade **100** cùng họ | vd `#E0F2FE` |
+| `sidebar-accent` (mục active) | = primary (dark mode: sáng hơn 1 nấc, vd sky-600) | REG §3.1 |
+| `sidebar-border` | shade **900** cùng họ | vd `#0C4A6E` |
+
+Preset ngành "dark-first" (gym, karaoke, bida): light mode vẫn dùng đúng bảng này, chỉ đảo mode mặc định.

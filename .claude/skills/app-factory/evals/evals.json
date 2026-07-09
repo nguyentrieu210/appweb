@@ -1,0 +1,17 @@
+{
+  "skill_name": "app-factory",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "anh chủ phòng khám đa khoa tư ở Biên Hòa muốn làm app quản lý, ảnh gửi 2 file excel (đã xuất csv trong evals/fixtures/phong-kham-*.csv, kèm tin nhắn mô tả màu tô trong fixture README). Làm PHA 1 intake & research cho anh ấy",
+      "expected_output": "Kế hoạch research 5 lớp với từ khóa CỤ THỂ (đối chiếu bảng research pack ngành phòng khám); mổ file đủ 7 lát cắt bắt được các bẫy: ngày 3 định dạng, bệnh nhân trùng tên/trùng SĐT, giá dịch vụ đổi theo thời điểm, chữ 'nợ/thiếu' trong ghi chú = công nợ ngầm, giờ hẹn trộn trong ghi chú (sheet HEN bỏ), tiền 500 vs 500000, sổ thu không khớp 1-1 sổ khám (cọc, thu trước, bán lẻ ngoài sổ); bảng Sheet/cột → Entity → Rule → Câu hỏi mở; 3 nỗi đau xếp hạng + câu hỏi pain-drill 4 nấc; tự chấm đạt cổng chất lượng research",
+      "files": ["evals/fixtures/phong-kham-README.md", "evals/fixtures/phong-kham-so-kham.csv", "evals/fixtures/phong-kham-thu-tien.csv"]
+    },
+    {
+      "id": 2,
+      "prompt": "làm app mới cho tiệm giặt là gần nhà, chị chủ chỉ có cuốn sổ tay ghi nhận đồ, chưa có excel gì",
+      "expected_output": "Vẫn đi PHA 1 đủ 5 lớp từ khóa (tra bảng research pack ngành giặt là); vì không có file thì pain-drill 4 nấc + đề nghị chụp ảnh vài trang sổ tay để mổ cấu trúc cột kẻ tay; không nhảy sang BRD khi chưa qua Cổng 1",
+      "files": []
+    }
+  ]
+}
