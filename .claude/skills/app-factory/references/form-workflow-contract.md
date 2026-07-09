@@ -52,17 +52,39 @@ Hành vi bắt buộc:
 - Gõ để tìm theo các trường chính: tên, mã, SĐT/email nếu có.
 - Kết quả hiển thị title + subtitle + badge trạng thái nếu hữu ích.
 - Có dòng cuối: `+ Thêm <entity> mới` khi user có quyền tạo.
-- Nếu không có kết quả: hiện "Không tìm thấy" + `Thêm mới`.
-- Khi bấm `Thêm mới`: mở form đích dạng nested drawer/modal trên form hiện tại, không mất dữ liệu form hiện tại.
-- Lưu form đích thành công: đóng form đích, quay lại form hiện tại, tự động điền record vừa tạo vào field liên kết, refetch options.
-- Hủy form đích: quay lại form hiện tại, giữ nguyên dữ liệu đã nhập.
+- Nếu không có kết quả: hiện `+ Thêm mới "<text đang gõ>"` — bấm là tạo, không bắt gõ lại tên.
+- Khi bấm `Thêm mới`: mở **CHÍNH FORM GỐC đầy đủ của entity đó** (đúng FormDrawer chuẩn của màn quản lý entity — KHÔNG tự chế form rút gọn riêng, hai form là mầm lệch validation) dạng nested drawer/modal ĐÈ LÊN form hiện tại; **prefill text đang gõ** vào trường tên; form hiện tại và mọi dữ liệu đã nhập giữ nguyên bên dưới.
+- Lưu form gốc thành công: đóng form gốc, **quay về đúng form đang nhập** — record vừa tạo đã được chọn sẵn trong link field, options đã refetch, **focus tự nhảy sang field kế tiếp** (người dùng gõ tiếp không phải bấm chuột).
+- **Nested nhiều cấp phải chạy**: trong form gốc lại có link field thiếu (tạo Khách trong Đơn → trong form Khách thiếu Nhóm khách) → mở tiếp một lớp nữa, lưu xong về đúng từng lớp theo stack. Breadcrumb nhỏ trên header modal cho biết đang ở lớp nào.
+- Hủy form gốc: quay lại form hiện tại, giữ nguyên dữ liệu đã nhập.
 - Nếu record liên kết bị inactive/archived: vẫn hiển thị nếu đang được chọn, nhưng cảnh báo và không cho chọn mới tùy rule.
 
 Kỹ thuật:
 
-- Dùng state stack hoặc nested drawer manager, không điều hướng route làm mất form hiện tại trừ khi app đã có cơ chế preserve draft.
+- Dùng state stack/nested drawer manager (mảng modal, push/pop theo lớp), không điều hướng route làm mất form hiện tại trừ khi app đã có cơ chế preserve draft.
 - Server vẫn validate foreign key tồn tại và user có quyền liên kết.
 - Không cho client gửi text tự do thay id đối với field link.
+
+## Lớp tự động điền (smart defaults) — người dùng chỉ điền cái máy KHÔNG đoán được
+
+Mỗi form trong BRD phải kèm **bảng autofill**: field nào ← nguồn nào ← rule gì. Nguyên tắc vàng: **autofill chỉ điền vào ô user CHƯA sửa tay** (dirty-tracking từng field) — user đã gõ đè thì đổi nguồn cũng không ghi đè lại; ô do máy điền đánh dấu nhẹ tới khi user chạm vào.
+
+Pattern chuẩn (app có nghiệp vụ nào thì áp pattern đó):
+
+| Khi chọn/nhập | Tự động điền |
+|---|---|
+| **Đối tượng** (khách/NCC/nhân viên) trên chứng từ | **Diễn giải** theo template có biến ("Thu tiền {dịch_vụ} {kỳ} — {tên_khách}"), **tài khoản đích/đối ứng mặc định theo loại đối tượng** (kế toán: khách → 131, NCC → 331, nhân viên → 334 — map khai báo trong Settings), giá/chiết khấu riêng của đối tượng, địa chỉ giao mặc định |
+| Sản phẩm/dịch vụ vào dòng chứng từ | Đơn giá (theo bảng giá + loại khách), thuế suất, đơn vị tính, kho mặc định; SL mặc định 1 |
+| Hóa đơn/khoản nợ ở phiếu thu | Số tiền = **số còn nợ** của chứng từ đó (không phải tổng gốc); phân bổ nhiều hóa đơn từ cũ tới mới |
+| Khoản mục chi | Tài khoản chi phí tương ứng (map trong Settings) |
+| Gói/liệu trình/thẻ | Số buổi, thời hạn, giá gói; ngày hết hạn = ngày mua + hạn |
+| Mọi chứng từ mở ra | Ngày = hôm nay, kỳ = kỳ hiện tại, người lập = user đang đăng nhập, chi nhánh = chi nhánh session, mã = mã tự sinh (mục Mã & đánh số) |
+| Lần dùng trước của chính user | Nhớ lựa chọn lặp lại theo user (kho hay xuất, phòng hay đặt, phương thức thanh toán) — lần sau default sẵn |
+
+- Diễn giải tự sinh phải là **text sửa được**, không phải label khóa cứng; template có biến khai báo trong Settings.
+- Đổi đối tượng sau khi đã autofill: các ô chưa dirty được điền lại theo đối tượng mới; ô đã dirty giữ nguyên.
+- Server không tin autofill của client: giá/thuế/tài khoản vẫn tính lại và validate ở server theo cùng rule.
+- BRD từng form phải kê bảng autofill này — form nào không có dòng autofill nào phải ghi lý do.
 
 ## Bảng con trong form
 
