@@ -126,11 +126,18 @@ Pattern chuẩn (app có nghiệp vụ nào thì áp pattern đó):
 - Validate từng dòng và tổng thể.
 - Không để bảng con tràn ngang trên mobile.
 
-## Nút bước tiếp theo
+## Tiện ích đi tiếp các bước sau — form không được là ngõ cụt
 
-Form phải gợi ý công đoạn tiếp theo theo trạng thái và nghiệp vụ. Đây là phần bắt buộc trong BRD màn hình.
+Lưu xong mà chỉ đóng form = bắt người dùng tự mò đường. MỌI form phải có bộ tiện ích dẫn sang bước kế tiếp; BRD từng form kê bảng "sau khi lưu (theo từng trạng thái) → các nút tiếp".
 
-Ví dụ:
+1. **Combo nút Lưu (chọn hành vi sau lưu)**: nút chính "Lưu" + mũi tên dropdown: `Lưu & tạo tiếp` · `Lưu & in` · `Lưu & gửi Zalo` · `Lưu & thu tiền luôn` (tùy nghiệp vụ). Lựa chọn được NHỚ theo user — thu ngân hay "Lưu & in" thì lần sau mặc định luôn.
+2. **Panel "Bước tiếp theo" sau khi lưu thành công**: thay vì đóng ngay, hiện 2–3 nút hành động đúng trạng thái + nút "Đóng"; toast thành công cũng kèm 1 nút tiếp quan trọng nhất.
+3. **Nút tiếp MANG THEO NGỮ CẢNH (prefill chéo — bắt buộc)**: bấm "Tạo lịch hẹn" từ form khách → form lịch mở với khách ĐÃ CHỌN SẴN; "Thu tiền" từ đơn → phiếu thu prefill đơn + số còn nợ + diễn giải (nối Lớp tự động điền). Bấm nút tiếp mà phải chọn lại thứ vừa tạo = sai contract.
+4. **Không rời mạch**: bước tiếp mở dạng nested drawer/stack (như link field) — làm xong quay về nơi đang đứng hoặc đi tiếp bước nữa; breadcrumb lớp rõ.
+5. **Nút theo trạng thái** (khớp state machine trong Field Ledger): mỗi status một bộ nút riêng; nút vô nghĩa với trạng thái hiện tại KHÔNG hiện (không disable mờ gây rối).
+6. **Chip "còn thiếu" sau lưu**: bản ghi lưu được nhưng thiếu dữ liệu nên có (khách chưa có SĐT/ảnh, SP chưa có giá vốn) → hiện chip nhắc bổ sung, bấm là focus đúng field — không chặn lưu, chỉ nhắc.
+
+Ví dụ bộ nút tiếp theo nghiệp vụ:
 
 - Sau tạo khách hàng: `Tạo lịch hẹn`, `Tạo đơn hàng`, `Thêm ghi chú`.
 - Sau đặt lịch: `Tiếp nhận`, `Khách đã đến`, `Thu tiền cọc`, `Gửi nhắc lịch`.
