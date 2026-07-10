@@ -81,6 +81,17 @@
 - Ngôn ngữ: "việc", "deadline", "người phụ trách", "đề xuất/duyệt"; giọng công sở gọn
 - Demo seed: 20 việc 4 trạng thái + 3 phòng ban + sổ thu chi tháng
 
+### Nhân sự – Chấm công – Tiền lương (`nhan-su`) — thêm 2026-07-10 (phân hệ Kairo Platform, derive theo §5)
+- Cảm xúc đích: công bằng nhìn thấy được — riêng tư tuyệt đối với lương — đúng luật không phải nhớ
+- Màu: primary teal `#0F766E` (tin cậy + nhân văn, không trùng xanh dương KeToan), secondary slate, accent amber (CHỈ cảnh báo hạn HĐ/trần OT); nền sáng; CẤM đỏ tràn lan trên màn lương (gây hoang mang)
+- Logo: chữ K + icon người/đồng hồ 1 nét trong vòng tròn teal + wordmark
+- Chữ & icon: sans gọn; số tiền lương luôn kèm nút mắt che/mở `••••`; ký hiệu công 1 chữ (X/P/K/O…) dạng chip màu
+- BottomNav (employee PWA): Chấm công · Công của tôi · [FAB: Chấm công] · Đơn từ · Phiếu lương
+- Dashboard 4 card (owner/hr desktop): Hôm nay đi làm/vắng/muộn / Đơn chờ duyệt / HĐ & thử việc sắp hết hạn / Kỳ lương hiện tại (đang ở bước nào)
+- Màn đặc thù: bảng công LƯỚI NV×31 ô ký hiệu (sửa ô = form điều chỉnh có duyệt, không sửa thẳng); xếp ca kéo-thả 3 ca 4 kíp; kỳ lương 3 cột diễn giải 13 bước gross→net; timeline version tham số pháp lý (BHXH/TNCN/LTT); phiếu lương mobile che số đến khi chạm
+- Ngôn ngữ: "công" (không "workday"), "kíp", "chốt công", "kỳ lương", "truy thu/truy lĩnh"; giọng C&B chuẩn xác
+- Demo seed: 2 phòng + 2 tổ + 15 NV (3 thử việc, 1 sắp hết HĐ) + phân ca 1 tháng + log công 2 tuần + 1 kỳ lương nháp
+
 ### CLB / cộng đồng (`cau-lac-bo`)
 - Cảm xúc đích: thuộc về — sinh hoạt đều — quỹ minh bạch
 - Màu: primary đỏ hồng đậm `#BE123C`, secondary stone, accent vàng ấm; nền sáng; CẤM tông doanh nghiệp khô

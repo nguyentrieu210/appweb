@@ -1,6 +1,9 @@
 # KAIRO PLATFORM — Lộ trình phân hệ (sổ chính thức, cập nhật 2026-07-10)
 
 > Goal user: "1 hệ sinh thái ERPNext + MISA kết hợp, đủ các phân hệ, mở rộng vô hạn ngành nghề, phong cách AppWeb".
+> **QUYẾT ĐỊNH 2026-07-10 — "bỏ ERPNext, build cái của mình đúng stack":** hướng frontend-trên-ERPNext (C:\Kairo, VPS erp.kairo.vn) khai tử;
+> "ERPNext + MISA" chỉ còn là CHUẨN THAM CHIẾU nghiệp vụ (FE-spec.md cũ tại C:\Kairo\<module>\ dùng để đối chiếu scope khi viết BRD).
+> Mọi phân hệ build MỚI 100% trên stack AppWeb (React + Hono + D1/R2), bán qua PlatformAdmin.
 > Mỗi phân hệ = 1 app AppWeb (single-tenant/khách) đi đủ 7 PHA app-factory; bán qua PlatformAdmin
 > (kairo.vn landing — catalog động `app_catalog.is_public`). Cập nhật file này MỖI KHI đổi trạng thái.
 
@@ -9,7 +12,7 @@
 | 1 | Kế toán | KeToan `ketoan` | ✅ LIVE ketoan.gpcds.site (v0.42; v0.43 platform-kit chờ deploy 4 bước) | TT99, UX MISA |
 | 2 | Kho | QuanLyKho `kho` | ❌ ĐÃ GỠ (lệnh user 2026-07-10: "live là sai, xóa app hiện tại") — worker deleted, ẩn catalog; backup D1 tại `_BanGiao/backup-quanlykho-20260710-0828/`; source + D1 còn giữ | Kho vận sẽ nằm trong app KinhDoanh (phân hệ 5) |
 | 3 | Sản xuất (nhựa) | SanXuatNhua `san-xuat-nhua` | ✅ **BUILD XONG toàn bộ 16 màn (v0.5.0) — STAGING LIVE** san-xuat-nhua-staging.trieu-nt93.workers.dev: đợt 4 thêm Báo cáo 7 mã + Hỏi AI (Workers AI 10 tool scope session) + Lịch máy kéo-thả + Nhập liệu + cron 3 khung (backup R2 test OK) + ESLint; verify 7/7, smoke 91/91 CHẠY TRÊN STAGING | Còn trước khi bán: QA mắt trên staging → deploy PROD + bật app_catalog.is_public |
-| 4 | HRMS (nhân sự-công-lương) | NhanSu `nhansu` | 📐 PHA 3 đang chạy (RESEARCH + BRD xong) | Engine lương version hóa 2025↔2026; ZKTeco ADMS |
+| 4 | HRMS (nhân sự-công-lương) | NhanSu `nhansu` | 📐 **PHA 3 XONG (2026-07-10)**: TECHNICAL_DESIGN (27 bảng DDL, engine 13 bước, ADMS protocol, 76 endpoint, cron 3 khung, 9 AI tool) + FIELD_LEDGER 9 cột + preset ngành `nhan-su` ghi sổ registry — **chờ user duyệt Cổng 3** → scaffold PHA 4 | Engine lương version hóa 2025↔2026; ZKTeco ADMS |
 | 5 | Mua–Bán hàng + CRM + kho vận | KinhDoanh `kinhdoanh` | 🔎 PHA 1 research đang chạy | CRM pipeline + báo giá→đơn→xuất→thu + PO + công nợ 2 chiều + tồn gắn liền |
 | 6 | Quản lý dự án | DuAn `duan` | 🔎 PHA 1 research đang chạy | Dự án/hạng mục/task kanban+gantt, timesheet, chi phí dự án |
 | 7 | Tài sản (TSCĐ/CCDC) | TaiSan `taisan` | 🔎 PHA 1 research đang chạy | Sổ tài sản, khấu hao TT99, cấp phát-thu hồi, kiểm kê QR |
