@@ -8,7 +8,7 @@
 |---|---------|-----------|------------|---------|
 | 1 | Kế toán | KeToan `ketoan` | ✅ LIVE ketoan.gpcds.site (v0.42; v0.43 platform-kit chờ deploy 4 bước) | TT99, UX MISA |
 | 2 | Kho | QuanLyKho `kho` | ❌ ĐÃ GỠ (lệnh user 2026-07-10: "live là sai, xóa app hiện tại") — worker deleted, ẩn catalog; backup D1 tại `_BanGiao/backup-quanlykho-20260710-0828/`; source + D1 còn giữ | Kho vận sẽ nằm trong app KinhDoanh (phân hệ 5) |
-| 3 | Sản xuất (nhựa) | SanXuatNhua `san-xuat-nhua` | 🔨 PHA 5 — BE đợt 1 xong (55 endpoint, smoke 58/58, commit 4ff031c); FE đợt 1 đang chạy | Vertical đầu của họ Sản xuất; sau nhân bản ngành khác |
+| 3 | Sản xuất (nhựa) | SanXuatNhua `san-xuat-nhua` | 🔨 PHA 5 — **đợt 2 XONG (v0.3.0)**: luồng SX end-to-end BE (SO→WO release FIFO→QC gate→ca máy duyệt→phế/xay→close+giá thành TT99 + dashboard/notif/files/costing/sync) + FE 3 màn Đơn hàng/Lệnh SX/Ghi ca; smoke core 58/58 + flow 51/51, `npm test` = gate; fix P1 QC gate tie-break rowid | Đợt 3: Kho (nhập mua sinh lot — bắt buộc trước khi bán), Phế&Xay/QC/Bảo trì/Lịch máy/Báo cáo/AI |
 | 4 | HRMS (nhân sự-công-lương) | NhanSu `nhansu` | 📐 PHA 3 đang chạy (RESEARCH + BRD xong) | Engine lương version hóa 2025↔2026; ZKTeco ADMS |
 | 5 | Mua–Bán hàng + CRM + kho vận | KinhDoanh `kinhdoanh` | 🔎 PHA 1 research đang chạy | CRM pipeline + báo giá→đơn→xuất→thu + PO + công nợ 2 chiều + tồn gắn liền |
 | 6 | Quản lý dự án | DuAn `duan` | 🔎 PHA 1 research đang chạy | Dự án/hạng mục/task kanban+gantt, timesheet, chi phí dự án |
