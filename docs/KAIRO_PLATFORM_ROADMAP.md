@@ -15,6 +15,7 @@
 | 7 | Tài sản (TSCĐ/CCDC) | TaiSan `taisan` | 🔎 PHA 1 research đang chạy | Sổ tài sản, khấu hao TT99, cấp phát-thu hồi, kiểm kê QR |
 | 8 | Cổng nhân viên + Văn phòng số | VanPhong `vanphong` | 🔎 PHA 1 research đang chạy | ESS đăng nhập chung: đề xuất-phê duyệt, phòng họp, xe, lịch công tác/vé bay, công văn, thông báo, danh bạ |
 | 9 | Hub launcher (màn AMIS) | — | 🧭 sau khi ≥6 phân hệ live | 1 login → lưới app theo quyền (kiểu amisapp.misa.vn/home) |
+| 10 | Phòng khám ĐẦY ĐỦ nghiệp vụ | nâng GiaoViecPhongKham (nhánh feat/enterprise-v2) hoặc app mới `phong-kham` | 🕐 hàng đợi — user phản ánh 2026-07-10: tile "Phòng khám" chưa có nghiệp vụ khám (đã sửa label landing thành "Giao việc phòng khám" cho trung thực) | Cần: bệnh nhân, lịch hẹn, dịch vụ/liệu trình, hồ sơ điều trị + ảnh trước-sau, thu ngân, tồn vật tư — research PHA 1 khi có slot |
 
 ## Hạ tầng thương mại (control plane)
 - PlatformAdmin **LIVE**: kairo.vn + www (landing + đăng ký thật) · admin.kairo.vn (quản trị) · id.gpcds.site (portal khách). Staging: platform-admin-staging.trieu-nt93.workers.dev.
