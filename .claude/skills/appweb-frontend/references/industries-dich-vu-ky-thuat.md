@@ -70,6 +70,17 @@
 - Ngôn ngữ: "lệnh SX", "BOM/định mức", "công đoạn", "QC"; giọng kỷ luật
 - Demo seed: 5 lệnh SX (1 trễ, 1 kẹt vật tư) + BOM 3 sản phẩm + 2 lỗi QC tuần
 
+### Nhà máy nhựa / ép nhựa (`san-xuat-nhua`)
+- Cảm xúc đích: máy chạy đều — hạn giao trong tầm mắt — giá thành thật
+- Màu: primary thép `#334155` (slate-700), secondary slate, **accent vàng an toàn `#EAB308` (chữ ĐEN)**; nền sáng trung tính lạnh; dark-mode: primary slate-400, sidebar tối cả 2 mode; CẤM vàng/đỏ trang trí (đỏ = quá hạn/NG, vàng = sắp chạm ngưỡng — chỉ dành cảnh báo)
+- Logo: khuôn 2 nửa mở + hạt nhựa rơi (1 nét, ≤3 nét chính) trong khiên thép + wordmark in hoa; phẳng 2 màu; CẤM biểu tượng tái chế ♻ 3 mũi tên (nhầm ngành môi trường)
+- Chữ & icon: sans kỹ thuật; số shot/kg/% monospace; icon outline 1.5px; deadline + tiến độ % nổi bật
+- BottomNav: Ca máy · Lệnh SX · [FAB: Ghi ca] · Kho/Phế · Báo cáo
+- Dashboard 4 card: Lệnh đang chạy / Đơn sắp trễ (≤3 ngày, đỏ) / Phế hôm nay (kg, % trên liệu) / Khuôn đến kỳ bảo trì
+- Màn đặc thù: Báo cáo ca ≤90 giây mobile (numpad to, chip lỗi/dừng máy); lý lịch khuôn (progress shot tới mốc + timeline sự kiện); Phế→Xay→Regrind thế hệ F+1 chặn %; Lịch máy tuần kéo-thả validate lực kẹp
+- Ngôn ngữ: "lệnh SX/LSX", "khuôn (alias: cối)", "liệu (alias: keo)", "shot", "phế/xay/regrind", "ca 1/ca 2"; gọi khách đặt hàng là "khách"; giọng kỷ luật xưởng, ngắn gọn
+- Demo seed: 8 máy (2 chuyền) + 12 khuôn (2 sắp chạm 90% mốc) + 15 SP + BOM 2 công thức/SP chủ lực + 20 NVL (3 regrind F1/F2) + 6 đơn (1 quá hạn, 2 ≤3 ngày) + 5 LSX (2 đang chạy) + 30 báo cáo ca/7 ngày + tồn 3 kho + 2 ticket bảo trì
+
 ### Xây dựng / thi công (`xay-dung`)
 - Cảm xúc đích: công trình chạy — tiền vật tư khớp — an toàn
 - Màu: primary than `#1E293B`, secondary stone, **accent vàng công trường `#EAB308` (chữ đen)**; nền sáng; CẤM tông mềm yếu
@@ -120,3 +131,4 @@
 | Xây dựng | "nhật ký thi công mẫu", "quản lý vật tư công trình", "tạm ứng hoàn ứng"; EN: "construction daily log material tracking" | Vật tư về công trình thất thoát; nhật ký ghi bù cuối tuần (mất bằng chứng); tạm ứng đội không hoàn | Excel vật tư + chấm công: soi phiếu nhập vs hóa đơn NCC, bảng công theo ngày mưa nắng |
 | BĐS | "quản lý quỹ căn môi giới", "chia hoa hồng bất động sản"; EN: "real estate CRM matching commission split" | Khách trùng giữa 2 môi giới cãi hoa hồng; quỹ hàng hết hạn ký gửi không biết | Excel quỹ hàng + khách: soi cột nguồn (chính chủ/ký gửi), ngày hết hạn, ai giữ khách |
 | Nông trại | "nhật ký canh tác VietGAP", "truy xuất nguồn gốc QR"; EN: "farm record keeping traceability" | Chứng nhận đòi nhật ký đầy đủ (ghi bù là rớt); giá thành mỗi vụ không bóc được | Sổ nhật ký giấy + excel chi phí: soi ngày phun-cách ly, đầu vào mua chịu đại lý |
+| Nhà máy nhựa | "quản lý xưởng ép nhựa", "định mức nguyên liệu nhựa", "bảo dưỡng khuôn theo shot", "nhựa tái sinh regrind", "giá thành ép nhựa TT99"; EN: "plastics injection ERP", "mold shot counter maintenance", "regrind traceability", "OEE injection molding" | Giá thành thật từng SP (78% không biết — ITG); hạn giao bôi đỏ ≤3 ngày; phế/regrind thất thoát; khuôn hỏng vì không đếm shot; số ca về muộn cãi lương | Excel lệnh sản xuất + bảng chấm sản lượng ca + sổ kho liệu: soi định mức g/pcs + % hao hụt, cột phế 3 loại, ai đứng máy ca nào |
