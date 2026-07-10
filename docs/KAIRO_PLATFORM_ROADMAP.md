@@ -8,7 +8,7 @@
 |---|---------|-----------|------------|---------|
 | 1 | Kế toán | KeToan `ketoan` | ✅ LIVE ketoan.gpcds.site (v0.42; v0.43 platform-kit chờ deploy 4 bước) | TT99, UX MISA |
 | 2 | Kho | QuanLyKho `kho` | ❌ ĐÃ GỠ (lệnh user 2026-07-10: "live là sai, xóa app hiện tại") — worker deleted, ẩn catalog; backup D1 tại `_BanGiao/backup-quanlykho-20260710-0828/`; source + D1 còn giữ | Kho vận sẽ nằm trong app KinhDoanh (phân hệ 5) |
-| 3 | Sản xuất (nhựa) | SanXuatNhua `san-xuat-nhua` | 🔨 PHA 5 — **đợt 3 XONG (v0.4.0)**: kho (nhập mua sinh lot — blocker bán ĐÃ GỠ, NXT, kiểm kê, xuất giao + tiến độ đơn, in A5) + bảo trì (reset shot khuôn, mold_events) + FE 4 màn Kho/Phế&Xay/QC/Bảo trì; smoke core 58/58 + flow 75/75; vòng thương mại khép kín 100% qua API | Đợt 4: Lịch máy kéo-thả, Báo cáo (7 mã), Hỏi AI, imports, cron sáng, ESLint, deploy staging |
+| 3 | Sản xuất (nhựa) | SanXuatNhua `san-xuat-nhua` | ✅ **BUILD XONG toàn bộ 16 màn (v0.5.0) — STAGING LIVE** san-xuat-nhua-staging.trieu-nt93.workers.dev: đợt 4 thêm Báo cáo 7 mã + Hỏi AI (Workers AI 10 tool scope session) + Lịch máy kéo-thả + Nhập liệu + cron 3 khung (backup R2 test OK) + ESLint; verify 7/7, smoke 91/91 CHẠY TRÊN STAGING | Còn trước khi bán: QA mắt trên staging → deploy PROD + bật app_catalog.is_public |
 | 4 | HRMS (nhân sự-công-lương) | NhanSu `nhansu` | 📐 PHA 3 đang chạy (RESEARCH + BRD xong) | Engine lương version hóa 2025↔2026; ZKTeco ADMS |
 | 5 | Mua–Bán hàng + CRM + kho vận | KinhDoanh `kinhdoanh` | 🔎 PHA 1 research đang chạy | CRM pipeline + báo giá→đơn→xuất→thu + PO + công nợ 2 chiều + tồn gắn liền |
 | 6 | Quản lý dự án | DuAn `duan` | 🔎 PHA 1 research đang chạy | Dự án/hạng mục/task kanban+gantt, timesheet, chi phí dự án |
