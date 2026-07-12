@@ -6,6 +6,8 @@
 
 ## 1. Kiến trúc: control plane + nhiều tenant instance
 
+> ⚠️ **CẬP NHẬT 2026-07-12 (ADR-001 — `docs/ADR_001_POOLED_SAAS_MULTITENANT.md`):** mặc định thương mại đổi từ *single-tenant instance/khách* sang **pooled multi-tenant theo tier** — 1 Worker chung (FE+BE) trên wildcard `*.kairo.vn`, `isolation_mode` per-tenant: `pooled` (D1 chung + `tenant_id`) hoặc `dedicated` (D1 riêng qua D1 REST). Sơ đồ dưới mô tả mô hình CŨ, nay chỉ còn đúng cho tier `dedicated`. Chi tiết TO-BE ở ADR-001.
+
 ```
                  ┌─────────────────────────────┐
                  │        PlatformAdmin         │  control plane (Worker + PLATFORM DB riêng)
@@ -19,7 +21,7 @@
    │ instance │     │ instance │    │ instance │    (single-tenant: cô lập hạ tầng, không rò chéo)
    └──────────┘     └──────────┘    └──────────┘
 ```
-- **Single-tenant** là mặc định thương mại (mỗi khách hệ thống riêng). Không lẫn với row-level multi-tenant (`WHERE tenant_id=?` — chỉ cho 1 app nội bộ nhiều tổ chức chung DB).
+- **Mặc định (từ ADR-001):** pooled multi-tenant theo tier — `pooled` dùng row-level `WHERE tenant_id=?` trên D1 chung (app SME); `dedicated` giữ cách ly vật lý D1 riêng/khách (nhóm nhạy cảm: CSDB/QuanLyLuuTru/KeToan). Sơ đồ single-tenant ở trên chỉ còn đúng cho tier `dedicated`.
 - PlatformAdmin **không đọc thẳng DB khách** nếu không cần — lấy usage/health/version qua HMAC internal API.
 
 ## 2. Data model tối thiểu (PLATFORM DB)
