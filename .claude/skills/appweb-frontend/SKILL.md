@@ -20,7 +20,7 @@ Always read these first for any UI task:
 
 Then read by task:
 
-- **Building UI for a vertical/industry app (new app, new screens, rebrand): `references/industry-design-registry.md` FIRST** — it resolves colors, logo, BottomNav tabs, dashboard cards, and terminology per industry (entries in `references/industries-*.md`) so none of it is guessed. Missing industry → derive per registry §5 and add the entry before coding. Then follow the assembly order in `references/ui-build-steps.md` (stack, shell-first, alignment/grid decisions, 7 states, QA passes).
+- **Building UI for a vertical/industry app (new app, new screens, rebrand): `references/industry-design-registry.md` FIRST** — it resolves logo/icon, BottomNav tabs, dashboard cards, and terminology per industry (entries in `references/industries-*.md`) so none of it is guessed. **Colors are NOT per-industry anymore (2026-07):** every new `shared` app uses the common KeToan/Toka palette (`templates/frontend-kit/rules/design-tokens-contract.md` → "Kairo shared palette"); apps differ only by icon + name. Missing industry → derive per registry §5 (icon/tabs/terminology only) and add the entry before coding. Then follow the assembly order in `references/ui-build-steps.md` (stack, shell-first, alignment/grid decisions, 7 states, QA passes).
 - Shell/sidebar/Ctrl+K/mobile/PWA: `references/shell-mobile-pwa.md`, plus `C:\AppWeb\templates\frontend-kit\rules\visual-qa-contract.md`.
 - Full retrofit or new UI kit adoption: `references/frontend-retrofit-playbook.md`.
 - Bảng/list/CRUD: `C:\AppWeb\.claude\skills\app-factory\references\data-table-contract.md` and `C:\AppWeb\templates\frontend-kit\rules\component-api-contract.md`.
@@ -50,7 +50,7 @@ AppWeb wins when repo code conflicts with AppWeb contracts.
 
 ## Non-Negotiables
 
-- Colors, logo, BottomNav tabs, dashboard cards, and domain terminology come from the industry preset (`references/industry-design-registry.md`) — never invented ad hoc. A customer's own brand wins over the preset but still maps into tokens and passes contrast checks.
+- Logo/icon, BottomNav tabs, dashboard cards, and domain terminology come from the industry preset (`references/industry-design-registry.md`) — never invented ad hoc. **Colors are shared, not per-industry:** every new `shared` app uses the common KeToan/Toka palette (`design-tokens-contract.md` → "Kairo shared palette"); apps differ only by icon + name. Only `isolated` apps (e.g. CSDB, QuanLyLuuTru) may carry a customer's own brand color (mapped into tokens, contrast-checked).
 - Desktop shell has collapsible icon sidebar and Ctrl+K.
 - Mobile shell has BottomNav with centered 56px FAB and "Danh sách" sheet.
 - PWA install/update/offline banners are present.

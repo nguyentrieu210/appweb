@@ -1,6 +1,6 @@
 # AppWeb Design Tokens Contract
 
-Mục tiêu: 100 app giống nhau về xương UI, chỉ khác màu chủ đạo và nghiệp vụ.
+Mục tiêu: 100 app giống nhau về xương UI **VÀ màu** (palette chung KeToan/Toka) — chỉ khác **icon/tên + nghiệp vụ**. (Trước 2026-07: mỗi app 1 màu ngành; nay **MÀU DÙNG CHUNG** cho app tier `shared` — xem mục "Kairo shared palette" cuối file. Chỉ app `isolated` mới brand màu riêng.)
 
 ## Token bắt buộc
 
@@ -75,13 +75,13 @@ Không dùng padding lẻ như 13px, 18px, 22px nếu không có lý do kỹ thu
 - POS/cart side panel: 360-420px.
 - Login card: max 400px.
 
-## Theme variation rule
+## Theme variation rule (CẬP NHẬT 2026-07 — màu dùng chung)
 
-Mỗi app chỉ được đổi `primary`, `secondary`, `accent`, logo/icon và ảnh ngành. Không đổi component shape, spacing, sidebar, table, form drawer, state block.
+App tier `shared` (mặc định, MỌI app mới) **KHÔNG đổi `primary`/`secondary`/`accent`** — dùng nguyên "Kairo shared palette" (KeToan/Toka) ở cuối file. Mỗi app chỉ đổi **logo/icon + tên + ảnh ngành**. Không đổi component shape, spacing, sidebar, table, form drawer, state block.
 
-Màu trạng thái success/warning/danger không được bị đồng màu với brand.
+Chỉ app tier `isolated` (CSDB, QuanLyLuuTru) mới được brand màu riêng — khi đó mới dùng "Bảng hex baseline (LEGACY)" bên dưới. Màu trạng thái success/warning/danger không được bị đồng màu với brand.
 
-## Bảng hex baseline (light + dark) — "mặc định hệ thống" được ĐỊNH NGHĨA ở đây
+## Bảng hex baseline (light + dark) — ⚠️ LEGACY (chỉ app `isolated`; app `shared` dùng "Kairo shared palette" cuối file)
 
 Vì sao có bảng này: preset ngành chỉ cho `primary`/`accent` (+ tên tông trung tính); mọi hex còn lại
 nếu để mỗi app tự chọn thì 100 app sẽ lệch nhau đúng chỗ contract muốn giống. App KHÔNG được tự chọn
@@ -127,3 +127,59 @@ màu từng phải "tự quyết" — nay về 0.)
 | `sidebar-border` | shade **900** cùng họ | vd `#0C4A6E` |
 
 Preset ngành "dark-first" (gym, karaoke, bida): light mode vẫn dùng đúng bảng này, chỉ đảo mode mặc định.
+
+---
+
+## Kairo shared palette (Toka / KeToan) — NGUỒN DUY NHẤT màu cho app `shared`
+
+> Từ 2026-07 mọi app mới (tier `shared`) dùng NGUYÊN bộ token dưới — clone từ `C:\AppWeb\KeToan\src\frontend\app\styles.css`
+> (hệ "Toka", nhân bản UX MISA). App **KHÔNG** tự chọn hex. Token = HSL không bọc `hsl()` để dùng qua `hsl(var(--x))`.
+> Nếu file này lệch `KeToan/.../styles.css` (app mẫu) → **tin styles.css**, rồi cập nhật lại bảng này.
+
+**Nhận diện:** primary `#1B4DFF` (xanh MISA) · khoá-sổ tím `#7A5AF8` (`--locked`) · success emerald `#12B76A` · warning amber `#F79009` · danger red `#F04438` · info sky · radius 10px.
+
+### Light (`:root`)
+
+| Token | HSL | Ghi chú |
+|---|---|---|
+| `--background` | `220 24% 97%` | #F6F7F9 |
+| `--foreground` | `222 47% 11%` | |
+| `--surface` = `--card` = `--popover` | `0 0% 100%` | trắng |
+| `--border` = `--input` | `218 17% 91%` | #E4E7EC |
+| `--ring` | `227 100% 55%` | = primary |
+| `--muted` | `220 16% 95%` | |
+| `--muted-foreground` | `221 13% 46%` | #667085 |
+| `--primary` | `227 100% 55%` | **#1B4DFF** |
+| `--primary-foreground` | `0 0% 100%` | |
+| `--secondary` | `220 16% 95%` | |
+| `--secondary-foreground` | `222 40% 22%` | |
+| `--accent` | `226 100% 97%` | primary-soft (nền nav active) |
+| `--accent-foreground` | `227 62% 42%` | |
+| `--info` | `199 91% 48%` | sky |
+| `--success` | `152 82% 39%` | #12B76A |
+| `--warning` | `34 94% 50%` | #F79009 |
+| `--danger` / `--destructive` | `4 86% 58%` | #F04438 |
+| `--locked` | `252 90% 66%` | #7A5AF8 (khoá sổ) |
+| `--radius` | `0.625rem` | 10px |
+
+### Dark (`.dark`)
+
+| Token | HSL |
+|---|---|
+| `--background` | `222 47% 8%` |
+| `--foreground` | `210 40% 96%` |
+| `--surface` = `--card` = `--popover` | `222 40% 11%` |
+| `--border` = `--input` | `217 19% 24%` |
+| `--primary` | `227 100% 68%` |
+| `--primary-foreground` | `222 47% 8%` |
+| `--secondary` | `217 19% 20%` |
+| `--accent` | `222 40% 18%` |
+| `--muted` | `217 19% 18%` |
+| `--muted-foreground` | `218 14% 65%` |
+| `--success` | `152 62% 48%` |
+| `--warning` | `38 92% 56%` |
+| `--danger` | `4 82% 63%` |
+| `--locked` | `252 88% 74%` |
+
+> Bảng "trung tính lạnh/ấm" + "suy dark-mode màu brand" phía trên là **LEGACY** (chỉ app `isolated` tự chọn brand).
+> App `shared` **bỏ qua** — copy nguyên bộ token này (kèm raw `--tk-*` từ styles.css KeToan nếu port AppShell/Dashboard).

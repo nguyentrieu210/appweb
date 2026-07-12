@@ -3,6 +3,7 @@
 > Dùng ở PHA 4 của skill app-factory. **App mẫu KIẾN TRÚC**: tra mục "App mẫu" trong `appweb-ecosystem/references/app-inventory.md` (nơi DUY NHẤT ghi tên app mẫu hiện hành; ảnh chụp 2026-07: `KeToan`).
 > LƯU Ý: dù soi app mẫu nào, phần **cổng chặn** (verify/CI/deploy) luôn copy từ `templates/` (mục 4) — app mẫu có thể thiếu gate, đừng copy nguyên trạng thái thiếu.
 > Chỉ scaffold SAU khi qua Cổng 3 (đã có data model + route + permission trên giấy).
+> **⚠️ TIER (ADR-001):** checklist DB dưới đây (2 D1 `PLATFORM_DB`+`CUSTOMER_DB`, `migrations/{platform,customer}`) là **khung tooling HIỆN TẠI** — đúng cho app **`isolated`** (CSDB, QuanLyLuuTru). App **`shared`** (mặc định, database-per-khách): bảng đặt tiền tố `<app>_*` trong **D1 của khách**, truy cập qua **data-access layer**; D1/khách do **control-plane** tạo, KHÔNG `wrangler d1 create` per-app. Đừng coi khung 2-D1 là kiến trúc đích của `shared` — xem cảnh báo **khoảng lệch P0** ở `SKILL.md` PHA 4.
 
 ## 0. Thư mục khách (rule "mỗi khách 1 thư mục riêng")
 - App mới = 1 thư mục con `C:\AppWeb\<TenApp>\`, sibling của các app khác. Nếu chung stack thì vẫn nằm dưới `C:\AppWeb\`.
@@ -10,15 +11,15 @@
 ## 1. Khung dự án (theo chuẩn app MỚI — RULES.md "Backend + Deploy")
 - 1 package duy nhất: `src/frontend/` (React SPA) + `src/worker/` (Hono). KHÔNG tách `apps/web`+`apps/worker` như app cũ.
 - `package.json` scripts tối thiểu: `dev`, `build` (vite), `check` (tsc app+worker), `verify`, và cho deploy: `deploy:staging` / `deploy:production` / `db:migrate:remote` / `db:backup:remote` (deploy.yml gọi các script này — xem RELEASE_AND_OPS.md mục 1).
-- `wrangler.toml`: `name`, `[assets]` binding `ASSETS` (serve SPA), **2 D1** `[[d1_databases]]` binding `PLATFORM_DB` + `CUSTOMER_DB` (mô hình single-tenant: license/platform tách dữ liệu nghiệp vụ), `[[r2_buckets]]` binding `FILES` (**R2 bật ngay, không comment**). **KHÔNG dùng `[env.*]`** — staging/prod tách bằng file `wrangler.staging.toml` + database_id riêng (mỗi khách 1 instance). Xem `wrangler.toml` của app mẫu (2026-07: `KeToan/wrangler.toml`).
+- `wrangler.toml`: `name`, `[assets]` binding `ASSETS` (serve SPA), **2 D1** `[[d1_databases]]` binding `PLATFORM_DB` + `CUSTOMER_DB` (khung tooling hiện tại = tier `isolated`; app `shared` → 1 D1/khách truy cập qua data-access layer, xem SKILL.md PHA 4), `[[r2_buckets]]` binding `FILES` (**R2 bật ngay, không comment**). **KHÔNG dùng `[env.*]`** — staging/prod tách bằng file `wrangler.staging.toml` + database_id riêng (mỗi khách 1 instance). Xem `wrangler.toml` của app mẫu (2026-07: `KeToan/wrangler.toml`).
 - `vite.config.ts`: React + PWA plugin (KHÔNG `selfDestroying` cho app sẽ deploy), `manualChunks` tách vendor.
 
 ## 2. Backend (src/worker)
 - Hono app + route REST thật (`GET/POST/PUT/DELETE /api/<resource>`), `crudFactory.ts` cho CRUD lặp lại (lấy từ app mẫu; 2026-07: `QuanLyLuuTru/src/worker/lib/crudFactory.ts`).
 - Auth (session token) + middleware kiểm permission **server-side** + license check (nếu SaaS đa tổ chức).
 - `audit` (ghi audit_logs) + `errors` (mã lỗi → tiếng Việt) + `storage` (R2 `/api/files`).
-- D1: `migrations/platform/*.sql` + `migrations/customer/*.sql`, áp bằng `wrangler d1 execute <db> --file=...` (script `db:migrate`). Seed role/permission + owner đầu. (Muốn bản-ghi-đã-áp idempotent thì nâng dần sang `wrangler d1 migrations` + `[[migrations]]` — chốt 1 cơ chế, đừng lẫn.)
-- `/api/health` **làm SELECT 1 trên cả PLATFORM_DB + CUSTOMER_DB + R2 head** (không chỉ trả `{status:"ready"}`) — smoke test mới có ý nghĩa.
+- D1 (tier `isolated`): `migrations/platform/*.sql` + `migrations/customer/*.sql`, áp bằng `wrangler d1 execute <db> --file=...` (script `db:migrate`). App `shared` → 1 bộ migration bảng `<app>_*` chạy vào D1/khách. Seed role/permission + owner đầu. (Muốn bản-ghi-đã-áp idempotent thì nâng dần sang `wrangler d1 migrations` + `[[migrations]]` — chốt 1 cơ chế, đừng lẫn.)
+- `/api/health` **làm SELECT 1 trên DB thật + R2 head** (không chỉ trả `{status:"ready"}`) — tier `isolated`: cả `PLATFORM_DB` + `CUSTOMER_DB`; tier `shared`: qua data-access layer trên D1/khách. Smoke test mới có ý nghĩa.
 
 ## 3. Frontend (src/frontend)
 - shadcn/ui init (`components.json`) + cài component CẦN DÙNG NGAY (button/input/dialog/table/sonner/… — không cài thừa).
@@ -46,7 +47,7 @@
 - [ ] `.env.local` (secret local, gitignored) + note ID tài nguyên (D1/R2) vào AI_PROJECT_CONTEXT.
 
 ## 6. Tài nguyên Cloudflare
-- [ ] `wrangler d1 create <app>-platform` + `<app>-customer` (+ bản `-staging` nếu tách staging) → điền `database_id` vào `wrangler.toml` (+ `wrangler.staging.toml`).
+- [ ] **(CHỈ tier `isolated`)** `wrangler d1 create <app>-platform` + `<app>-customer` (+ bản `-staging` nếu tách staging) → điền `database_id` vào `wrangler.toml` (+ `wrangler.staging.toml`). **App `shared`: KHÔNG tạo customer DB per-app** — D1/khách do control-plane provisioning tạo.
 - [ ] `wrangler r2 bucket create <app>-files`.
 - [ ] `wrangler secret put PASSWORD_SALT` (+ `RESEND_API_KEY`, `PLATFORM_HMAC_SECRET`… nếu có) cho Worker. Token deploy vào GitHub Secrets `CLOUDFLARE_API_TOKEN`.
 

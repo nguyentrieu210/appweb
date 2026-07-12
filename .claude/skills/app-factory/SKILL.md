@@ -5,7 +5,7 @@ description: >-
   cho app hiện có trong C:\AppWeb (danh sách app hiện hành: skill appweb-ecosystem /
   references/app-inventory.md — KHÔNG hardcode tên app ở đây vì app đổi theo thời gian) — kể
   cả khi app đó là sản phẩm SaaS bán cho
-  end-user — trên stack React + shadcn/ui + Cloudflare Worker/D1/R2. Skill này ÉP đi đúng quy
+  end-user — trên stack React + shadcn/ui + Cloudflare Worker/D1/R2. Kiến trúc đa khách hiện hành: database-per-khách (ADR-001) — app mới là sản phẩm dùng chung lên hub, kit UI + palette KeToan chung. Skill này ÉP đi đúng quy
   trình công ty công nghệ và frontend screen contracts 360 độ: intake → BRD → thiết kế →
   scaffold → build → verify (cổng chặn) → docs → PR/release. Gọi khi user nói "tạo app", "làm app mới", "app SaaS mới", "thêm
   module/nghiệp vụ lớn", "chuẩn hóa theo AppWeb", hay "kích hoạt cổng chặn cho app". KHÔNG dùng
@@ -20,9 +20,12 @@ Bạn là kỹ sư của "công xưởng" `C:\AppWeb\`. Nhiệm vụ: dựng app
 ## Đọc trước (bắt buộc, 1 lần đầu phiên)
 1. `C:\AppWeb\AGENTS.md` — điểm vào + 5 luật vàng.
 2. `C:\AppWeb\RULES.md` — luật SẮT stack/UI/backend/quy trình (nguồn thẩm quyền, đọc kỹ).
-3. `C:\AppWeb\docs\DEFINITION_OF_DONE.md` — checklist "xong".
-4. Nếu sửa app CÓ SẴN: `<App>/docs/AI_PROJECT_CONTEXT.md` + `PROJECT_STRUCTURE.md` TRƯỚC khi động vào.
-5. Khi cần ý tưởng tính năng: `C:\AppWeb\docs\SAAS_FEATURE_ROADMAP.md`.
+3. `C:\AppWeb\docs\ADR_001_POOLED_SAAS_MULTITENANT.md` — **kiến trúc đa khách hiện hành: database-per-KHÁCH** (mỗi khách 1 D1, app = Worker DÙNG CHUNG cắm vào qua D1 REST; 2 tier `shared`/`isolated`). THAY mô hình "mỗi app 2 D1 platform+customer" cũ — đọc TRƯỚC khi thiết kế DB/scaffold.
+4. `C:\AppWeb\docs\DEFINITION_OF_DONE.md` — checklist "xong".
+5. Nếu sửa app CÓ SẴN: `<App>/docs/AI_PROJECT_CONTEXT.md` + `PROJECT_STRUCTURE.md` TRƯỚC khi động vào.
+6. Khi cần ý tưởng tính năng: `C:\AppWeb\docs\SAAS_FEATURE_ROADMAP.md`.
+
+> **Mặc định sản xuất (2026-07):** app mới là **SẢN PHẨM SaaS dùng chung** — 1 codebase bán cho nhiều khách, lên hub `app_catalog` (kairo.vn), tier `shared` (database-per-khách). KHÔNG dựng app đặt-riêng-1-khách trừ khi dữ liệu buộc `isolated` (cư dân/công an). Mọi app mới dùng **chung kit UI + palette KeToan/Toka** (xem PHA 3) — khác nhau chỉ ở **icon + tên**.
 
 ## Frontend contracts (bắt buộc khi đặc tả/build UI)
 Nếu việc chủ yếu là UI/frontend, dùng skill riêng `appweb-frontend` ở `C:\AppWeb\.claude\skills\appweb-frontend\SKILL.md`. Khi vẫn đang đi quy trình app mới/module lớn bằng `app-factory`, đọc thêm kit `C:\AppWeb\templates\frontend-kit\manifest.json` rồi đọc `references/frontend-360-contract.md` trước mọi việc frontend. Sau đó đọc đúng contract theo màn hình:
@@ -56,6 +59,7 @@ Các file này cùng `templates/frontend-kit/` là "screen contract": nếu BRD 
 - **Khảo sát mã nguồn cục bộ (Local Codebase Research)**:
   - Đồng thời dùng năng lực *liệt kê thư mục / grep nội dung / đọc file* để kiểm tra thực tế cấu trúc thư mục, tệp cấu hình, database migrations hiện có của dự án.
 - **Làm rõ yêu cầu**: Trao đổi chi tiết với user cho đến khi làm rõ: vấn đề cốt lõi cần giải quyết là gì, đối tượng sử dụng chính là ai, ngữ cảnh vận hành ra sao và cách họ đang xử lý thủ công hiện tại.
+- **Chốt TIER + phạm vi sản phẩm (bắt buộc, quyết SỚM — chi phối mọi PHA sau)**: theo `C:\AppWeb\RULES.md` §B + `ADR-001` §4 — app này `shared` (mặc định: **sản phẩm dùng chung**, mỗi khách 1 D1, app cắm vào qua D1 REST, lên hub bán nhiều khách) hay `isolated` (Worker + hạ tầng riêng/khách — CHỈ cho dữ liệu cư dân/công an như CSDB, QuanLyLuuTru)? `shared` là mặc định; chọn `isolated` PHẢI có lý do dữ liệu nhạy cảm và ghi vào BRD.
 - **Việc ĐƯỢC LÀM**:
   - [ ] Chạy tool tìm kiếm web / đọc trang để nghiên cứu tài liệu/best practices trên Internet.
   - [ ] Chạy tool liệt kê thư mục / grep / đọc file để khảo sát mã nguồn cục bộ.
@@ -102,10 +106,12 @@ Bắt buộc phải tạo hoặc viết lại tài liệu `<App>/docs/BRD.md` (�
 5. **Luồng nghiệp vụ (Business Flows)**: Mô tả trình tự các bước nghiệp vụ diễn ra trong thực tế từ lúc bắt đầu cho đến khi hoàn thành (ví dụ: Báo người mới đến -> Đăng ký tạm trú ngoài app -> Xác nhận trên app -> Báo rời đi -> Xác nhận xóa khỏi dữ liệu dân cư). Mô tả chi tiết cách xử lý khi có lỗi hoặc ngoại lệ xảy ra ở từng bước.
 6. **Bảo vệ quyền & ma trận quyền (Permission Matrix) — YÊU CẦU CHI TIẾT API ENDPOINT**:
    - CẤM chỉ tick/cross chung chung hoặc ghi tên action mơ hồ.
-   - **Bắt buộc** khai báo rõ ràng: HTTP Method (`GET`, `POST`, `PUT`, `DELETE`), API Endpoint cụ thể (ví dụ: `/api/occupants/report-arrival`), cách Backend xác thực phiên (Session/Role), và logic kiểm tra Row-Level Security ở Backend (ví dụ: `WHERE tenant_id = session.tenant_id` hoặc chỉ cho phép Staff tạo đơn trong ca đang mở của chính mình). Chặn quyền tuyệt đối ở tầng Backend/Server-side chứ không chỉ ẩn nút ở giao diện Frontend.
+   - **Bắt buộc** khai báo rõ ràng: HTTP Method (`GET`, `POST`, `PUT`, `DELETE`), API Endpoint cụ thể (ví dụ: `/api/occupants/report-arrival`), cách Backend xác thực phiên (Session/Role), và logic kiểm tra scope ở Backend. **Lưu ý kiến trúc (ADR-001):** với tier `shared`, cách ly **khách↔khách là VẬT LÝ** (mỗi khách 1 D1 riêng; data-access layer resolve `customer_db_uuid` theo session, **fail-closed** nếu thiếu) — KHÔNG dùng cột `tenant_id` trong câu query. `scopeWhere(session)` chỉ lo scope **TRONG 1 khách**: chi nhánh/kho/owner/ca (ví dụ: chỉ cho phép Staff tạo đơn trong ca đang mở của chính mình; thu ngân chi nhánh A chỉ thấy phiếu A). Chặn quyền tuyệt đối ở tầng Backend/Server-side chứ không chỉ ẩn nút ở giao diện Frontend.
 7. **Thông số màn hình (MVP Screens)**: Danh sách chi tiết các màn hình cần có tương ứng với từng vai trò người dùng (Ví dụ: Landlord thấy màn hình quản lý nhà trọ của mình, Owner thấy Dashboard tổng hợp toàn địa bàn). Đối với mỗi màn hình, phải chỉ rõ bố cục riêng biệt cho Desktop (ví dụ: Sidebar co giãn được, bảng dữ liệu đầy đủ cột) và Mobile (ví dụ: BottomNav có FAB nhô cao, card list thay cho bảng, FormDrawer dạng full-screen). BẮT BUỘC đối chiếu `references/frontend-360-contract.md` và các contract liên quan; ví dụ bảng phải ghi rõ cột checkbox/STT/ảnh/action workflow, form phải ghi rõ field link kiểu ERPNext và nút bước tiếp theo.
 8. **Ngoài phạm vi (Out of Scope)**: Ghi rõ những tính năng, hệ thống tích hợp bên ngoài hoặc tự động hóa chưa làm ở phiên bản hiện tại để giới hạn rõ kỳ vọng.
 9. **Ràng buộc đã chốt (Decided)**: Các tham số cài đặt cứng, ngưỡng thời gian cảnh báo (ví dụ: cảnh báo đỏ nếu quá 3 ngày từ ngày đến mà chưa đăng ký tạm trú), logic tự động điền mặc định.
+
+> **Định danh sản phẩm (bắt buộc — app là 1 SẢN PHẨM trên hub):** BRD phải chốt `slug` (kebab), tên hiển thị, HỌ NGÀNH (tra `appweb-frontend/references/industry-design-registry.md`), gói/tier bán kèm, và **1 dòng "app_catalog"** (mô tả bán hàng + icon). Đây là dữ liệu để PHA 7 publish lên `app_catalog` (kairo.vn). Việc bật/bán theo gói cho TỪNG khách + provisioning D1/khách là control-plane (skill `saas-platform`) — app-factory chỉ tạo sản phẩm + đăng ký catalog.
 - **Việc ĐƯỢC LÀM**:
   - [ ] Tạo hoặc chỉnh sửa tệp tin `<App>/docs/BRD.md`.
   - [ ] Thêm/sửa các file tài liệu nghiệp vụ phụ trợ trong thư mục `docs/`.
@@ -118,11 +124,14 @@ Bắt buộc phải tạo hoặc viết lại tài liệu `<App>/docs/BRD.md` (�
 
 
 ## PHA 3 — THIẾT KẾ KỸ THUẬT CHI TIẾT
-- **Data Model**: Thiết kế cấu trúc các bảng SQL tương thích với các thực thể trong BRD. Xác định rõ khóa ngoại, ràng buộc UNIQUE bảo vệ trùng lặp (ví dụ: `payment_webhooks.event_id`).
+- **Data Model (theo ADR-001 tier):** Thiết kế bảng SQL từ thực thể BRD; khóa ngoại + UNIQUE chống trùng (vd `payment_webhooks.event_id`).
+  - **`shared` (mặc định):** MỌI bảng của app (kể cả auth/nền của app) sống trong **D1 CỦA KHÁCH** — **tiền tố theo app** `<app>_*` (vd `ketoan_*`, `kho_*`) để nhiều app cắm chung 1 DB khách không đụng tên (ADR §5.1). KHÔNG tách "platform DB" trong app: metadata vận hành (tenants/subscriptions/license…) là của PlatformAdmin, không phải app nghiệp vụ.
+  - **`isolated` (CSDB, QuanLyLuuTru):** giữ mô hình cũ (DB riêng/khách, không bắt buộc tiền tố).
+- **Data-access layer bắt buộc (ADR §5.2, tier `shared`):** KHÔNG route nào gọi D1 REST trực tiếp — mọi truy vấn qua 1 layer đã bind `customer_db_uuid` (resolve từ control-plane theo session, **fail-closed** nếu thiếu). Transport **swappable** (D1 REST hôm nay ↔ WFP-binding sau) không đổi code nghiệp vụ; token chỉ scope D1 và chỉ nằm trong layer. Soi bản mẫu `CRM/packages/tenancy-kit` + `PlatformAdmin/packages/tenancy-kit`.
 - **API Spec**: Tài liệu hóa các endpoint RESTful và payloads tương ứng. Đảm bảo phân quyền chi tiết tới từng API endpoint dựa trên ma trận quyền ở BRD.
 - **Server patterns theo `references/backend-contract.md`**: kê đủ checklist PHA 3 cuối file đó — bảng hạ tầng (audit_logs, counters, files, notifications, message_log, ai_logs, payment_webhooks), middleware chain + helper scopeWhere/audit, 3 cron (nhắc hạn/báo cáo/backup), danh sách AI tool phủ ≥80% nghiệp vụ, /api/sync nếu có POS.
 - **UI Component Architecture**: Lên kế hoạch sử dụng các components của shadcn/ui. Đảm bảo thiết kế riêng biệt cho Mobile (BottomNav có nút FAB `h-14 w-14` nhô cao ở chính giữa thanh nav) và Desktop (Sidebar thu gọn được). Thiết kế phải map từng màn hình vào contract trong `references/`: bảng theo `data-table-contract.md`, form theo `form-workflow-contract.md`, mobile/PWA theo `mobile-pwa-contract.md`, màn lõi theo `screen-catalog-contract.md`.
-- **Preset ngành — KHÔNG đoán màu/logo/tab**: tra entry ngành trong `appweb-frontend/references/industry-design-registry.md` (+ file `industries-*.md`) → chốt primary/secondary/accent, logo recipe, 4 tab BottomNav + FAB, 4 dashboard card, thuật ngữ. Ngành chưa có entry → derive theo registry §5 và ghi sổ TRƯỚC khi thiết kế. Trình tự lắp UI khi sang PHA 5 theo `appweb-frontend/references/ui-build-steps.md` (căn lề, lưới, thứ tự màn, 7 trạng thái).
+- **UI = kit + palette KeToan DÙNG CHUNG (KHÔNG chọn màu theo ngành)**: mọi app mới dùng **nguyên hệ token Toka/KeToan** (primary `#1B4DFF`, đủ light/dark — nguồn DUY NHẤT: `templates/frontend-kit/rules/design-tokens-contract.md` mục "Kairo shared palette"). App **KHÔNG** tự đặt `primary/secondary/accent`. Tra `appweb-frontend/references/industry-design-registry.md` (+ `industries-*.md`) CHỈ để chốt phần **còn được khác theo ngành**: **icon/logo + 4 tab BottomNav + FAB + 4 dashboard card + thuật ngữ + màn đặc thù + seed** — hai app khác nhau chỉ ở **icon + tên**, không khác màu. Ngành chưa có entry → derive theo registry §5 (chỉ icon/tab/thuật ngữ). Trình tự lắp UI khi sang PHA 5 theo `appweb-frontend/references/ui-build-steps.md` (căn lề, lưới, thứ tự màn, 7 trạng thái).
 - **Việc ĐƯỢC LÀM**:
   - [ ] Tạo hoặc sửa đổi các file tài liệu thiết kế hệ thống.
   - [ ] Viết sẵn nội dung file migration SQL (dạng văn bản, chưa thực thi).
@@ -133,7 +142,12 @@ Bắt buộc phải tạo hoặc viết lại tài liệu `<App>/docs/BRD.md` (�
 - **Cổng 3**: Field Ledger đủ mọi bảng + các API route + logic kiểm tra quyền ở server xác định rõ trước khi gõ dòng code đầu tiên.
 
 ## PHA 4 — SCAFFOLD (app mới) / chuẩn bị nhánh (app cũ)
-- **App mới — 1 lệnh sinh khung:** `mkdir <App> && cd <App> && node ../templates/scaffold.mjs <slug-kebab> "<Tên App>"` → ra cấu trúc chuẩn (`src/frontend/` + `src/worker/` Hono `/api/health` thật, wrangler 2-DB, tsconfig, vite, migrations, docs stub) **kèm sẵn cổng chặn** (verify.mjs + CI + .gitignore). Rồi: `npm install` → `npx shadcn init` → `wrangler d1 create <slug>-platform/-customer` điền `database_id`. Chi tiết: xem `scaffold-checklist.md` (cùng thư mục skill này). **App mẫu KIẾN TRÚC để soi code thật:** tra mục "App mẫu" trong `appweb-ecosystem/references/app-inventory.md` — đó là nơi DUY NHẤT ghi tên app mẫu hiện hành (ảnh chụp 2026-07: `KeToan`; crudFactory lấy từ `QuanLyLuuTru`). **LƯU Ý:** dù soi app mẫu nào, phần cổng chặn (verify/CI) luôn lấy từ `templates/` (scaffold.mjs đã kèm sẵn) — app mẫu có thể thiếu gate, đừng copy nguyên trạng thái thiếu.
+- **App mới — 1 lệnh sinh khung:** `mkdir <App> && cd <App> && node ../templates/scaffold.mjs <slug-kebab> "<Tên App>"` → cấu trúc chuẩn (`src/frontend/` + `src/worker/` Hono `/api/health` thật, wrangler, tsconfig, vite, migrations, docs stub) **kèm sẵn cổng chặn** (verify.mjs + CI + .gitignore). Rồi: `npm install` → `npx shadcn init`. Chi tiết: `scaffold-checklist.md` (cùng thư mục skill này).
+  - ⚠️ **KHOẢNG LỆCH TOOLING ↔ ADR-001 (đọc kỹ, đừng bỏ qua):** `scaffold.mjs` HIỆN vẫn sinh khung **2-D1 single-tenant CŨ** (`PLATFORM_DB` + `CUSTOMER_DB`), và `templates/tenancy-kit` (resolver + data-access layer — deliverable **P0** của ADR) **CHƯA có**. Nghĩa là:
+    - App **`isolated`** (CSDB, QuanLyLuuTru): output scaffold hiện tại ĐÚNG — cứ dùng, điền `database_id` qua `wrangler d1 create`.
+    - App **`shared`** (mặc định): **output scaffold KHÔNG phải kiến trúc đích** — đừng coi khung 2-D1 cũ là "đã đúng ADR-001". Phải: (a) **BÁO user** đang chạm khoảng lệch P0; (b) lấy tenant resolver + data-access layer từ bản mẫu `CRM/packages/tenancy-kit` + `PlatformAdmin/packages/tenancy-kit` + `platform-kit` (KHÔNG viết tay lệch bản mẫu); (c) D1 của khách do provisioning control-plane tạo — KHÔNG `wrangler d1 create <slug>-customer` per-app; (d) phối hợp lộ trình di trú ADR §7.
+  - **UI:** clone **kit + palette KeToan** (Toka) qua `appweb-frontend` + `platform-kit`; KHÔNG tự đặt màu (xem PHA 3).
+  - **App mẫu KIẾN TRÚC để soi code thật:** tra mục "App mẫu" trong `appweb-ecosystem/references/app-inventory.md` (ảnh chụp 2026-07: `KeToan`; crudFactory lấy từ `QuanLyLuuTru`). Cổng chặn (verify/CI) luôn lấy từ `templates/` — app mẫu có thể thiếu gate, đừng copy trạng thái thiếu.
 - **App CÓ SẴN chưa có cổng chặn — 1 lệnh kích hoạt:** `cd <App> && node ../templates/activate-gates.mjs` (idempotent: copy `verify.mjs`→`scripts/`, thêm script `verify`, đảm bảo `.gitignore` chặn secret, thêm `.github/workflows/`). Không tự git init/commit — in ra bước git để người quyết. Thủ công tương đương: `CONTRIBUTING.md` mục 5.
 - **App cũ, làm việc mới:** `git switch -c feat/<việc>` (nếu chưa git → xem CONTRIBUTING mục 5, **hỏi user trước khi git init app khách thật**).
 - **Việc ĐƯỢC LÀM**:
@@ -166,6 +180,7 @@ Bắt buộc phải tạo hoặc viết lại tài liệu `<App>/docs/BRD.md` (�
 ## PHA 6 — VERIFY (cổng chặn cứng) + QA
 - Chạy `npm run verify` → **phải XANH mọi gate bắt buộc** (typecheck web+worker + build + secret-scan + audit không CRITICAL).
 - QA browser thật: luồng chính + **thử tài khoản quyền thấp + gọi thẳng API bypass UI** (biến thành integration test nếu có — `docs/TESTING_STRATEGY.md`).
+- **Test cách ly cross-customer (BẮT BUỘC với app `shared`, ADR §5.5)**: chứng minh khách A KHÔNG BAO GIỜ resolve sang `customer_db_uuid` của khách B; resolve sai/thiếu phải **fail-closed** (từ chối request, không fallback DB mặc định). Đưa vào gate `verify` (không chỉ QA tay). App `isolated` bỏ qua mục này.
 - Thêm test cho logic/permission/luồng mới theo Testing Strategy + **sinh test máy móc từ Field Ledger và bộ pattern trong `references/testing-contract.md`** (mỗi pattern có ví dụ đích danh — không cần sáng tạo).
 - **Việc ĐƯỢC LÀM**:
   - [ ] Chạy lệnh `npm run verify` kiểm thử cục bộ.
@@ -175,12 +190,13 @@ Bắt buộc phải tạo hoặc viết lại tài liệu `<App>/docs/BRD.md` (�
   - [ ] CẤM mở PR hoặc deploy nếu `npm run verify` báo đỏ bất kỳ cổng bắt buộc nào.
 - **Đối chiếu 16 nghiệp vụ bắt buộc** (danh sách ở PHA 2): rà từng mục áp dụng với app này — mục nào có nghiệp vụ mà thiếu là chưa qua cổng; chạy checklist cuối `references/polish-contract.md` và checklist PHA 3 của `references/backend-contract.md`.
 - **Bằng chứng UI**: chụp screenshot từng màn chính ở 390/412/768/1280 (theo luật tách desktop/mobile + autofix của `frontend-360-contract.md`) đính vào PR.
-- **Cổng 6**: Verify xanh + QA phân quyền đạt + đối chiếu 16 mục đủ + có bộ screenshot breakpoint. Đỏ/thiếu = quay lại pha 5, KHÔNG mở PR.
+- **Cổng 6**: Verify xanh + QA phân quyền đạt + (app `shared`) **test cách ly cross-customer xanh** + đối chiếu 16 mục đủ + có bộ screenshot breakpoint. Đỏ/thiếu = quay lại pha 5, KHÔNG mở PR.
 
 ## PHA 7 — DOCS + PR/RELEASE
 - Cập nhật **cùng lượt**: `AI_PROJECT_CONTEXT.md` + `PROJECT_STRUCTURE.md` + `changelog.md` của app. Tài nguyên mới (D1/R2/secret) → `.env.local` + note, KHÔNG file công khai.
 - Mở PR vào `main`, dán **Definition of Done** đã tick, CI xanh → merge (squash).
 - Release theo `docs/RELEASE_AND_OPS.md`: staging → smoke test → production → smoke test. Có tag + changelog + đường rollback.
+- **Publish lên hub (app = sản phẩm bán được):** sau khi prod xanh, đăng ký app vào catalog để hiện trên landing kairo.vn và bán theo gói: thêm entry `app_catalog` (slug, tên, ngành, mô tả, icon) + bật `is_public`/`is_active`, và thêm entry registry ngành (`appweb-frontend/references/industry-design-registry.md` — icon/tab/thuật ngữ, **KHÔNG màu**). Ghi trạng thái vào `docs/KAIRO_PLATFORM_ROADMAP.md`. Việc gán gói/bật cho từng khách + provisioning D1/khách là control-plane — chuyển skill `saas-platform`.
 - **Việc ĐƯỢC LÀM**:
   - [ ] Cập nhật các file tài liệu hệ thống.
   - [ ] Đẩy code lên nhánh phụ, mở PR và dán DoD checklist.
@@ -206,19 +222,18 @@ Bắt buộc phải tạo hoặc viết lại tài liệu `<App>/docs/BRD.md` (�
    - [ ] Liệt kê chi tiết: Actors, Entities & Fields, Happy Paths.
    - [ ] Bắt buộc phải có **Permission Matrix** (ma trận phân quyền chi tiết cho từng loại vai trò).
 3. **Thiết kế kỹ thuật**:
-   - [ ] Xác định cấu trúc DB Schema: chia rõ dữ liệu dùng chung (Platform DB) và dữ liệu nghiệp vụ (Customer DB).
-   - [ ] Định nghĩa các API route RESTful (`GET/POST/PUT/DELETE /api/...`) và các middlewares (Auth, Permission, Audit Log).
-   - [ ] Thiết kế kiến trúc component frontend tương thích với mobile (chi tiết ở RULES.md).
+   - [ ] Chốt tier (`shared` mặc định / `isolated`). DB Schema theo ADR-001: `shared` → bảng trong **D1 của khách**, **tiền tố `<app>_*`**, truy cập qua **data-access layer** (bind `customer_db_uuid`, fail-closed); KHÔNG "platform DB" trong app. `isolated` → DB riêng/khách như cũ.
+   - [ ] Định nghĩa các API route RESTful (`GET/POST/PUT/DELETE /api/...`) và các middlewares (Auth, Permission, Audit Log). Scope TRONG-khách qua `scopeWhere`; cách ly khách↔khách là **vật lý** (không `tenant_id`).
+   - [ ] Thiết kế UI: **kit + palette KeToan/Toka dùng chung** (KHÔNG tự đặt màu); chỉ chốt icon/tab/thuật ngữ theo ngành. Mobile chi tiết ở RULES.md.
 4. **Scaffold**:
-   - [ ] Tạo thư mục app và chạy lệnh: `node ../templates/scaffold.mjs <slug-kebab> "<Tên App>"`.
-   - [ ] Chạy `npm install` tại thư mục app.
-   - [ ] Cài đặt shadcn/ui bằng lệnh `npx shadcn init` (chọn cấu hình chuẩn CSS và tailwind).
-   - [ ] Tạo tài nguyên Cloudflare: 2 D1 databases (`platform` & `customer`) và 1 R2 bucket (`files`).
+   - [ ] Tạo thư mục app và chạy: `node ../templates/scaffold.mjs <slug-kebab> "<Tên App>"`.
+   - [ ] Chạy `npm install` + `npx shadcn init` (cấu hình chuẩn CSS/tailwind); nạp **kit + palette KeToan/Toka** (KHÔNG tự đặt màu).
+   - [ ] ⚠️ **Tier `shared`:** scaffold hiện ra khung 2-D1 CŨ — KHÔNG phải kiến trúc đích; lấy resolver + data-access layer từ `CRM`/`PlatformAdmin` `packages/tenancy-kit` + `platform-kit`, **BÁO user** đang chạm khoảng lệch P0 (ADR §7). Tài nguyên: R2 (`files`); D1/khách do provisioning control-plane tạo — **KHÔNG** `wrangler d1 create` per-app customer DB. **Tier `isolated`:** dùng khung scaffold như cũ (2 D1 + R2, `wrangler d1 create`).
    - [ ] Cập nhật ID tài nguyên vào `<App>/wrangler.toml` và `<App>/wrangler.staging.toml`.
    - [ ] Tạo file `.env.local` chứa các secret local và xác minh nó nằm trong `.gitignore`.
 5. **Build**:
    - [ ] Code backend Hono (xử lý routing, auth, permission checking, audit logging).
-   - [ ] Viết migration SQL khởi tạo DB dưới `migrations/platform/` và `migrations/customer/`.
+   - [ ] Viết migration SQL: `shared` → 1 bộ migration bảng `<app>_*` (auth/nền app + entity) chạy vào D1/khách; `isolated` → `migrations/platform/` + `migrations/customer/` như cũ.
    - [ ] Code frontend: Thiết kế AppShell desktop (sidebar thu gọn) & BottomNav mobile có nút FAB nhô cao `h-14 w-14` nằm chính tâm (sử dụng margin âm `-mt-8` và bọc 2 bên bằng flex-1).
    - [ ] Code các trang chính (Login, Dashboard, Data table, FormDrawer full-screen mobile/right drawer desktop, Settings).
    - [ ] Sử dụng skeleton loader thay thế cho spinner tròn khi tải trang.
@@ -232,6 +247,7 @@ Bắt buộc phải tạo hoặc viết lại tài liệu `<App>/docs/BRD.md` (�
    - [ ] Khởi tạo repo git cục bộ: `git init -b main` (xin xác nhận nếu là app khách thật).
    - [ ] Commit đầu tiên: `git add -A && git commit -m "chore: scaffold và kích hoạt cổng chặn"`.
    - [ ] Push lên Github, mở PR và cấu hình Branch Protection cho nhánh `main`.
+   - [ ] **Publish hub:** thêm entry `app_catalog` (+ registry ngành: icon/tab/thuật ngữ, KHÔNG màu) + bật `is_public`/`is_active`; ghi trạng thái vào `KAIRO_PLATFORM_ROADMAP.md`. Gán gói/bật cho khách = control-plane (skill `saas-platform`).
 
 ### LUỒNG B: Thêm Tính Năng Lớn (Major Feature / New Module)
 1. **Intake & BRD**:
