@@ -1,138 +1,133 @@
-# ADR-001 — Chuyển mô hình thương mại sang Pooled Multi-Tenant SaaS (theo tier) — 2026-07-12
+# ADR-001 — Database-per-Khách + App dùng chung (Multi-Tenant SaaS) — 2026-07-12 (rev 2)
 
-> **Trạng thái:** ĐỀ XUẤT — chờ duyệt Cổng. Chưa chạm code; đây là tài liệu quyết định kiến trúc.
-> **SUPERSEDES (thay thế có chủ đích khi được DUYỆT):**
-> - `SAAS_PLATFORM_OPERATIONS.md` §1 — _"Single-tenant là mặc định thương mại"_.
-> - `KAIRO_PLATFORM_ROADMAP.md` dòng 7 — _"Mỗi phân hệ = 1 app AppWeb (single-tenant/khách)"_.
-> - RULE SẮT "PlatformAdmin, Billing, Dunning & Tenant Lifecycle" trong `RULES.md` (phần khẳng định single-tenant per khách).
+> **Trạng thái:** ĐỀ XUẤT — chờ duyệt Cổng. Chưa chạm code nghiệp vụ; đây là tài liệu quyết định kiến trúc.
+> **rev 2 (2026-07-12):** thay mô hình "pooled/dedicated/isolated theo app" ở bản nháp đầu bằng **database-per-KHÁCH** (đơn vị DB = khách, không phải app) sau khi chốt với user. Tên file giữ nguyên.
+> **SUPERSEDES (khi DUYỆT):**
+> - `SAAS_PLATFORM_OPERATIONS.md` §1 — _"Single-tenant là mặc định thương mại"_ + _"mỗi khách = 1 Worker + CUSTOMER_DB riêng"_.
+> - `KAIRO_PLATFORM_ROADMAP.md` dòng 7 — _"mỗi phân hệ = 1 app single-tenant/khách"_.
+> - RULE SẮT "PlatformAdmin, Billing, Dunning & Tenant Lifecycle" trong `RULES.md`.
 >
-> Khi ADR này DUYỆT phải cập nhật các doc trên **cùng lượt** (xem §10).
-> **Ràng buộc giữ nguyên:** stack Cloudflare Worker + D1 + R2 (Hono + React 19 + shadcn). KHÔNG Postgres (đã cân nhắc & loại — §8). Tiếng Việt. Không secret thật trong file.
+> **Ràng buộc giữ nguyên:** Cloudflare Worker + D1 + R2 (Hono + React 19 + shadcn). KHÔNG Postgres (đã cân nhắc & loại — §8). Tiếng Việt. Không secret thật trong file.
 
 ---
 
 ## 1. Bối cảnh & vấn đề
 
-**Mô hình hiện tại (AS-IS) — single-tenant per khách** (xem `SAAS_PLATFORM_OPERATIONS.md` §1 + `scripts/provision.mjs`):
-mỗi khách = **1 Worker + 2 D1 (platform+customer) + 1 R2 + 1 domain + secret riêng**. Cách ly hạ tầng tuyệt đối, không rò chéo — đây là ưu điểm có chủ đích của mô hình cũ.
+**Mô hình hiện tại (AS-IS):** single-tenant per khách + **mỗi APP một database**. Một khách dùng KeToan + Kho + NhanSu = **nhiều database rời** (mỗi app-instance còn 2 D1: platform + customer). Mỗi app cũng là 1 Worker + domain riêng.
 
-**Điểm đau đã xác nhận:**
-1. **FE fan-out:** sửa 1 bug FE = build lại + deploy lại cho **từng** khách → tốn công + **version skew** (mỗi khách chạy một phiên bản).
-2. **2 mô hình routing sống song song:** Model A (Worker + custom domain riêng, đang LIVE) và Model B (`appweb-dispatch` WFP, đã dựng nhưng route wildcard còn tắt) — nợ phức tạp, half-migrated.
-3. **Trần tài nguyên Cloudflare:** mỗi khách/app ngốn 2 D1 + 1 R2 + 1 Worker script; nhân số khách sẽ tiến sát trần account (đã từng chạm trần D1 ở app khác).
-4. **Phụ thuộc WFP:** provisioning end-to-end cần mua Workers for Platforms ($25/th).
+**Điểm đau:**
+1. **Phân mảnh DB theo app:** dữ liệu của MỘT khách nằm rải khắp nhiều database → khó tổng hợp, phải viết internal API chéo app để chia sẻ (vd Kho ↔ KinhDoanh ↔ KeToan) — "rất khó chịu" (nguyên văn user).
+2. **FE/code fan-out:** sửa 1 bug = redeploy từng app-instance của từng khách → version skew.
+3. **Trần tài nguyên:** mỗi app/khách ngốn ≥2 D1 + 1 R2 + 1 Worker → nhân lên nhanh chạm trần account.
+4. **2 mô hình routing dở dang** (custom domain vs dispatch WFP).
 
-**Mục tiêu:** giảm chi phí vận hành & bảo trì, scale được số khách, **nhưng giữ cách ly cho dữ liệu nhạy cảm** (công an CSDB/QuanLyLuuTru, kế toán KeToan).
+**Mục tiêu (user chốt):** _"tạo 1 khách mới là khởi tạo 1 database của khách đó, và các app cắm vào nó"_ — gom dữ liệu 1 khách về **một** DB, app dùng chung code, giữ cách ly giữa các khách.
 
 ---
 
 ## 2. Quyết định
 
-Chuyển sang **Pooled Multi-Tenant SaaS, cách ly dữ liệu THEO TIER**, dùng **một codebase chung**. Mỗi tenant có thuộc tính `isolation_mode`:
+**Đơn vị database = KHÁCH (không phải app).**
 
-| `isolation_mode` | Cách ly | Dùng cho |
-|---|---|---|
-| **`pooled`** | Logic — D1 **chung** + cột `tenant_id`, mọi query `WHERE tenant_id=?` | App SME (gym, spa, cafe, trọ, kho, kinh doanh…) |
-| **`dedicated`** | Vật lý — D1 **riêng/tenant**, Worker chung gọi qua D1 REST API (UUID từ control plane) | App nhạy cảm: **CSDB, QuanLyLuuTru (công an), KeToan (kế toán)** |
+1. **Tạo khách mới → khởi tạo 1 D1 của khách đó.** Mọi app khách dùng đều **cắm chung** vào D1 này (mỗi app có bộ bảng riêng, đặt tiền tố theo app — §5).
+2. **App = Worker DÙNG CHUNG** (mỗi app 1 Worker chung cho MỌI khách, deploy 1 lần). Khi phục vụ khách X, app resolve khách → query **D1 của khách X qua D1 REST API theo UUID** (lấy từ control plane).
+3. **2 tier** (`isolation_mode`):
 
-> Quyết định này **không vứt bỏ** nguyên tắc isolation-first của mô hình cũ — nó **thu hẹp** cách ly vật lý về đúng nhóm cần, và đổi phần còn lại lấy chi phí vận hành thấp + scale.
+| tier | Cách ly | Chia sẻ / riêng | Dùng cho |
+|---|---|---|---|
+| **`shared`** (mặc định) | Khách ↔ khách: **vật lý** (mỗi khách 1 D1). Compute: dùng chung | Worker/FE/BE **chung**; **1 D1/khách** (mọi app cắm vào qua D1 REST) | App SME + **KeToan** (chỉ cần cách ly DB) |
+| **`isolated`** | Toàn phần | **Không chia sẻ** — Worker + domain + hạ tầng riêng/khách (nguyên single-tenant cũ) | **CSDB, QuanLyLuuTru** (dữ liệu cư dân/công an) — GIỮ, KHÔNG migrate |
+
+> **Bỏ** ý tưởng "pooled = 1 D1 dùng chung giữa các khách + `tenant_id`" ở bản nháp đầu — user muốn **mỗi khách 1 DB riêng**. Cách ly giữa các khách vì thế là vật lý (tốt cho compliance), nhưng **trong** 1 khách các app chia sẻ DB tự do.
+
+**Cơ chế "app cắm vào DB khách" = D1 REST API theo UUID** (đã chốt). Ràng buộc: D1 binding tĩnh → 1 Worker chung không bind động được; đường dynamic hợp lệ là D1 REST (hoặc WFP per-khách — giữ làm dự phòng, §8).
 
 ---
 
 ## 3. Kiến trúc đích (TO-BE)
 
-**Tầng chia sẻ (deploy 1 lần cho tất cả khách):**
-- **1 Worker chung** = FE (Static Assets) + BE (Hono), trên **wildcard `*.kairo.vn`**.
-- **Tenant-resolution middleware** (đầu chuỗi): đọc **subdomain** (`khach.<app>.kairo.vn`) hoặc JWT/session → gắn `tenantId` + nạp `isolation_mode` (cache KV) vào context. Sai/thiếu → **fail-closed**.
-- **Data-access layer BẮT BUỘC**: không route nào chạm D1 trực tiếp; mọi truy vấn qua wrapper đã bind tenant, rẽ nhánh theo `isolation_mode`. Mở rộng từ `crudFactory` sẵn có.
-
 ```
-                         *.kairo.vn  (wildcard)
-                              │
-                   ┌──────────▼───────────┐
-                   │   1 WORKER CHUNG      │  FE (Static Assets) + BE (Hono)
-                   │  tenant middleware    │  resolve tenantId + isolation_mode (fail-closed)
-                   │  data-access layer    │  cấm query thô — bắt buộc scope tenant
-                   └───────┬──────────┬────┘
-              isolation_mode=pooled   isolation_mode=dedicated
-                          │                  │
-                   ┌──────▼──────┐    ┌──────▼───────────────┐
-                   │  D1 CHUNG   │    │  D1 RIÊNG/tenant     │
-                   │ +tenant_id  │    │  (D1 REST theo UUID) │
-                   └─────────────┘    └──────────────────────┘
+     app1.kairo.vn ... appN.kairo.vn   (Worker DÙNG CHUNG / app, wildcard)
+                     │
+        ┌────────────▼─────────────┐
+        │  APP WORKER (shared)      │  FE (Static Assets) + BE (Hono)
+        │  tenant middleware        │  resolve khách → customer_db_uuid (fail-closed)
+        │  DATA-ACCESS LAYER        │  transport SWAPPABLE (REST hôm nay ↔ WFP-bind sau)
+        └────────────┬─────────────┘
+                     │  D1 REST API (POST /d1/database/{uuid}/query)  [token D1-scoped]
+        ┌────────────▼───────────────────────────────┐
+        │        D1 CỦA KHÁCH X  (1 DB/khách)          │
+        │  ketoan_* | kho_* | nhansu_* | auth_* ...    │  mọi app cắm chung, bảng tiền tố theo app
+        └─────────────────────────────────────────────┘
 
-  AS-IS (single-tenant):  N khách = N Worker + N×2 D1 + N R2 + N domain
-  TO-BE (pooled+tier):    1 Worker; pooled → 1 D1 chung; dedicated → 1 D1/khách
+  isolated (CSDB, QuanLyLuuTru): giữ Worker + hạ tầng RIÊNG/khách như cũ — không đi qua sơ đồ trên.
 ```
 
 **So sánh AS-IS ↔ TO-BE:**
 
-| Khía cạnh | AS-IS (single-tenant) | TO-BE (pooled + tier) |
+| Khía cạnh | AS-IS | TO-BE (`shared`) |
 |---|---|---|
-| Worker | 1/khách | **1 chung** |
-| FE | bản copy/khách | **1 bản chung** (hết fan-out) |
-| Vá bug FE | redeploy N khách | **deploy 1 lần** |
-| Data | D1 riêng/khách (vật lý) | pooled: D1 chung+tenant_id · dedicated: D1 riêng |
-| Domain | custom domain/khách | **wildcard `*.kairo.vn`** + subdomain |
-| Provision khách pooled | tạo Worker+D1+R2+domain | **INSERT 1 row** (~tức thì) |
-| Dispatch WFP | cần cho mọi khách | **gần như nghỉ hưu** (chỉ khi cần Worker riêng) |
+| Đơn vị DB | **mỗi app 1 DB** (phân mảnh) | **mỗi khách 1 DB** (mọi app cắm vào) |
+| Worker | 1/app/khách | **1/app, dùng chung mọi khách** |
+| Vá bug | redeploy N khách | **deploy 1 lần** |
+| Chia sẻ dữ liệu trong 1 khách | qua internal API chéo app | **cùng DB, truy vấn thẳng** |
+| Cách ly khách↔khách | vật lý (DB riêng) | **vật lý (DB riêng)** — giữ |
+| Truy cập DB | binding | **D1 REST theo UUID** |
+| Provision khách | tạo Worker+DB+domain/app | **tạo 1 D1 + chạy migration app đã mua** |
 
 ---
 
-## 4. Phân tier app (đề xuất khởi điểm)
+## 4. Phân tier app (khởi điểm)
 
-| Tier | App | Lý do |
-|---|---|---|
-| `pooled` | QuanLyGym, SpaGo, TuiLy, 3B, KinhDoanh, QuanLyKho, DieuHanh, CRM, DuAn, VanPhong, NhanSu, SanXuatNhua, TaiSan | Dữ liệu SME, ưu tiên chi phí + scale; cách ly logic đủ dùng |
-| `dedicated` | **CSDB**, **QuanLyLuuTru** (dữ liệu cư dân/công an), **KeToan** (kế toán, đa pháp nhân) | Yêu cầu cách ly vật lý / compliance; bug query không được rò chéo |
-
-> Tier là **thuộc tính tenant**, không phải app — cho phép 1 app vừa có khách pooled vừa có khách dedicated (vd khách kế toán lớn muốn DB riêng).
+| Tier | App |
+|---|---|
+| `shared` | QuanLyGym, SpaGo, TuiLy, 3B, KinhDoanh, QuanLyKho, DieuHanh, CRM, DuAn, VanPhong, NhanSu, SanXuatNhua, TaiSan, **KeToan** |
+| `isolated` | **CSDB, QuanLyLuuTru** (giữ nguyên, không migrate) |
 
 ---
 
-## 5. Bất biến an toàn (BẮT BUỘC — để hybrid không thành lỗ hổng)
+## 5. Bất biến an toàn (BẮT BUỘC)
 
-1. **Mọi bảng pooled** có cột `tenant_id` + index **dẫn đầu** bằng `tenant_id`.
-2. **Cấm truy cập D1 ngoài data-access layer** — lint/review chặn `env.DB.prepare(...)` / raw SQL trực tiếp trong routes.
-3. **Test cách ly chéo là gate bắt buộc** (`verify`): seed ≥2 tenant, assert tenant A **không** đọc/ghi được dữ liệu tenant B.
-4. **Fail-closed:** resolve tenant thất bại/thiếu → từ chối request; **không** fallback về tenant mặc định.
-5. **Audit** ghi `tenant_id` trong mọi bản ghi log/audit.
-6. **Bất biến control-plane cũ giữ nguyên:** license Ed25519, HMAC per-tenant, token CF account-level KHÔNG nằm trong Worker khách, owner không bao giờ bị khóa (bypass `/api/platform`, `/gia-han`).
+1. **1 D1/khách**; mỗi app đặt **tiền tố bảng theo app** (`ketoan_*`, `kho_*`…) để tránh đụng tên trong DB chung của khách.
+2. **Data-access layer bắt buộc** — không route nào gọi D1 REST trực tiếp; mọi truy vấn qua layer đã bind `customer_db_uuid`. **Transport swappable** (REST ↔ WFP-binding) không đổi code nghiệp vụ.
+3. **Token D1 chỉ scope D1** (Account › D1 › Edit), lưu secret, **chỉ dùng trong data-access layer**; cân nhắc tách **data-gateway worker** giữ token để thu hẹp blast-radius. (Nới lỏng có kiểm soát bất biến "token CF không ở Worker khách" — vốn cho *per-tenant worker*; đây là Worker first-party dùng chung.)
+4. **Fail-closed:** resolve khách thất bại/thiếu `customer_db_uuid` → từ chối request; không fallback DB mặc định.
+5. **Test cách ly:** khách A không bao giờ được resolve sang `customer_db_uuid` của khách B; đưa vào gate `verify`.
+6. **Control-plane invariants giữ nguyên:** license Ed25519, HMAC per-tenant, owner không bị khóa; token account-level (tạo/xóa D1) **vẫn chỉ ở executor**, KHÔNG ở Worker khách.
 
 ---
 
 ## 6. Ảnh hưởng control plane (PlatformAdmin)
 
-**Giữ nguyên:** license Ed25519, HMAC internal API, billing, dunning, lifecycle 9 trạng thái, customer portal.
-
-**Đổi:**
-- `app_instances` += `isolation_mode` (`pooled|dedicated`), `tenant_id` (khoá pooled), `dedicated_db_uuid` (khi dedicated).
-- Provisioning tenant `pooled` = **INSERT row** (không dựng Worker/D1/domain) → gần như tức thì, **không cần WFP**.
-- Provisioning tenant `dedicated` = tạo **D1 riêng** + đăng ký UUID (không tạo Worker/domain).
-- Lifecycle (suspend/terminate): pooled → cờ trạng thái đọc trong Worker chung (không cần sync KV dispatch); dedicated → như hiện tại.
-- **Dispatch WFP (Model B) gần như nghỉ hưu** cho pooled; chỉ giữ cho tình huống tenant cần Worker riêng hẳn.
+- `tenants` (hoặc `app_instances`) += `customer_db_uuid` (D1 của khách), `isolation_mode` (`shared|isolated`), danh sách app đã kích hoạt.
+- **Provision khách mới** = tạo **1 D1** cho khách + chạy migration của (các) app đã mua vào D1 đó. **Không cần WFP** cho tier `shared`.
+- **Thêm app cho khách sẵn có** = chạy migration app đó vào **D1 hiện có** của khách (không tạo DB mới) → đúng ý "app cắm vào".
+- Lifecycle (suspend/terminate) đọc cờ trạng thái trong Worker chung (license gate) — không cần sync KV dispatch cho `shared`.
+- `isolated` (công an): giữ nguyên cơ chế hiện tại.
+- **Dispatch WFP (Model B đang dở):** nghỉ hưu cho `shared`; chỉ giữ nếu sau này đổi transport sang WFP-binding.
 
 ---
 
-## 7. Lộ trình di trú (phased — KHÔNG big-bang)
+## 7. Lộ trình di trú (phased)
 
 | Pha | Việc | Cổng ra |
 |---|---|---|
-| **P0** | Viết `tenancy-kit` (tenant middleware + data-access layer + `isolation_mode`) thành package dùng chung như `platform-kit`. Chốt ADR này. | Kit build + unit test cách ly xanh |
-| **P1** | **Pilot pooled trên app CHƯA live** = **TuiLy** (cafe, đang building → không phải migrate data khách thật). Build thẳng pooled: 1 Worker wildcard + provisioning = row insert + gate test cross-tenant. | TuiLy chạy 2 tenant demo tách sạch, verify + cross-tenant test xanh |
-| **P2** | Thêm đường `dedicated` (D1 REST theo UUID); thử trên staging bằng clone KeToan. | Clone KeToan chạy tier dedicated, cách ly vật lý xác nhận |
-| **P3** | **Migrate app SME đang LIVE** từng cái: gộp N D1/khách → 1 D1 chung + đóng dấu `tenant_id`, cắt custom-domain → subdomain. | Mỗi app: data migration nghiệm thu + rollback plan |
-| **P4** | Nhóm nhạy cảm chạy **shared-codebase dedicated tier**; retire silo cũ + dispatch-for-pooled. | Toàn fleet trên codebase chung; docs cập nhật |
+| **P0** | `tenancy-kit`: tenant resolver + **data-access layer** (transport D1 REST, swappable) + quy ước tiền tố bảng theo app. Chốt ADR. | Kit + unit test cách ly xanh |
+| **P1** | **Pilot trên app CHƯA live = TuiLy**: 1 D1/khách demo, Worker chung, truy cập REST, gate test cross-customer. | 2 khách demo tách sạch, verify xanh |
+| **P2** | **Chứng minh multi-app 1 DB**: cho 1 app thứ 2 cùng cắm vào D1 của cùng khách; xác nhận chia sẻ dữ liệu nội bộ không cần internal API. | 2 app đọc/ghi chung 1 D1 khách |
+| **P3** | **Migrate app SME đang LIVE**: mỗi khách gộp các per-app DB → **1 D1/khách**; cắt custom-domain → subdomain; chuyển Worker sang bản dùng chung. | Mỗi khách: migration nghiệm thu + rollback |
+| **P4** | KeToan vào `shared` (DB riêng/khách, code chung). **CSDB/QuanLyLuuTru giữ `isolated` — KHÔNG migrate.** | Fleet (trừ 2 app công an) trên codebase chung |
 
 ---
 
 ## 8. Phương án đã cân nhắc & LOẠI
 
-- **Giữ single-tenant (AS-IS):** loại — không giải quyết fan-out/version-skew/trần tài nguyên; chi phí vận hành tăng tuyến tính theo số khách.
-- **Pooled thuần (1 D1 + tenant_id cho TẤT CẢ):** loại làm mặc định toàn cục — cách ly logic quá rủi ro cho dữ liệu công an/kế toán (1 bug thiếu `WHERE` = rò chéo). Vẫn dùng cho nhóm SME (chính là tier `pooled`).
-- **Postgres + RLS + Hyperdrive:** loại — cách ly DB-enforced mạnh nhất nhưng **rời stack D1** (vi phạm ràng buộc RULES.md "không Postgres/Redis"), thêm chi phí + độ phức tạp kết nối. Có thể tái xét nếu tương lai cần RLS thật ở tầng DB.
+- **Giữ AS-IS (mỗi app 1 DB):** loại — chính là nỗi đau phân mảnh + fan-out user muốn bỏ.
+- **Pooled 1 D1 dùng chung giữa các khách + `tenant_id`:** loại — user muốn **mỗi khách 1 DB riêng**; ngoài ra cách ly logic rủi ro cho dữ liệu nhạy cảm.
+- **WFP: user-worker per khách + D1 bound (Mechanism A):** KHÔNG chọn làm mặc định (fan-out redeploy per khách + cần mua WFP $25/th) nhưng **giữ làm dự phòng** — nếu latency D1 REST đau, đổi transport ở data-access layer sang WFP-binding mà không sửa code nghiệp vụ.
+- **Postgres/khách + Hyperdrive:** loại — rời stack D1 (RULES.md "không Postgres/Redis"), thêm provider + chi phí. Tái xét nếu D1 REST không đáp ứng.
 
-Xác minh ràng buộc kỹ thuật (2026-07): **D1 binding là tĩnh** — 1 Worker chung không cắm động D1 riêng/khách qua binding; đường dynamic hợp lệ là **D1 REST API theo UUID** (đã chọn cho tier dedicated) hoặc WFP per-tenant Worker. (Nguồn: Cloudflare D1 docs + workerd discussion #3564 + Workers-for-Platforms Bindings.)
+Xác minh ràng buộc (2026-07): **D1 binding tĩnh** — 1 Worker chung không bind động D1/khách; đường dynamic hợp lệ = **D1 REST API theo UUID** (đã chọn) hoặc WFP per-khách. (Nguồn: Cloudflare D1 docs + workerd #3564 + Workers-for-Platforms Bindings.)
 
 ---
 
@@ -140,21 +135,22 @@ Xác minh ràng buộc kỹ thuật (2026-07): **D1 binding là tĩnh** — 1 Wo
 
 | Rủi ro | Giảm thiểu |
 |---|---|
-| Migrate app LIVE = di trú dữ liệu thật (gộp D1, stamp tenant_id, rewrite query) | Pilot trên app **chưa-live** trước để chốt playbook; mỗi app có rollback + nghiệm thu |
-| Rò chéo dữ liệu ở tier pooled (1 bug thiếu scope) | Data-access layer **bắt buộc** + cấm raw SQL + **gate test cross-tenant** + fail-closed |
-| D1 REST cho dedicated: latency + quản API token | Chấp nhận (nhóm dedicated là thiểu số); token ở control-plane/executor, không ở Worker khách |
-| D1 chung có trần ~10GB/DB | Theo dõi dung lượng; sharding theo nhóm tenant khi cần |
-| Đảo "RULE SẮT" gây lệch tài liệu | ADR ghi rõ SUPERSEDES + §10 cập nhật đồng bộ khi duyệt |
+| **Latency** D1 REST (1 hop HTTP/query) | batch nhiều statement/call, cache đọc, tránh ORM chatty; **đổi transport sang WFP-binding** nếu đau (đã trừu tượng ở data-access layer) |
+| **Token blast-radius** (Worker chung cầm token D1 mọi khách) | token **chỉ scope D1**, chỉ ở data-access layer; cân nhắc data-gateway worker giữ token; rotate |
+| Resolve nhầm khách → chạm DB khách khác | `customer_db_uuid` lấy từ control plane theo session, **fail-closed**, gate test cross-customer |
+| Migrate app LIVE gộp per-app DB → 1 DB/khách | pilot app chưa-live trước; mỗi khách có rollback + nghiệm thu; tiền tố bảng tránh đụng tên |
+| D1 REST rate limit | theo dõi; batch; cache |
+| DB 1 khách phình (trần ~10GB/D1) | theo dõi/khách; hiếm chạm vì phạm vi 1 khách |
 
 ---
 
-## 10. Việc cập nhật tài liệu KHI ADR ĐƯỢC DUYỆT (đồng bộ cùng lượt)
+## 10. Việc cập nhật tài liệu KHI DUYỆT (đồng bộ cùng lượt)
 
-- `RULES.md` — sửa RULE SẮT PlatformAdmin: single-tenant → **pooled multi-tenant theo tier** (giữ dedicated cho nhóm nhạy cảm).
-- `SAAS_PLATFORM_OPERATIONS.md` §1 — thay sơ đồ + đoạn "single-tenant là mặc định thương mại".
-- `KAIRO_PLATFORM_ROADMAP.md` dòng 7 — "mỗi phân hệ = 1 app single-tenant/khách" → mô hình pooled.
-- `.claude/skills/appweb-ecosystem/references/app-inventory.md` + `references/saas-platform.md` — cập nhật mô hình + cột tier.
-- `scripts/provision.mjs` — thêm nhánh provisioning pooled (row-insert) / dedicated (D1 REST).
+- `RULES.md` — RULE SẮT PlatformAdmin → database-per-khách + 2 tier (`shared`/`isolated`).
+- `SAAS_PLATFORM_OPERATIONS.md` §1 — sơ đồ + đoạn "single-tenant/mỗi khách 1 Worker".
+- `KAIRO_PLATFORM_ROADMAP.md` dòng 7 — "mỗi phân hệ = 1 app single-tenant/khách".
+- `.claude/skills/appweb-ecosystem/references/{app-inventory,saas-platform}.md` — mô hình + tier.
+- `scripts/provision.mjs` — provisioning: tạo **1 D1/khách** + chạy migration app; thêm app = migration vào DB khách sẵn có.
 
 ---
 
@@ -162,5 +158,5 @@ Xác minh ràng buộc kỹ thuật (2026-07): **D1 binding là tĩnh** — 1 Wo
 
 - `scripts/provision.mjs` — executor provisioning hiện tại (AS-IS).
 - `PlatformAdmin/src/worker/index.ts`, `dispatch/src/index.ts`, `src/worker/lib/lifecycle.ts` — routing + lifecycle hiện tại.
-- `SAAS_PLATFORM_OPERATIONS.md`, `KAIRO_PLATFORM_ROADMAP.md`, `RULES.md` — doc bị ADR này thay thế/đụng tới.
-- Cloudflare: [D1 docs](https://developers.cloudflare.com/d1/) · [workerd #3564 — dynamic D1 binding](https://github.com/cloudflare/workerd/discussions/3564) · [Workers for Platforms — Bindings](https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/get-started/bindings/).
+- `SAAS_PLATFORM_OPERATIONS.md`, `KAIRO_PLATFORM_ROADMAP.md`, `RULES.md` — doc bị ADR này thay thế.
+- Cloudflare: [D1 docs](https://developers.cloudflare.com/d1/) · [D1 REST query API](https://developers.cloudflare.com/api/resources/d1/) · [workerd #3564 — dynamic D1 binding](https://github.com/cloudflare/workerd/discussions/3564) · [Workers for Platforms — Bindings](https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/get-started/bindings/).

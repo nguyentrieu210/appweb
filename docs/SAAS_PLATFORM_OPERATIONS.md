@@ -6,7 +6,7 @@
 
 ## 1. Kiến trúc: control plane + nhiều tenant instance
 
-> ⚠️ **CẬP NHẬT 2026-07-12 (ADR-001 — `docs/ADR_001_POOLED_SAAS_MULTITENANT.md`):** mặc định thương mại đổi từ *single-tenant instance/khách* sang **pooled multi-tenant theo tier** — 1 Worker chung (FE+BE) trên wildcard `*.kairo.vn`, `isolation_mode` per-tenant: `pooled` (D1 chung + `tenant_id`) hoặc `dedicated` (D1 riêng qua D1 REST). Sơ đồ dưới mô tả mô hình CŨ, nay chỉ còn đúng cho tier `dedicated`. Chi tiết TO-BE ở ADR-001.
+> ⚠️ **CẬP NHẬT 2026-07-12 rev2 (ADR-001 — `docs/ADR_001_POOLED_SAAS_MULTITENANT.md`):** đơn vị DB là **KHÁCH** — tạo khách = **1 D1/khách**, **mọi app cắm chung** vào đó qua **D1 REST theo UUID**, Worker **dùng chung** (deploy 1 lần). 2 tier: `shared` (mặc định — SME + KeToan) · `isolated` (CSDB/QuanLyLuuTru công an, giữ mô hình cũ = sơ đồ dưới). Chi tiết TO-BE ở ADR-001.
 
 ```
                  ┌─────────────────────────────┐
@@ -21,7 +21,7 @@
    │ instance │     │ instance │    │ instance │    (single-tenant: cô lập hạ tầng, không rò chéo)
    └──────────┘     └──────────┘    └──────────┘
 ```
-- **Mặc định (từ ADR-001):** pooled multi-tenant theo tier — `pooled` dùng row-level `WHERE tenant_id=?` trên D1 chung (app SME); `dedicated` giữ cách ly vật lý D1 riêng/khách (nhóm nhạy cảm: CSDB/QuanLyLuuTru/KeToan). Sơ đồ single-tenant ở trên chỉ còn đúng cho tier `dedicated`.
+- **Mặc định (từ ADR-001 rev2):** tier `shared` — **mỗi khách 1 D1**, mọi app cắm chung vào đó qua **D1 REST theo UUID** (Worker dùng chung); cách ly khách↔khách theo DB vật lý. `isolated` (CSDB/QuanLyLuuTru công an) giữ instance riêng như sơ đồ trên. **KHÔNG** dùng chung DB giữa các khách.
 - PlatformAdmin **không đọc thẳng DB khách** nếu không cần — lấy usage/health/version qua HMAC internal API.
 
 ## 2. Data model tối thiểu (PLATFORM DB)
