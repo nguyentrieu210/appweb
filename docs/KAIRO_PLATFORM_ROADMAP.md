@@ -4,7 +4,7 @@
 > **QUYẾT ĐỊNH 2026-07-10 — "bỏ ERPNext, build cái của mình đúng stack":** hướng frontend-trên-ERPNext (C:\Kairo, VPS erp.kairo.vn) khai tử;
 > "ERPNext + MISA" chỉ còn là CHUẨN THAM CHIẾU nghiệp vụ (FE-spec.md cũ tại C:\Kairo\<module>\ dùng để đối chiếu scope khi viết BRD).
 > Mọi phân hệ build MỚI 100% trên stack AppWeb (React + Hono + D1/R2), bán qua PlatformAdmin.
-> Mỗi phân hệ = 1 app AppWeb (single-tenant/khách) đi đủ 7 PHA app-factory; bán qua PlatformAdmin
+> Mỗi phân hệ = 1 app AppWeb đi đủ 7 PHA app-factory; bán qua PlatformAdmin. **Mô hình đa khách (ADR-001 rev2, 2026-07-12): database-per-KHÁCH — mỗi khách 1 D1, mọi app cắm chung qua D1 REST, app = Worker dùng chung (THAY "single-tenant/khách" cũ).**
 > (kairo.vn landing — catalog động `app_catalog.is_public`). Cập nhật file này MỖI KHI đổi trạng thái.
 
 | # | Phân hệ | App / slug | Trạng thái | Ghi chú |
