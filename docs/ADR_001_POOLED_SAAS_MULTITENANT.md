@@ -97,11 +97,21 @@
 
 ---
 
-## 6. Ảnh hưởng control plane (PlatformAdmin)
+## 6. Ảnh hưởng control plane (PlatformAdmin) — luồng đăng ký khách
 
-- `tenants` (hoặc `app_instances`) += `customer_db_uuid` (D1 của khách), `isolation_mode` (`shared|isolated`), danh sách app đã kích hoạt.
-- **Provision khách mới** = tạo **1 D1** cho khách + chạy migration của (các) app đã mua vào D1 đó. **Không cần WFP** cho tier `shared`.
-- **Thêm app cho khách sẵn có** = chạy migration app đó vào **D1 hiện có** của khách (không tạo DB mới) → đúng ý "app cắm vào".
+**App có sẵn ở tầng nền tảng:** mỗi app = **1 Worker dùng chung đã deploy sẵn** (cả fleet app đều chạy). Khách **KHÔNG** được cấp Worker/domain riêng — truy cập qua subdomain trên các Worker chung đó.
+
+**Khi 1 khách đăng ký:**
+1. Tạo **1 D1 của khách** (`customer_db_uuid`) + **R2 riêng của khách** (bucket hoặc prefix/khách cho file).
+2. Chạy migration **auth/nền** + migration của các app trong **gói** khách mua, vào D1 đó.
+3. Ghi `tenants`/`app_instances`: `customer_db_uuid`, `r2_prefix`, `isolation_mode='shared'`, danh sách app đã bật. **Không cần WFP** cho tier `shared`.
+
+**Admin bật/tắt app theo gói (PlatformAdmin):**
+- **Bật** 1 app cho khách = cập nhật entitlement/license + (lần đầu) **chạy migration app đó vào D1 hiện có** của khách (tạo bảng `app_*`, không tạo DB mới) → đúng ý "app cắm vào DB khách". Tile app hiện trên Kairo Desk của khách.
+- **Tắt** = thu entitlement; **dữ liệu giữ nguyên** trong D1 khách.
+- **Gate enforce ở SERVER:** Worker chung kiểm entitlement/license của khách TRƯỚC khi phục vụ route của app (ẩn UI không đủ — client vẫn gọi API được).
+
+**Khác:**
 - Lifecycle (suspend/terminate) đọc cờ trạng thái trong Worker chung (license gate) — không cần sync KV dispatch cho `shared`.
 - `isolated` (công an): giữ nguyên cơ chế hiện tại.
 - **Dispatch WFP (Model B đang dở):** nghỉ hưu cho `shared`; chỉ giữ nếu sau này đổi transport sang WFP-binding.
