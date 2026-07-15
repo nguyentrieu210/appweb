@@ -10,6 +10,7 @@
 
 ## 1. Khung dự án (theo chuẩn app MỚI — RULES.md "Backend + Deploy")
 - 1 package duy nhất: `src/frontend/` (React SPA) + `src/worker/` (Hono). KHÔNG tách `apps/web`+`apps/worker` như app cũ.
+- Dependency top-level lấy từ nguồn duy nhất `C:\AppWeb\templates\scaffold-dependencies.json` và được scaffold chép bằng **version chính xác**. Chạy `npm install` ngay sau scaffold để sinh `package-lock.json`; chạy `npm run check && npm run build`, rồi commit lockfile. CẤM copy `package.json`/lockfile từ app khách hoặc ZIP mẫu. Thư viện nặng/chuyên biệt (ví dụ Excel/OCR/scanner) chỉ cài sau khi BRD có màn sử dụng và phải lazy-load theo RULES.
 - `package.json` scripts tối thiểu: `dev`, `build` (vite), `check` (tsc app+worker), `verify`, và cho deploy: `deploy:staging` / `deploy:production` / `db:migrate:remote` / `db:backup:remote` (deploy.yml gọi các script này — xem RELEASE_AND_OPS.md mục 1).
 - `wrangler.toml`: `name`, `[assets]` binding `ASSETS` (serve SPA), **2 D1** `[[d1_databases]]` binding `PLATFORM_DB` + `CUSTOMER_DB` (khung tooling hiện tại = tier `isolated`; app `shared` → 1 D1/khách truy cập qua data-access layer, xem SKILL.md PHA 4), `[[r2_buckets]]` binding `FILES` (**R2 bật ngay, không comment**). **KHÔNG dùng `[env.*]`** — staging/prod tách bằng file `wrangler.staging.toml` + database_id riêng (mỗi khách 1 instance). Xem `wrangler.toml` của app mẫu (2026-07: `KeToan/wrangler.toml`).
 - `vite.config.ts`: React + PWA plugin (KHÔNG `selfDestroying` cho app sẽ deploy), `manualChunks` tách vendor.
@@ -27,7 +28,7 @@
 - Shell: AppShell desktop (sidebar thu gọn được) + BottomNav mobile (FAB + sheet chọn nhanh + Danh sách) — desktop/mobile TÁCH BIỆT.
 - `DataView`/`DataTable` dùng chung (TanStack) + `FormDrawer` (Sheet) + `shared/format.ts` + ThemeProvider (next-themes, 3 chế độ) + CommandPalette (Ctrl+K).
 - Auth store + apiClient (guarded fetch: hết phiên báo rõ) + queryPersist.
-- Trang lõi: Login (đủ thành phần theo rule) + Dashboard (stat card bấm được) + Settings + Nhập liệu (import/migrate) + Users.
+- Trang lõi: Login (đủ thành phần theo rule) + Dashboard (stat card bấm được) + Settings + **Danh mục (sidebar riêng, xem `references/master-data-contract.md` — ƯU TIÊN HÀNG ĐẦU)** + Nhập liệu (import/migrate) + Users.
 - Mọi bảng chính mặc định: selection rail/checkbox pin trái, cột dữ liệu 1 là STT, cột dữ liệu 2 là ảnh/avatar nếu entity cần, search/filter, bulk action, inline action theo trạng thái, mobile card riêng.
 - Mọi form chính mặc định: FormDrawer đúng kích cỡ, field grid responsive, link-field kiểu ERPNext/Frappe có "Thêm mới" nested form, footer có nút bước tiếp theo theo workflow.
 

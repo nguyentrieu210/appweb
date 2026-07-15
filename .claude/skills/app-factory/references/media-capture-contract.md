@@ -39,7 +39,7 @@ App có nghiệp vụ ở cột trái thì ảnh ở cột giữa là bắt bu�
 
 Dùng MỘT helper sinh QR chung toàn app (lib nhẹ vd `qrcode`, ảnh chụp 2026-07) + component `QrCard` chuẩn: QR + tiêu đề + nút In / Tải PNG / Copy link.
 
-1. **VietQR thanh toán — BẮT BUỘC khi app có thu tiền**: nút "QR chuyển khoản" ở hóa đơn/POS/nhắc nợ, sinh QR chuẩn VietQR (EMVCo/NAPAS): BIN + số tài khoản lấy từ Settings, **số tiền và nội dung tự điền** (nội dung = mã đơn/mã KH để đối soát khớp tự động). QR hiện to (màn quay về khách ở POS) + có trên bản in hóa đơn.
+1. **VietQR thanh toán — BẮT BUỘC khi app có thu tiền**: nút "QR chuyển khoản" ở hóa đơn/POS/nhắc nợ, sinh QR chuẩn VietQR (EMVCo/NAPAS): BIN + số tài khoản lấy từ Settings, **số tiền và nội dung tự điền** (nội dung = mã đơn/mã KH để đối soát khớp tự động). QR hiện to (màn quay về khách ở POS) + có trên bản in hóa đơn. PHA 5 dùng builder + vector CRC đã test trong `C:\AppWeb\templates\domain-kits\pos-payments-printing\CONTRACT.md`; dữ liệu tài khoản vẫn lấy từ Settings/secret layer của app, không hardcode vào kit/source.
 2. **QR check-in/điểm danh**: QR của cơ sở/lớp/sự kiện in ra dán cửa (chặn quét trùng 1 lượt/ngày — mẫu thật: app NgocAnh, ảnh chụp 2026-07); QR cá nhân trên thẻ hội viên/nhân viên.
 3. **QR trên MỌI phiếu in** (phiếu thu/chi, phiếu nhập/xuất, tem đơn, tem sản phẩm): quét là mở đúng bản ghi số — đối chiếu giấy ↔ hệ thống. Route mở từ QR dùng token ngẫu nhiên, không dùng id đếm được.
 4. **QR chia sẻ công khai**: menu bàn cho quán (mỗi bàn 1 QR kèm mã bàn), link khách tự tra cứu đơn/lịch hẹn, form đăng ký/tập thử.

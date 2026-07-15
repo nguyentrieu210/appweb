@@ -9,6 +9,7 @@
 - Thông tin tổ chức (logo, tên, địa chỉ, SĐT, mã số thuế nếu có) lấy từ Settings — không hardcode.
 - Mọi phiếu in có **QR mở bản ghi số** + **số chứng từ tự sinh** (theo chuẩn `screen-catalog-contract.md` mục Mã & đánh số) + tiền có dòng **đọc số thành chữ** ("Bằng chữ: Một triệu hai trăm nghìn đồng").
 - Test bắt buộc bằng print preview đúng khổ trước khi coi là xong; chữ không bị cắt mép, không tràn dòng.
+- Nếu khách cần printer bridge/in tự động ngoài `window.print()`, dùng DTO + transport trong `C:\AppWeb\templates\domain-kits\pos-payments-printing\CONTRACT.md`: job có `idempotencyKey`, timeout, kiểm `response.ok`; không tự retry mù vì có thể in trùng. Secret/địa chỉ máy in ở provider layer, không nằm trong job hay bundle công khai.
 
 ## 1. Hóa đơn máy in nhiệt 58mm / 80mm (POS bắt buộc)
 
