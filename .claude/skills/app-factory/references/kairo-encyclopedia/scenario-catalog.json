@@ -1,0 +1,2649 @@
+{
+  "version": "1.3.0",
+  "scenario_count": 95,
+  "scenarios": [
+    {
+      "id": "furniture_crm",
+      "match_terms": [
+        "CRM nội thất",
+        "bán nội thất",
+        "showroom nội thất",
+        "furniture CRM"
+      ],
+      "archetypes": [
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "furniture_sales"
+      ],
+      "critical_questions": [
+        "bespoke_or_reusable_product",
+        "retail_or_project_sales",
+        "ready_stock_or_made_to_order"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 90,
+      "industry": {
+        "family": "retail_and_distribution",
+        "domain": "furniture_sales"
+      },
+      "actor_hints": [
+        "sales_staff",
+        "sales_manager"
+      ]
+    },
+    {
+      "id": "general_retail_pos",
+      "match_terms": [
+        "phần mềm bán hàng",
+        "POS cửa hàng",
+        "thu ngân cửa hàng",
+        "quản lý bán lẻ"
+      ],
+      "archetypes": [
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "general_retail"
+      ],
+      "critical_questions": [
+        "single_shop_or_saas",
+        "multi_branch_scope",
+        "pos_or_erp_scope"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 80,
+      "industry": {
+        "family": "retail_and_distribution",
+        "domain": "general_retail"
+      }
+    },
+    {
+      "id": "wholesale_distribution",
+      "match_terms": [
+        "bán buôn",
+        "nhà phân phối",
+        "đại lý cấp 1",
+        "quản lý phân phối"
+      ],
+      "archetypes": [
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "wholesale_distribution"
+      ],
+      "critical_questions": [
+        "bespoke_or_reusable_product",
+        "multi_branch_scope",
+        "integration_scope"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "retail_and_distribution",
+        "domain": "wholesale_distribution"
+      }
+    },
+    {
+      "id": "ecommerce_retail",
+      "match_terms": [
+        "website bán hàng có giỏ hàng",
+        "shop online",
+        "ecommerce retail",
+        "bán hàng online"
+      ],
+      "archetypes": [
+        "business_app",
+        "consumer_app"
+      ],
+      "capability_seed_keys": [
+        "ecommerce_retail"
+      ],
+      "critical_questions": [
+        "b2b_or_b2c",
+        "inventory_scope",
+        "integration_scope"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "retail_and_distribution",
+        "domain": "ecommerce_retail"
+      },
+      "anti_terms": [
+        "website giới thiệu",
+        "landing page"
+      ]
+    },
+    {
+      "id": "electronics_repair_shop",
+      "match_terms": [
+        "sửa điện thoại",
+        "quản lý IMEI sửa chữa",
+        "tiệm sửa điện tử",
+        "repair ticket"
+      ],
+      "archetypes": [
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "electronics_repair"
+      ],
+      "critical_questions": [
+        "single_shop_or_saas",
+        "imei_serial_required",
+        "repair_warranty_scope"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 85,
+      "industry": {
+        "family": "retail_and_distribution",
+        "domain": "electronics_repair"
+      }
+    },
+    {
+      "id": "fashion_retail",
+      "match_terms": [
+        "shop thời trang",
+        "quản lý size màu",
+        "POS thời trang",
+        "fashion retail"
+      ],
+      "archetypes": [
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "fashion"
+      ],
+      "critical_questions": [
+        "single_shop_or_saas",
+        "multi_branch_scope",
+        "inventory_scope"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "retail_and_distribution",
+        "domain": "fashion"
+      }
+    },
+    {
+      "id": "pharmacy_retail",
+      "match_terms": [
+        "nhà thuốc",
+        "POS dược",
+        "quản lý thuốc theo lô hạn",
+        "pharmacy retail"
+      ],
+      "archetypes": [
+        "business_app",
+        "regulated_business_app"
+      ],
+      "capability_seed_keys": [
+        "pharmacy_retail"
+      ],
+      "critical_questions": [
+        "prescription_scope",
+        "lot_expiry_traceability",
+        "legal_jurisdiction"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 85,
+      "industry": {
+        "family": "retail_and_distribution",
+        "domain": "pharmacy_retail"
+      }
+    },
+    {
+      "id": "building_materials_sales",
+      "match_terms": [
+        "cửa hàng vật liệu xây dựng",
+        "bán sắt thép",
+        "bán gạch",
+        "building materials"
+      ],
+      "archetypes": [
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "building_materials"
+      ],
+      "critical_questions": [
+        "counter_or_project",
+        "inventory_scope",
+        "payer_identity"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "retail_and_distribution",
+        "domain": "building_materials"
+      }
+    },
+    {
+      "id": "automotive_parts_sales",
+      "match_terms": [
+        "phụ tùng ô tô",
+        "phụ tùng xe máy",
+        "part catalog",
+        "bán linh kiện xe"
+      ],
+      "archetypes": [
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "automotive_parts"
+      ],
+      "critical_questions": [
+        "single_shop_or_saas",
+        "inventory_scope",
+        "repair_warranty_scope"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "retail_and_distribution",
+        "domain": "automotive_parts"
+      }
+    },
+    {
+      "id": "coffee_shop_single",
+      "match_terms": [
+        "quán cà phê",
+        "coffee shop",
+        "order cà phê",
+        "chốt ca quán"
+      ],
+      "archetypes": [
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "coffee_shop"
+      ],
+      "critical_questions": [
+        "single_shop_or_saas",
+        "counter_or_table_service",
+        "dine_in_takeaway_delivery"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 85,
+      "industry": {
+        "family": "food_and_beverage",
+        "domain": "coffee_shop"
+      }
+    },
+    {
+      "id": "restaurant_management",
+      "match_terms": [
+        "quản lý nhà hàng",
+        "order theo bàn",
+        "bếp nhà hàng",
+        "restaurant POS"
+      ],
+      "archetypes": [
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "restaurant"
+      ],
+      "critical_questions": [
+        "single_shop_or_saas",
+        "counter_or_table_service",
+        "inventory_scope"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "food_and_beverage",
+        "domain": "restaurant"
+      }
+    },
+    {
+      "id": "fast_service_pos",
+      "match_terms": [
+        "quán ăn nhanh",
+        "order tại quầy",
+        "số thứ tự món",
+        "quick service restaurant"
+      ],
+      "archetypes": [
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "fast_service"
+      ],
+      "critical_questions": [
+        "single_shop_or_saas",
+        "dine_in_takeaway_delivery",
+        "channel_ownership"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "food_and_beverage",
+        "domain": "fast_service"
+      }
+    },
+    {
+      "id": "bakery_management",
+      "match_terms": [
+        "tiệm bánh",
+        "quản lý lò bánh",
+        "đặt bánh trước",
+        "bakery POS"
+      ],
+      "archetypes": [
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "bakery"
+      ],
+      "critical_questions": [
+        "make_to_stock_or_order",
+        "lot_expiry_traceability",
+        "single_shop_or_saas"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "food_and_beverage",
+        "domain": "bakery"
+      }
+    },
+    {
+      "id": "cloud_kitchen",
+      "match_terms": [
+        "bếp trên mây",
+        "cloud kitchen",
+        "nhiều thương hiệu chung bếp",
+        "đơn từ app giao đồ ăn"
+      ],
+      "archetypes": [
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "cloud_kitchen"
+      ],
+      "critical_questions": [
+        "channel_ownership",
+        "multi_branch_scope",
+        "integration_scope"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "food_and_beverage",
+        "domain": "cloud_kitchen"
+      }
+    },
+    {
+      "id": "catering_management",
+      "match_terms": [
+        "dịch vụ tiệc",
+        "catering",
+        "đặt tiệc sự kiện",
+        "quản lý suất ăn sự kiện"
+      ],
+      "archetypes": [
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "catering"
+      ],
+      "critical_questions": [
+        "bespoke_or_reusable_product",
+        "project_finance_scope",
+        "inventory_scope"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "food_and_beverage",
+        "domain": "catering"
+      }
+    },
+    {
+      "id": "fnb_franchise_platform",
+      "match_terms": [
+        "chuỗi quán franchise",
+        "nhượng quyền quán",
+        "quản lý hệ thống cửa hàng F&B",
+        "franchise POS"
+      ],
+      "archetypes": [
+        "internal_business_app",
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "restaurant",
+        "multi_tenant_saas"
+      ],
+      "critical_questions": [
+        "franchise_scope",
+        "deployment_isolation",
+        "commercial_model"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "food_and_beverage",
+        "domain": "restaurant"
+      },
+      "distribution_default": "internal_platform"
+    },
+    {
+      "id": "food_wholesale",
+      "match_terms": [
+        "phân phối thực phẩm",
+        "bán sỉ thực phẩm",
+        "food wholesale",
+        "đại lý thực phẩm"
+      ],
+      "archetypes": [
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "wholesale_distribution"
+      ],
+      "critical_questions": [
+        "lot_expiry_traceability",
+        "multi_branch_scope",
+        "integration_scope"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "food_and_beverage",
+        "domain": "food_wholesale"
+      }
+    },
+    {
+      "id": "spa_management",
+      "match_terms": [
+        "spa",
+        "thẩm mỹ",
+        "đặt lịch làm đẹp",
+        "quản lý liệu trình"
+      ],
+      "archetypes": [
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "spa"
+      ],
+      "critical_questions": [
+        "single_business_or_vertical_saas",
+        "booking_resource_model",
+        "commission_model"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 85,
+      "industry": {
+        "family": "health_and_beauty",
+        "domain": "spa"
+      }
+    },
+    {
+      "id": "salon_management",
+      "match_terms": [
+        "salon tóc",
+        "tiệm nail",
+        "đặt lịch salon",
+        "hoa hồng thợ"
+      ],
+      "archetypes": [
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "salon"
+      ],
+      "critical_questions": [
+        "single_business_or_vertical_saas",
+        "booking_resource_model",
+        "commission_model"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "health_and_beauty",
+        "domain": "salon"
+      }
+    },
+    {
+      "id": "clinic_management",
+      "match_terms": [
+        "phòng khám",
+        "clinic",
+        "bệnh nhân",
+        "hồ sơ khám"
+      ],
+      "archetypes": [
+        "business_app",
+        "regulated_business_app"
+      ],
+      "capability_seed_keys": [
+        "clinic"
+      ],
+      "critical_questions": [
+        "single_clinic_or_saas",
+        "clinical_scope",
+        "legal_jurisdiction"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 90,
+      "industry": {
+        "family": "health_and_beauty",
+        "domain": "clinic"
+      }
+    },
+    {
+      "id": "dental_management",
+      "match_terms": [
+        "phòng khám nha khoa",
+        "dental clinic",
+        "sơ đồ răng",
+        "kế hoạch điều trị nha"
+      ],
+      "archetypes": [
+        "business_app",
+        "regulated_business_app"
+      ],
+      "capability_seed_keys": [
+        "dental"
+      ],
+      "critical_questions": [
+        "single_clinic_or_saas",
+        "clinical_scope",
+        "legal_jurisdiction"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "health_and_beauty",
+        "domain": "dental"
+      }
+    },
+    {
+      "id": "fitness_management",
+      "match_terms": [
+        "phòng gym",
+        "fitness club",
+        "thẻ hội viên gym",
+        "check-in phòng tập"
+      ],
+      "archetypes": [
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "fitness"
+      ],
+      "critical_questions": [
+        "single_business_or_vertical_saas",
+        "commercial_model",
+        "booking_resource_model"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "health_and_beauty",
+        "domain": "fitness"
+      }
+    },
+    {
+      "id": "optical_store",
+      "match_terms": [
+        "cửa hàng kính mắt",
+        "đo mắt bán kính",
+        "optical shop",
+        "đơn kính"
+      ],
+      "archetypes": [
+        "business_app",
+        "regulated_business_app"
+      ],
+      "capability_seed_keys": [
+        "optical"
+      ],
+      "critical_questions": [
+        "clinical_scope",
+        "inventory_scope",
+        "repair_warranty_scope"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "health_and_beauty",
+        "domain": "optical"
+      }
+    },
+    {
+      "id": "veterinary_clinic",
+      "match_terms": [
+        "phòng khám thú y",
+        "quản lý thú cưng",
+        "tiêm phòng thú",
+        "veterinary"
+      ],
+      "archetypes": [
+        "business_app",
+        "regulated_business_app"
+      ],
+      "capability_seed_keys": [
+        "veterinary"
+      ],
+      "critical_questions": [
+        "single_clinic_or_saas",
+        "clinical_scope",
+        "legal_jurisdiction"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "health_and_beauty",
+        "domain": "veterinary"
+      }
+    },
+    {
+      "id": "wellness_booking",
+      "match_terms": [
+        "đặt lịch wellness",
+        "trị liệu sức khỏe",
+        "yoga studio",
+        "wellness center"
+      ],
+      "archetypes": [
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "spa"
+      ],
+      "critical_questions": [
+        "single_business_or_vertical_saas",
+        "booking_resource_model",
+        "regulated_data_scope"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "health_and_beauty",
+        "domain": "wellness"
+      }
+    },
+    {
+      "id": "manufacturing_internal",
+      "match_terms": [
+        "nhà máy",
+        "sản xuất",
+        "BOM",
+        "lệnh sản xuất",
+        "shop floor"
+      ],
+      "archetypes": [
+        "internal_business_app"
+      ],
+      "capability_seed_keys": [
+        "discrete_manufacturing"
+      ],
+      "critical_questions": [
+        "bespoke_or_reusable_product",
+        "manufacturing_type",
+        "erp_integration"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 80,
+      "industry": {
+        "family": "manufacturing",
+        "domain": "discrete_manufacturing"
+      }
+    },
+    {
+      "id": "process_manufacturing",
+      "match_terms": [
+        "sản xuất theo mẻ",
+        "công thức sản xuất",
+        "process manufacturing",
+        "batch yield",
+        "hóa mỹ phẩm",
+        "công thức và mẻ",
+        "formula batch"
+      ],
+      "archetypes": [
+        "internal_business_app"
+      ],
+      "capability_seed_keys": [
+        "process_manufacturing"
+      ],
+      "critical_questions": [
+        "make_to_stock_or_order",
+        "quality_traceability",
+        "erp_integration"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 80,
+      "industry": {
+        "family": "manufacturing",
+        "domain": "process_manufacturing"
+      }
+    },
+    {
+      "id": "furniture_manufacturing",
+      "match_terms": [
+        "xưởng nội thất",
+        "sản xuất đồ gỗ",
+        "BOM nội thất",
+        "cutting plan"
+      ],
+      "archetypes": [
+        "internal_business_app"
+      ],
+      "capability_seed_keys": [
+        "furniture_manufacturing"
+      ],
+      "critical_questions": [
+        "ready_stock_or_made_to_order",
+        "quality_traceability",
+        "erp_integration"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "manufacturing",
+        "domain": "furniture_manufacturing"
+      }
+    },
+    {
+      "id": "garment_manufacturing",
+      "match_terms": [
+        "xưởng may",
+        "quản lý chuyền may",
+        "style BOM",
+        "garment production"
+      ],
+      "archetypes": [
+        "internal_business_app"
+      ],
+      "capability_seed_keys": [
+        "garment"
+      ],
+      "critical_questions": [
+        "make_to_stock_or_order",
+        "quality_traceability",
+        "erp_integration"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "manufacturing",
+        "domain": "garment"
+      }
+    },
+    {
+      "id": "food_processing",
+      "match_terms": [
+        "nhà máy thực phẩm",
+        "chế biến thực phẩm",
+        "batch thực phẩm",
+        "truy xuất lô thực phẩm"
+      ],
+      "archetypes": [
+        "internal_business_app",
+        "regulated_business_app"
+      ],
+      "capability_seed_keys": [
+        "food_processing"
+      ],
+      "critical_questions": [
+        "quality_traceability",
+        "lot_expiry_traceability",
+        "legal_jurisdiction"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "manufacturing",
+        "domain": "food_processing"
+      }
+    },
+    {
+      "id": "packaging_manufacturing",
+      "match_terms": [
+        "xưởng bao bì",
+        "sản xuất thùng hộp",
+        "packaging manufacturing",
+        "lệnh in bao bì"
+      ],
+      "archetypes": [
+        "internal_business_app"
+      ],
+      "capability_seed_keys": [
+        "discrete_manufacturing"
+      ],
+      "critical_questions": [
+        "make_to_stock_or_order",
+        "quality_traceability",
+        "erp_integration"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "manufacturing",
+        "domain": "packaging_manufacturing"
+      }
+    },
+    {
+      "id": "electronics_manufacturing",
+      "match_terms": [
+        "lắp ráp điện tử",
+        "electronics manufacturing",
+        "serial sản phẩm",
+        "truy xuất linh kiện"
+      ],
+      "archetypes": [
+        "internal_business_app"
+      ],
+      "capability_seed_keys": [
+        "discrete_manufacturing"
+      ],
+      "critical_questions": [
+        "quality_traceability",
+        "imei_serial_required",
+        "erp_integration"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "manufacturing",
+        "domain": "electronics_manufacturing"
+      }
+    },
+    {
+      "id": "construction_project",
+      "match_terms": [
+        "quản lý công trình",
+        "nhà thầu",
+        "dự toán công trình",
+        "tiến độ thi công"
+      ],
+      "archetypes": [
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "construction"
+      ],
+      "critical_questions": [
+        "contractor_or_owner",
+        "project_finance_scope",
+        "offline_required"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 85,
+      "industry": {
+        "family": "construction_and_projects",
+        "domain": "construction"
+      }
+    },
+    {
+      "id": "interior_project",
+      "match_terms": [
+        "thiết kế thi công nội thất",
+        "quản lý dự án nội thất",
+        "khảo sát bàn giao nội thất",
+        "interior fit-out"
+      ],
+      "archetypes": [
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "interior_project"
+      ],
+      "critical_questions": [
+        "retail_or_project_sales",
+        "project_finance_scope",
+        "field_evidence"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "construction_and_projects",
+        "domain": "interior_project"
+      }
+    },
+    {
+      "id": "engineering_service",
+      "match_terms": [
+        "dịch vụ kỹ thuật hiện trường",
+        "lắp đặt thiết bị",
+        "phiếu công tác kỹ thuật",
+        "engineering service"
+      ],
+      "archetypes": [
+        "business_app",
+        "offline_field_app"
+      ],
+      "capability_seed_keys": [
+        "engineering_service",
+        "offline_field"
+      ],
+      "critical_questions": [
+        "offline_required",
+        "field_evidence",
+        "integration_scope"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "construction_and_projects",
+        "domain": "engineering_service"
+      }
+    },
+    {
+      "id": "project_contractor_erp",
+      "match_terms": [
+        "ERP nhà thầu",
+        "quản lý nhiều dự án xây dựng",
+        "project contracting ERP",
+        "chi phí công trình"
+      ],
+      "archetypes": [
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "construction",
+        "sme_erp"
+      ],
+      "critical_questions": [
+        "project_finance_scope",
+        "accounting_compliance_scope",
+        "erp_integration"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "construction_and_projects",
+        "domain": "project_contracting"
+      }
+    },
+    {
+      "id": "equipment_installation",
+      "match_terms": [
+        "lắp đặt máy móc",
+        "nghiệm thu thiết bị",
+        "installation project",
+        "commissioning report"
+      ],
+      "archetypes": [
+        "business_app",
+        "offline_field_app"
+      ],
+      "capability_seed_keys": [
+        "engineering_service",
+        "offline_field"
+      ],
+      "critical_questions": [
+        "field_evidence",
+        "offline_required",
+        "project_finance_scope"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "construction_and_projects",
+        "domain": "equipment_installation"
+      }
+    },
+    {
+      "id": "property_rental",
+      "match_terms": [
+        "nhà trọ",
+        "cho thuê căn hộ",
+        "quản lý phòng",
+        "hợp đồng thuê"
+      ],
+      "archetypes": [
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "rental_property"
+      ],
+      "critical_questions": [
+        "owner_internal_or_saas",
+        "utility_billing",
+        "resident_compliance"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 85,
+      "industry": {
+        "family": "property_and_hospitality",
+        "domain": "rental_property"
+      }
+    },
+    {
+      "id": "hotel_management",
+      "match_terms": [
+        "khách sạn",
+        "đặt phòng khách sạn",
+        "check-in check-out",
+        "hotel PMS"
+      ],
+      "archetypes": [
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "hotel"
+      ],
+      "critical_questions": [
+        "single_business_or_vertical_saas",
+        "room_or_bed_inventory",
+        "integration_scope"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "property_and_hospitality",
+        "domain": "hotel"
+      }
+    },
+    {
+      "id": "serviced_apartment",
+      "match_terms": [
+        "căn hộ dịch vụ",
+        "serviced apartment",
+        "booking dài hạn căn hộ",
+        "housekeeping căn hộ"
+      ],
+      "archetypes": [
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "serviced_apartment"
+      ],
+      "critical_questions": [
+        "owner_internal_or_saas",
+        "utility_billing",
+        "room_or_bed_inventory"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "property_and_hospitality",
+        "domain": "serviced_apartment"
+      }
+    },
+    {
+      "id": "hostel_management",
+      "match_terms": [
+        "hostel",
+        "dorm bed booking",
+        "quản lý giường hostel",
+        "check-in hostel"
+      ],
+      "archetypes": [
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "hotel"
+      ],
+      "critical_questions": [
+        "room_or_bed_inventory",
+        "commercial_model",
+        "integration_scope"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "property_and_hospitality",
+        "domain": "hostel"
+      }
+    },
+    {
+      "id": "venue_booking",
+      "match_terms": [
+        "cho thuê hội trường",
+        "đặt sân sự kiện",
+        "venue booking",
+        "quản lý phòng họp cho thuê"
+      ],
+      "archetypes": [
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "booking_platform"
+      ],
+      "critical_questions": [
+        "booking_resource_model",
+        "commercial_model",
+        "customer_portal_required"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "property_and_hospitality",
+        "domain": "venue"
+      }
+    },
+    {
+      "id": "coworking_management",
+      "match_terms": [
+        "coworking",
+        "cho thuê chỗ ngồi",
+        "đặt phòng họp coworking",
+        "thẻ thành viên coworking"
+      ],
+      "archetypes": [
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "coworking"
+      ],
+      "critical_questions": [
+        "booking_resource_model",
+        "commercial_model",
+        "multi_branch_scope"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "property_and_hospitality",
+        "domain": "coworking"
+      }
+    },
+    {
+      "id": "training_center",
+      "match_terms": [
+        "trung tâm đào tạo",
+        "quản lý học viên",
+        "xếp lớp học phí",
+        "training center"
+      ],
+      "archetypes": [
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "training_center"
+      ],
+      "critical_questions": [
+        "single_business_or_vertical_saas",
+        "tuition_model",
+        "school_level"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "education",
+        "domain": "training_center"
+      }
+    },
+    {
+      "id": "school_management",
+      "match_terms": [
+        "quản lý trường học",
+        "học sinh phụ huynh",
+        "thời khóa biểu điểm",
+        "school management"
+      ],
+      "archetypes": [
+        "business_app",
+        "regulated_business_app"
+      ],
+      "capability_seed_keys": [
+        "school"
+      ],
+      "critical_questions": [
+        "school_level",
+        "tuition_model",
+        "customer_portal_required"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "education",
+        "domain": "school"
+      }
+    },
+    {
+      "id": "tutoring_booking",
+      "match_terms": [
+        "gia sư",
+        "đặt lịch học 1 kèm 1",
+        "tutoring platform",
+        "quản lý buổi học"
+      ],
+      "archetypes": [
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "tutoring"
+      ],
+      "critical_questions": [
+        "single_business_or_vertical_saas",
+        "booking_resource_model",
+        "tuition_model"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "education",
+        "domain": "tutoring"
+      }
+    },
+    {
+      "id": "online_learning",
+      "match_terms": [
+        "khóa học online",
+        "LMS",
+        "học trực tuyến",
+        "course platform"
+      ],
+      "archetypes": [
+        "business_app",
+        "consumer_app"
+      ],
+      "capability_seed_keys": [
+        "online_learning"
+      ],
+      "critical_questions": [
+        "b2b_or_b2c",
+        "commercial_model",
+        "content_moderation"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "education",
+        "domain": "online_learning"
+      }
+    },
+    {
+      "id": "preschool_management",
+      "match_terms": [
+        "trường mầm non",
+        "quản lý bé mầm non",
+        "đón trả trẻ",
+        "preschool app"
+      ],
+      "archetypes": [
+        "business_app",
+        "regulated_business_app"
+      ],
+      "capability_seed_keys": [
+        "school"
+      ],
+      "critical_questions": [
+        "customer_portal_required",
+        "regulated_data_scope",
+        "tuition_model"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "education",
+        "domain": "preschool"
+      }
+    },
+    {
+      "id": "language_center",
+      "match_terms": [
+        "trung tâm ngoại ngữ",
+        "xếp lớp tiếng Anh",
+        "học phí khóa ngoại ngữ",
+        "language center"
+      ],
+      "archetypes": [
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "training_center"
+      ],
+      "critical_questions": [
+        "tuition_model",
+        "school_level",
+        "multi_branch_scope"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "education",
+        "domain": "language_center"
+      }
+    },
+    {
+      "id": "logistics_delivery",
+      "match_terms": [
+        "giao hàng",
+        "vận chuyển",
+        "fleet",
+        "shipper",
+        "proof of delivery"
+      ],
+      "archetypes": [
+        "business_app",
+        "offline_field_app"
+      ],
+      "capability_seed_keys": [
+        "delivery",
+        "offline_field"
+      ],
+      "critical_questions": [
+        "own_fleet_or_marketplace",
+        "realtime_required",
+        "offline_required"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 85,
+      "industry": {
+        "family": "logistics_and_field_service",
+        "domain": "delivery"
+      }
+    },
+    {
+      "id": "fleet_management",
+      "match_terms": [
+        "quản lý đội xe",
+        "theo dõi xe",
+        "nhiên liệu bảo dưỡng xe",
+        "fleet management",
+        "công ty vận tải",
+        "tài xế nhiên liệu bảo dưỡng"
+      ],
+      "archetypes": [
+        "business_app",
+        "offline_field_app"
+      ],
+      "capability_seed_keys": [
+        "fleet"
+      ],
+      "critical_questions": [
+        "realtime_required",
+        "integration_scope",
+        "field_evidence"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 70,
+      "industry": {
+        "family": "logistics_and_field_service",
+        "domain": "fleet"
+      }
+    },
+    {
+      "id": "warehouse_management",
+      "match_terms": [
+        "WMS",
+        "quản lý kho vị trí",
+        "picking packing",
+        "warehouse logistics"
+      ],
+      "archetypes": [
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "warehouse_logistics"
+      ],
+      "critical_questions": [
+        "bespoke_or_reusable_product",
+        "integration_scope",
+        "quality_traceability"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "logistics_and_field_service",
+        "domain": "warehouse_logistics"
+      }
+    },
+    {
+      "id": "field_service_management",
+      "match_terms": [
+        "quản lý kỹ thuật viên",
+        "field service",
+        "điều phối bảo hành",
+        "work order hiện trường"
+      ],
+      "archetypes": [
+        "business_app",
+        "offline_field_app"
+      ],
+      "capability_seed_keys": [
+        "field_service",
+        "offline_field"
+      ],
+      "critical_questions": [
+        "offline_required",
+        "field_evidence",
+        "repair_warranty_scope"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "logistics_and_field_service",
+        "domain": "field_service"
+      }
+    },
+    {
+      "id": "maintenance_management",
+      "match_terms": [
+        "CMMS",
+        "bảo trì thiết bị",
+        "lịch bảo dưỡng",
+        "maintenance work order"
+      ],
+      "archetypes": [
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "maintenance_service"
+      ],
+      "critical_questions": [
+        "bespoke_or_reusable_product",
+        "integration_scope",
+        "field_evidence"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "logistics_and_field_service",
+        "domain": "maintenance_service"
+      }
+    },
+    {
+      "id": "freight_forwarding",
+      "match_terms": [
+        "forwarder",
+        "giao nhận quốc tế",
+        "booking vận tải",
+        "freight forwarding"
+      ],
+      "archetypes": [
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "delivery"
+      ],
+      "critical_questions": [
+        "integration_scope",
+        "regulated_data_scope",
+        "project_finance_scope"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "logistics_and_field_service",
+        "domain": "freight_forwarding"
+      }
+    },
+    {
+      "id": "last_mile_platform",
+      "match_terms": [
+        "nền tảng giao hàng chặng cuối",
+        "last mile platform",
+        "kết nối cửa hàng với shipper",
+        "điều phối nhiều tài xế"
+      ],
+      "archetypes": [
+        "multi_tenant_saas",
+        "marketplace_platform",
+        "offline_field_app"
+      ],
+      "capability_seed_keys": [
+        "delivery",
+        "multi_tenant_saas",
+        "offline_field"
+      ],
+      "critical_questions": [
+        "own_fleet_or_marketplace",
+        "payment_escrow",
+        "realtime_required"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "logistics_and_field_service",
+        "domain": "last_mile"
+      },
+      "distribution_default": "multi_tenant_saas"
+    },
+    {
+      "id": "agriculture_operations",
+      "match_terms": [
+        "nông trại",
+        "trang trại",
+        "vùng trồng",
+        "nhật ký canh tác",
+        "thu hoạch"
+      ],
+      "archetypes": [
+        "business_app",
+        "offline_field_app"
+      ],
+      "capability_seed_keys": [
+        "farm_operations",
+        "offline_field"
+      ],
+      "critical_questions": [
+        "single_enterprise_or_saas",
+        "gis_required",
+        "offline_required"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 85,
+      "industry": {
+        "family": "agriculture_and_forestry",
+        "domain": "farm_operations"
+      }
+    },
+    {
+      "id": "plantation_management",
+      "match_terms": [
+        "đồn điền",
+        "quản lý lô trồng",
+        "công việc nông trường",
+        "plantation"
+      ],
+      "archetypes": [
+        "internal_business_app",
+        "offline_field_app"
+      ],
+      "capability_seed_keys": [
+        "plantation",
+        "offline_field"
+      ],
+      "critical_questions": [
+        "gis_required",
+        "offline_required",
+        "field_evidence"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "agriculture_and_forestry",
+        "domain": "plantation"
+      }
+    },
+    {
+      "id": "livestock_management",
+      "match_terms": [
+        "trang trại chăn nuôi",
+        "quản lý đàn",
+        "tiêm phòng vật nuôi",
+        "livestock"
+      ],
+      "archetypes": [
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "livestock"
+      ],
+      "critical_questions": [
+        "single_enterprise_or_saas",
+        "quality_traceability",
+        "regulated_data_scope"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "agriculture_and_forestry",
+        "domain": "livestock"
+      }
+    },
+    {
+      "id": "forestry_management",
+      "match_terms": [
+        "quản lý lâm nghiệp",
+        "tuần tra rừng",
+        "thiết kế khai thác",
+        "forest management"
+      ],
+      "archetypes": [
+        "internal_business_app",
+        "offline_field_app",
+        "regulated_business_app"
+      ],
+      "capability_seed_keys": [
+        "forestry",
+        "offline_field"
+      ],
+      "critical_questions": [
+        "gis_required",
+        "offline_required",
+        "legal_jurisdiction"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "agriculture_and_forestry",
+        "domain": "forestry"
+      }
+    },
+    {
+      "id": "agri_supply_chain",
+      "match_terms": [
+        "chuỗi cung ứng nông sản",
+        "thu mua nông sản",
+        "truy xuất vùng trồng",
+        "agri supply chain"
+      ],
+      "archetypes": [
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "agri_supply_chain"
+      ],
+      "critical_questions": [
+        "quality_traceability",
+        "own_fleet_or_marketplace",
+        "integration_scope"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "agriculture_and_forestry",
+        "domain": "agri_supply_chain"
+      }
+    },
+    {
+      "id": "aquaculture_management",
+      "match_terms": [
+        "nuôi tôm",
+        "nuôi cá",
+        "ao nuôi",
+        "aquaculture management"
+      ],
+      "archetypes": [
+        "business_app",
+        "offline_field_app"
+      ],
+      "capability_seed_keys": [
+        "farm_operations",
+        "offline_field"
+      ],
+      "critical_questions": [
+        "gis_required",
+        "quality_traceability",
+        "offline_required"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "agriculture_and_forestry",
+        "domain": "aquaculture"
+      }
+    },
+    {
+      "id": "consulting_operations",
+      "match_terms": [
+        "công ty tư vấn",
+        "quản lý dự án tư vấn",
+        "timesheet tư vấn",
+        "consulting CRM"
+      ],
+      "archetypes": [
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "consulting"
+      ],
+      "critical_questions": [
+        "bespoke_or_reusable_product",
+        "project_finance_scope",
+        "commercial_model"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "professional_services",
+        "domain": "consulting"
+      }
+    },
+    {
+      "id": "agency_operations",
+      "match_terms": [
+        "agency marketing",
+        "quản lý campaign khách hàng",
+        "duyệt nội dung khách",
+        "agency project"
+      ],
+      "archetypes": [
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "agency"
+      ],
+      "critical_questions": [
+        "project_finance_scope",
+        "customer_portal_required",
+        "commercial_model"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "professional_services",
+        "domain": "agency"
+      }
+    },
+    {
+      "id": "legal_practice",
+      "match_terms": [
+        "văn phòng luật",
+        "quản lý vụ việc pháp lý",
+        "legal matter",
+        "deadline hồ sơ luật"
+      ],
+      "archetypes": [
+        "business_app",
+        "regulated_business_app"
+      ],
+      "capability_seed_keys": [
+        "legal_service"
+      ],
+      "critical_questions": [
+        "legal_jurisdiction",
+        "regulated_data_scope",
+        "commercial_model"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "professional_services",
+        "domain": "legal_service"
+      }
+    },
+    {
+      "id": "accounting_service",
+      "match_terms": [
+        "dịch vụ kế toán",
+        "quản lý hồ sơ khách kế toán",
+        "deadline thuế khách",
+        "accounting firm"
+      ],
+      "archetypes": [
+        "business_app",
+        "regulated_business_app"
+      ],
+      "capability_seed_keys": [
+        "accounting_service"
+      ],
+      "critical_questions": [
+        "accounting_compliance_scope",
+        "legal_jurisdiction",
+        "customer_portal_required"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "professional_services",
+        "domain": "accounting_service"
+      }
+    },
+    {
+      "id": "software_service",
+      "match_terms": [
+        "công ty phần mềm",
+        "quản lý ticket dự án phần mềm",
+        "software agency",
+        "timesheet dev"
+      ],
+      "archetypes": [
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "consulting",
+        "helpdesk"
+      ],
+      "critical_questions": [
+        "project_finance_scope",
+        "customer_portal_required",
+        "commercial_model"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "professional_services",
+        "domain": "software_service"
+      }
+    },
+    {
+      "id": "recruitment_service",
+      "match_terms": [
+        "headhunter",
+        "công ty tuyển dụng",
+        "candidate pipeline",
+        "phí tuyển dụng"
+      ],
+      "archetypes": [
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "recruitment_service"
+      ],
+      "critical_questions": [
+        "commercial_model",
+        "customer_portal_required",
+        "regulated_data_scope"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "professional_services",
+        "domain": "recruitment_service"
+      }
+    },
+    {
+      "id": "repair_service_business",
+      "match_terms": [
+        "dịch vụ sửa chữa",
+        "trung tâm bảo hành",
+        "phiếu tiếp nhận sửa",
+        "service center"
+      ],
+      "archetypes": [
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "field_service"
+      ],
+      "critical_questions": [
+        "repair_warranty_scope",
+        "inventory_scope",
+        "customer_portal_required"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "professional_services",
+        "domain": "repair_service"
+      }
+    },
+    {
+      "id": "standalone_crm",
+      "match_terms": [
+        "làm CRM",
+        "quản lý lead khách hàng",
+        "sales pipeline",
+        "chăm sóc khách hàng"
+      ],
+      "archetypes": [
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "crm"
+      ],
+      "critical_questions": [
+        "bespoke_or_reusable_product",
+        "multi_branch_scope",
+        "integration_scope"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 70,
+      "industry": {
+        "family": "enterprise_management",
+        "domain": "crm"
+      }
+    },
+    {
+      "id": "hrms_system",
+      "match_terms": [
+        "phần mềm nhân sự",
+        "HRMS",
+        "chấm công tính lương",
+        "quản lý tuyển dụng"
+      ],
+      "archetypes": [
+        "business_app",
+        "regulated_business_app"
+      ],
+      "capability_seed_keys": [
+        "hrms"
+      ],
+      "critical_questions": [
+        "employee_payroll_scope",
+        "legal_jurisdiction",
+        "integration_scope"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "enterprise_management",
+        "domain": "hrms"
+      }
+    },
+    {
+      "id": "accounting_system",
+      "match_terms": [
+        "phần mềm kế toán",
+        "sổ cái công nợ",
+        "báo cáo tài chính",
+        "accounting software"
+      ],
+      "archetypes": [
+        "business_app",
+        "regulated_business_app"
+      ],
+      "capability_seed_keys": [
+        "accounting"
+      ],
+      "critical_questions": [
+        "accounting_compliance_scope",
+        "legal_jurisdiction",
+        "integration_scope"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 85,
+      "industry": {
+        "family": "enterprise_management",
+        "domain": "accounting"
+      }
+    },
+    {
+      "id": "procurement_system",
+      "match_terms": [
+        "quản lý mua hàng",
+        "e-procurement",
+        "duyệt đề nghị mua",
+        "RFQ nhà cung cấp"
+      ],
+      "archetypes": [
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "procurement"
+      ],
+      "critical_questions": [
+        "bespoke_or_reusable_product",
+        "integration_scope",
+        "commercial_model"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "enterprise_management",
+        "domain": "procurement"
+      }
+    },
+    {
+      "id": "inventory_system",
+      "match_terms": [
+        "phần mềm quản lý kho",
+        "nhập xuất tồn",
+        "stock management",
+        "kiểm kho"
+      ],
+      "archetypes": [
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "inventory_management"
+      ],
+      "critical_questions": [
+        "bespoke_or_reusable_product",
+        "quality_traceability",
+        "integration_scope"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "enterprise_management",
+        "domain": "inventory_management"
+      }
+    },
+    {
+      "id": "asset_management",
+      "match_terms": [
+        "quản lý tài sản",
+        "cấp phát thiết bị",
+        "asset register",
+        "khấu hao tài sản"
+      ],
+      "archetypes": [
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "asset_management"
+      ],
+      "critical_questions": [
+        "accounting_compliance_scope",
+        "integration_scope",
+        "field_evidence"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "enterprise_management",
+        "domain": "asset_management"
+      }
+    },
+    {
+      "id": "helpdesk_system",
+      "match_terms": [
+        "helpdesk",
+        "quản lý ticket hỗ trợ",
+        "SLA support",
+        "service desk"
+      ],
+      "archetypes": [
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "helpdesk"
+      ],
+      "critical_questions": [
+        "bespoke_or_reusable_product",
+        "customer_portal_required",
+        "integration_scope"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "enterprise_management",
+        "domain": "helpdesk"
+      }
+    },
+    {
+      "id": "document_management",
+      "match_terms": [
+        "quản lý văn bản",
+        "DMS",
+        "luồng duyệt tài liệu",
+        "hồ sơ điện tử"
+      ],
+      "archetypes": [
+        "business_app",
+        "regulated_business_app"
+      ],
+      "capability_seed_keys": [
+        "document_management"
+      ],
+      "critical_questions": [
+        "regulated_data_scope",
+        "customer_portal_required",
+        "integration_scope"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "enterprise_management",
+        "domain": "document_management"
+      }
+    },
+    {
+      "id": "task_operations",
+      "match_terms": [
+        "quản lý công việc",
+        "task workflow",
+        "giao việc báo cáo",
+        "operations dashboard"
+      ],
+      "archetypes": [
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "task_operations"
+      ],
+      "critical_questions": [
+        "bespoke_or_reusable_product",
+        "multi_branch_scope",
+        "integration_scope"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "enterprise_management",
+        "domain": "task_operations"
+      }
+    },
+    {
+      "id": "public_service_portal",
+      "match_terms": [
+        "cổng dịch vụ công",
+        "người dân nộp hồ sơ",
+        "tra cứu thủ tục",
+        "public service portal"
+      ],
+      "archetypes": [
+        "public_portal_backoffice",
+        "regulated_business_app"
+      ],
+      "capability_seed_keys": [
+        "public_portal"
+      ],
+      "critical_questions": [
+        "legal_jurisdiction",
+        "regulated_data_scope",
+        "customer_portal_required"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 90,
+      "industry": {
+        "family": "public_and_regulated",
+        "domain": "public_portal"
+      }
+    },
+    {
+      "id": "government_operations",
+      "match_terms": [
+        "quản lý hồ sơ cơ quan",
+        "luồng phê duyệt nhà nước",
+        "government backoffice",
+        "văn bản hành chính"
+      ],
+      "archetypes": [
+        "internal_business_app",
+        "regulated_business_app"
+      ],
+      "capability_seed_keys": [
+        "government_operations"
+      ],
+      "critical_questions": [
+        "legal_jurisdiction",
+        "regulated_data_scope",
+        "deployment_isolation"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "public_and_regulated",
+        "domain": "government_operations"
+      }
+    },
+    {
+      "id": "regulated_finance_app",
+      "match_terms": [
+        "ứng dụng tài chính",
+        "cho vay",
+        "ví điện tử",
+        "financial operations"
+      ],
+      "archetypes": [
+        "business_app",
+        "regulated_business_app"
+      ],
+      "capability_seed_keys": [],
+      "critical_questions": [
+        "legal_jurisdiction",
+        "regulated_data_scope",
+        "payment_escrow"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 90,
+      "industry": {
+        "family": "public_and_regulated",
+        "domain": "regulated_finance"
+      }
+    },
+    {
+      "id": "nonprofit_operations",
+      "match_terms": [
+        "quản lý quỹ từ thiện",
+        "tổ chức phi lợi nhuận",
+        "donor management",
+        "nonprofit operations"
+      ],
+      "archetypes": [
+        "business_app"
+      ],
+      "capability_seed_keys": [
+        "crm",
+        "accounting"
+      ],
+      "critical_questions": [
+        "accounting_compliance_scope",
+        "payer_identity",
+        "customer_portal_required"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "public_and_regulated",
+        "domain": "nonprofit_operations"
+      }
+    },
+    {
+      "id": "marketplace",
+      "match_terms": [
+        "marketplace",
+        "sàn",
+        "nhiều người bán",
+        "kết nối người mua người bán"
+      ],
+      "archetypes": [
+        "marketplace_platform"
+      ],
+      "capability_seed_keys": [
+        "marketplace"
+      ],
+      "critical_questions": [
+        "supply_side",
+        "demand_side",
+        "payment_escrow",
+        "commission_model_marketplace"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 90,
+      "industry": {
+        "family": "platform_economy",
+        "domain": "marketplace"
+      },
+      "commercial_default": "transaction_commission"
+    },
+    {
+      "id": "booking_platform",
+      "match_terms": [
+        "nền tảng đặt lịch",
+        "booking marketplace",
+        "nhiều nhà cung cấp lịch",
+        "đặt dịch vụ online"
+      ],
+      "archetypes": [
+        "marketplace_platform",
+        "consumer_app"
+      ],
+      "capability_seed_keys": [
+        "booking_platform"
+      ],
+      "critical_questions": [
+        "supply_side",
+        "demand_side",
+        "booking_resource_model",
+        "payment_escrow"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "platform_economy",
+        "domain": "booking_platform"
+      }
+    },
+    {
+      "id": "multi_vendor_ecommerce",
+      "match_terms": [
+        "sàn thương mại điện tử",
+        "multi vendor",
+        "nhiều shop trên một sàn",
+        "seller center"
+      ],
+      "archetypes": [
+        "marketplace_platform"
+      ],
+      "capability_seed_keys": [
+        "marketplace",
+        "ecommerce_retail"
+      ],
+      "critical_questions": [
+        "supply_side",
+        "payment_escrow",
+        "commission_model_marketplace"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "platform_economy",
+        "domain": "multi_vendor"
+      }
+    },
+    {
+      "id": "creator_platform",
+      "match_terms": [
+        "nền tảng creator",
+        "bán nội dung thành viên",
+        "creator membership",
+        "payout creator"
+      ],
+      "archetypes": [
+        "content_membership_platform",
+        "marketplace_platform"
+      ],
+      "capability_seed_keys": [
+        "creator_platform"
+      ],
+      "critical_questions": [
+        "content_moderation",
+        "payment_escrow",
+        "commercial_model"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "platform_economy",
+        "domain": "creator_platform"
+      }
+    },
+    {
+      "id": "job_marketplace",
+      "match_terms": [
+        "sàn việc làm",
+        "job marketplace",
+        "kết nối ứng viên nhà tuyển dụng",
+        "đăng tin tuyển dụng"
+      ],
+      "archetypes": [
+        "marketplace_platform"
+      ],
+      "capability_seed_keys": [
+        "job_marketplace"
+      ],
+      "critical_questions": [
+        "supply_side",
+        "demand_side",
+        "commercial_model"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "platform_economy",
+        "domain": "job_marketplace"
+      }
+    },
+    {
+      "id": "content_platform",
+      "match_terms": [
+        "nền tảng nội dung",
+        "CMS xuất bản",
+        "cổng tin bài",
+        "content publishing platform"
+      ],
+      "archetypes": [
+        "content_membership_platform"
+      ],
+      "capability_seed_keys": [
+        "content_platform"
+      ],
+      "critical_questions": [
+        "commercial_model",
+        "content_moderation",
+        "customer_portal_required"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "media_and_community",
+        "domain": "content_platform"
+      }
+    },
+    {
+      "id": "membership_community",
+      "match_terms": [
+        "cộng đồng thành viên",
+        "membership community",
+        "nội dung trả phí",
+        "nhóm hội viên"
+      ],
+      "archetypes": [
+        "content_membership_platform",
+        "consumer_app"
+      ],
+      "capability_seed_keys": [
+        "membership_community"
+      ],
+      "critical_questions": [
+        "commercial_model",
+        "content_moderation",
+        "b2b_or_b2c"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "media_and_community",
+        "domain": "membership_community"
+      }
+    },
+    {
+      "id": "event_community",
+      "match_terms": [
+        "cộng đồng sự kiện",
+        "đăng ký sự kiện thành viên",
+        "event community",
+        "vé sự kiện hội viên"
+      ],
+      "archetypes": [
+        "content_membership_platform",
+        "consumer_app"
+      ],
+      "capability_seed_keys": [
+        "membership_community",
+        "booking_platform"
+      ],
+      "critical_questions": [
+        "commercial_model",
+        "booking_resource_model",
+        "content_moderation"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 50,
+      "industry": {
+        "family": "media_and_community",
+        "domain": "event_community"
+      }
+    },
+    {
+      "id": "sme_multi_app_saas",
+      "match_terms": [
+        "SaaS cho SME",
+        "nhiều app POS CRM kho",
+        "ERP SaaS",
+        "app suite SME"
+      ],
+      "archetypes": [
+        "multi_tenant_saas",
+        "saas_suite"
+      ],
+      "capability_seed_keys": [
+        "multi_tenant_saas",
+        "saas_suite",
+        "subscription",
+        "sme_erp"
+      ],
+      "critical_questions": [
+        "shared_hybrid_or_dedicated",
+        "self_service_signup",
+        "enterprise_tier"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 100,
+      "industry": {
+        "family": "enterprise_management",
+        "domain": "sme_erp"
+      },
+      "distribution_default": "multi_tenant_saas",
+      "commercial_default": "subscription"
+    },
+    {
+      "id": "white_label_vertical_saas",
+      "match_terms": [
+        "white label",
+        "đại lý bán lại",
+        "domain riêng từng khách",
+        "logo riêng từng khách"
+      ],
+      "archetypes": [
+        "multi_tenant_saas",
+        "white_label_platform"
+      ],
+      "capability_seed_keys": [
+        "multi_tenant_saas",
+        "white_label"
+      ],
+      "critical_questions": [
+        "branding_depth",
+        "custom_domain",
+        "tenant_email_sender"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 100,
+      "distribution_default": "white_label_saas"
+    },
+    {
+      "id": "hybrid_enterprise_saas",
+      "match_terms": [
+        "khách nhỏ dùng chung khách lớn tách DB",
+        "hybrid SaaS",
+        "enterprise instance riêng",
+        "shared core dedicated enterprise"
+      ],
+      "archetypes": [
+        "multi_tenant_saas"
+      ],
+      "capability_seed_keys": [
+        "multi_tenant_saas"
+      ],
+      "critical_questions": [
+        "dedicated_enterprise_tier",
+        "deployment_isolation",
+        "commercial_model"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 100,
+      "industry": {
+        "family": "enterprise_management",
+        "domain": "sme_erp"
+      },
+      "distribution_default": "hybrid_saas"
+    },
+    {
+      "id": "internal_group_platform",
+      "match_terms": [
+        "nền tảng cho tập đoàn",
+        "nhiều công ty con dùng chung",
+        "hệ thống toàn tập đoàn",
+        "internal platform"
+      ],
+      "archetypes": [
+        "internal_business_app",
+        "saas_suite"
+      ],
+      "capability_seed_keys": [
+        "saas_suite"
+      ],
+      "critical_questions": [
+        "target_customer_scope",
+        "deployment_isolation",
+        "source_ip_ownership"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 95,
+      "industry": {
+        "family": "enterprise_management",
+        "domain": "sme_erp"
+      },
+      "distribution_default": "internal_platform",
+      "commercial_default": "internal_cost_center"
+    },
+    {
+      "id": "consumer_mobile_app",
+      "match_terms": [
+        "ứng dụng cho người dùng cá nhân",
+        "mobile app B2C",
+        "app công cộng",
+        "phát hành app store"
+      ],
+      "archetypes": [
+        "consumer_app"
+      ],
+      "capability_seed_keys": [],
+      "critical_questions": [
+        "b2b_or_b2c",
+        "commercial_model",
+        "regulated_data_scope"
+      ],
+      "next_skill": "domain-operating-model-resolution",
+      "next_skill_status": "implemented",
+      "priority": 60,
+      "industry": {
+        "family": "unknown",
+        "domain": "unknown"
+      },
+      "distribution_default": "consumer_distribution"
+    }
+  ]
+}

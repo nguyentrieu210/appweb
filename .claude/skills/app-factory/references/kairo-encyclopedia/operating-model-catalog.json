@@ -1,0 +1,2291 @@
+{
+  "version": "1.0.0",
+  "model_count": 95,
+  "models": [
+    {
+      "id": "furniture_crm_operating_model",
+      "source_scenario_id": "furniture_crm",
+      "family_template": "retail_and_distribution",
+      "industry": {
+        "family": "retail_and_distribution",
+        "domain": "furniture_sales"
+      },
+      "capabilities": [
+        "crm",
+        "product_catalog",
+        "quotation",
+        "sales_order",
+        "delivery_installation",
+        "after_sales_warranty"
+      ],
+      "actor_hints": [
+        "sales_staff",
+        "sales_manager"
+      ],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "general_retail_pos_operating_model",
+      "source_scenario_id": "general_retail_pos",
+      "family_template": "retail_and_distribution",
+      "industry": {
+        "family": "retail_and_distribution",
+        "domain": "general_retail"
+      },
+      "capabilities": [
+        "item_catalog",
+        "barcode",
+        "pos",
+        "payment",
+        "inventory",
+        "shift_close",
+        "sales_report"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "wholesale_distribution_operating_model",
+      "source_scenario_id": "wholesale_distribution",
+      "family_template": "retail_and_distribution",
+      "industry": {
+        "family": "retail_and_distribution",
+        "domain": "wholesale_distribution"
+      },
+      "capabilities": [
+        "customer_tier",
+        "price_list",
+        "sales_order",
+        "purchase",
+        "warehouse",
+        "delivery",
+        "receivable"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "ecommerce_retail_operating_model",
+      "source_scenario_id": "ecommerce_retail",
+      "family_template": "retail_and_distribution",
+      "industry": {
+        "family": "retail_and_distribution",
+        "domain": "ecommerce_retail"
+      },
+      "capabilities": [
+        "product_catalog",
+        "cart",
+        "checkout",
+        "payment",
+        "fulfillment",
+        "returns",
+        "customer_account"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "electronics_repair_shop_operating_model",
+      "source_scenario_id": "electronics_repair_shop",
+      "family_template": "retail_and_distribution",
+      "industry": {
+        "family": "retail_and_distribution",
+        "domain": "electronics_repair"
+      },
+      "capabilities": [
+        "customer",
+        "device",
+        "imei_serial",
+        "repair_ticket",
+        "parts",
+        "quotation",
+        "warranty",
+        "payment"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "fashion_retail_operating_model",
+      "source_scenario_id": "fashion_retail",
+      "family_template": "retail_and_distribution",
+      "industry": {
+        "family": "retail_and_distribution",
+        "domain": "fashion"
+      },
+      "capabilities": [
+        "variant_catalog",
+        "size_color",
+        "pos",
+        "inventory",
+        "promotion",
+        "returns",
+        "customer_loyalty"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "pharmacy_retail_operating_model",
+      "source_scenario_id": "pharmacy_retail",
+      "family_template": "retail_and_distribution",
+      "industry": {
+        "family": "retail_and_distribution",
+        "domain": "pharmacy_retail"
+      },
+      "capabilities": [
+        "medicine_catalog",
+        "batch_expiry",
+        "pos",
+        "inventory",
+        "prescription_reference",
+        "supplier",
+        "compliance_log"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "building_materials_sales_operating_model",
+      "source_scenario_id": "building_materials_sales",
+      "family_template": "retail_and_distribution",
+      "industry": {
+        "family": "retail_and_distribution",
+        "domain": "building_materials"
+      },
+      "capabilities": [
+        "customer",
+        "quotation",
+        "price_list",
+        "sales_order",
+        "warehouse",
+        "delivery",
+        "debt_tracking"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "automotive_parts_sales_operating_model",
+      "source_scenario_id": "automotive_parts_sales",
+      "family_template": "retail_and_distribution",
+      "industry": {
+        "family": "retail_and_distribution",
+        "domain": "automotive_parts"
+      },
+      "capabilities": [
+        "vehicle_reference",
+        "part_catalog",
+        "cross_reference",
+        "sales",
+        "inventory",
+        "supplier",
+        "warranty"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "coffee_shop_single_operating_model",
+      "source_scenario_id": "coffee_shop_single",
+      "family_template": "food_and_beverage",
+      "industry": {
+        "family": "food_and_beverage",
+        "domain": "coffee_shop"
+      },
+      "capabilities": [
+        "menu",
+        "order",
+        "payment",
+        "shift",
+        "cashbook"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "restaurant_management_operating_model",
+      "source_scenario_id": "restaurant_management",
+      "family_template": "food_and_beverage",
+      "industry": {
+        "family": "food_and_beverage",
+        "domain": "restaurant"
+      },
+      "capabilities": [
+        "menu",
+        "table_order",
+        "kitchen_flow",
+        "payment",
+        "shift",
+        "inventory_optional"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "fast_service_pos_operating_model",
+      "source_scenario_id": "fast_service_pos",
+      "family_template": "food_and_beverage",
+      "industry": {
+        "family": "food_and_beverage",
+        "domain": "fast_service"
+      },
+      "capabilities": [
+        "menu",
+        "counter_order",
+        "queue_number",
+        "payment",
+        "kitchen_display",
+        "shift"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "bakery_management_operating_model",
+      "source_scenario_id": "bakery_management",
+      "family_template": "food_and_beverage",
+      "industry": {
+        "family": "food_and_beverage",
+        "domain": "bakery"
+      },
+      "capabilities": [
+        "product_catalog",
+        "production_plan",
+        "batch",
+        "pos",
+        "preorder",
+        "inventory",
+        "expiry"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "cloud_kitchen_operating_model",
+      "source_scenario_id": "cloud_kitchen",
+      "family_template": "food_and_beverage",
+      "industry": {
+        "family": "food_and_beverage",
+        "domain": "cloud_kitchen"
+      },
+      "capabilities": [
+        "brand_menu",
+        "multi_channel_order",
+        "kitchen_flow",
+        "delivery_handoff",
+        "settlement"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "catering_management_operating_model",
+      "source_scenario_id": "catering_management",
+      "family_template": "food_and_beverage",
+      "industry": {
+        "family": "food_and_beverage",
+        "domain": "catering"
+      },
+      "capabilities": [
+        "lead",
+        "quotation",
+        "event_order",
+        "menu_plan",
+        "procurement",
+        "staffing",
+        "billing"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "fnb_franchise_platform_operating_model",
+      "source_scenario_id": "fnb_franchise_platform",
+      "family_template": "food_and_beverage",
+      "industry": {
+        "family": "food_and_beverage",
+        "domain": "restaurant"
+      },
+      "capabilities": [
+        "menu",
+        "table_order",
+        "kitchen_flow",
+        "payment",
+        "shift",
+        "inventory_optional",
+        "tenant_management",
+        "central_identity",
+        "platform_admin",
+        "tenant_admin",
+        "entitlement",
+        "audit"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "food_wholesale_operating_model",
+      "source_scenario_id": "food_wholesale",
+      "family_template": "food_and_beverage",
+      "industry": {
+        "family": "food_and_beverage",
+        "domain": "food_wholesale"
+      },
+      "capabilities": [
+        "customer_tier",
+        "price_list",
+        "sales_order",
+        "purchase",
+        "warehouse",
+        "delivery",
+        "receivable"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "spa_management_operating_model",
+      "source_scenario_id": "spa_management",
+      "family_template": "health_and_beauty",
+      "industry": {
+        "family": "health_and_beauty",
+        "domain": "spa"
+      },
+      "capabilities": [
+        "customer_crm",
+        "appointment",
+        "service_catalog",
+        "staff_commission",
+        "package_membership",
+        "inventory_optional"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "salon_management_operating_model",
+      "source_scenario_id": "salon_management",
+      "family_template": "health_and_beauty",
+      "industry": {
+        "family": "health_and_beauty",
+        "domain": "salon"
+      },
+      "capabilities": [
+        "customer",
+        "appointment",
+        "service",
+        "staff_schedule",
+        "commission",
+        "membership",
+        "payment"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "clinic_management_operating_model",
+      "source_scenario_id": "clinic_management",
+      "family_template": "health_and_beauty",
+      "industry": {
+        "family": "health_and_beauty",
+        "domain": "clinic"
+      },
+      "capabilities": [
+        "patient",
+        "appointment",
+        "encounter",
+        "clinical_record",
+        "billing",
+        "prescription_optional"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "dental_management_operating_model",
+      "source_scenario_id": "dental_management",
+      "family_template": "health_and_beauty",
+      "industry": {
+        "family": "health_and_beauty",
+        "domain": "dental"
+      },
+      "capabilities": [
+        "patient",
+        "appointment",
+        "dental_chart",
+        "treatment_plan",
+        "clinical_record",
+        "billing",
+        "recall"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "fitness_management_operating_model",
+      "source_scenario_id": "fitness_management",
+      "family_template": "health_and_beauty",
+      "industry": {
+        "family": "health_and_beauty",
+        "domain": "fitness"
+      },
+      "capabilities": [
+        "member",
+        "membership",
+        "class_schedule",
+        "check_in",
+        "trainer",
+        "payment",
+        "renewal"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "optical_store_operating_model",
+      "source_scenario_id": "optical_store",
+      "family_template": "health_and_beauty",
+      "industry": {
+        "family": "health_and_beauty",
+        "domain": "optical"
+      },
+      "capabilities": [
+        "customer",
+        "eye_exam_reference",
+        "frame_lens_catalog",
+        "quotation",
+        "order",
+        "delivery",
+        "warranty"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "veterinary_clinic_operating_model",
+      "source_scenario_id": "veterinary_clinic",
+      "family_template": "health_and_beauty",
+      "industry": {
+        "family": "health_and_beauty",
+        "domain": "veterinary"
+      },
+      "capabilities": [
+        "owner",
+        "animal_profile",
+        "appointment",
+        "encounter",
+        "vaccination",
+        "billing",
+        "inventory_optional"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "wellness_booking_operating_model",
+      "source_scenario_id": "wellness_booking",
+      "family_template": "health_and_beauty",
+      "industry": {
+        "family": "health_and_beauty",
+        "domain": "wellness"
+      },
+      "capabilities": [
+        "customer_crm",
+        "appointment",
+        "service_catalog",
+        "staff_commission",
+        "package_membership",
+        "inventory_optional"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "manufacturing_internal_operating_model",
+      "source_scenario_id": "manufacturing_internal",
+      "family_template": "manufacturing",
+      "industry": {
+        "family": "manufacturing",
+        "domain": "discrete_manufacturing"
+      },
+      "capabilities": [
+        "item_master",
+        "bom",
+        "routing",
+        "production_order",
+        "material_issue",
+        "quality",
+        "finished_goods"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "process_manufacturing_operating_model",
+      "source_scenario_id": "process_manufacturing",
+      "family_template": "manufacturing",
+      "industry": {
+        "family": "manufacturing",
+        "domain": "process_manufacturing"
+      },
+      "capabilities": [
+        "formula",
+        "batch",
+        "production_order",
+        "material_consumption",
+        "yield",
+        "quality",
+        "traceability"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "furniture_manufacturing_operating_model",
+      "source_scenario_id": "furniture_manufacturing",
+      "family_template": "manufacturing",
+      "industry": {
+        "family": "manufacturing",
+        "domain": "furniture_manufacturing"
+      },
+      "capabilities": [
+        "design_item",
+        "bom",
+        "routing",
+        "cutting_plan",
+        "production_order",
+        "quality",
+        "finished_goods"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "garment_manufacturing_operating_model",
+      "source_scenario_id": "garment_manufacturing",
+      "family_template": "manufacturing",
+      "industry": {
+        "family": "manufacturing",
+        "domain": "garment"
+      },
+      "capabilities": [
+        "style",
+        "bom",
+        "sample",
+        "production_order",
+        "line_plan",
+        "quality",
+        "packing"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "food_processing_operating_model",
+      "source_scenario_id": "food_processing",
+      "family_template": "manufacturing",
+      "industry": {
+        "family": "manufacturing",
+        "domain": "food_processing"
+      },
+      "capabilities": [
+        "recipe",
+        "batch",
+        "production_plan",
+        "material_lot",
+        "quality",
+        "expiry",
+        "traceability"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "packaging_manufacturing_operating_model",
+      "source_scenario_id": "packaging_manufacturing",
+      "family_template": "manufacturing",
+      "industry": {
+        "family": "manufacturing",
+        "domain": "packaging_manufacturing"
+      },
+      "capabilities": [
+        "item_master",
+        "bom",
+        "routing",
+        "production_order",
+        "material_issue",
+        "quality",
+        "finished_goods"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "electronics_manufacturing_operating_model",
+      "source_scenario_id": "electronics_manufacturing",
+      "family_template": "manufacturing",
+      "industry": {
+        "family": "manufacturing",
+        "domain": "electronics_manufacturing"
+      },
+      "capabilities": [
+        "item_master",
+        "bom",
+        "routing",
+        "production_order",
+        "material_issue",
+        "quality",
+        "finished_goods"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "construction_project_operating_model",
+      "source_scenario_id": "construction_project",
+      "family_template": "construction_and_projects",
+      "industry": {
+        "family": "construction_and_projects",
+        "domain": "construction"
+      },
+      "capabilities": [
+        "lead",
+        "estimate",
+        "contract",
+        "project",
+        "work_progress",
+        "material",
+        "subcontractor",
+        "payment_milestone"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "interior_project_operating_model",
+      "source_scenario_id": "interior_project",
+      "family_template": "construction_and_projects",
+      "industry": {
+        "family": "construction_and_projects",
+        "domain": "interior_project"
+      },
+      "capabilities": [
+        "lead",
+        "site_survey",
+        "design_reference",
+        "quotation",
+        "contract",
+        "procurement",
+        "installation",
+        "handover"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "engineering_service_operating_model",
+      "source_scenario_id": "engineering_service",
+      "family_template": "construction_and_projects",
+      "industry": {
+        "family": "construction_and_projects",
+        "domain": "engineering_service"
+      },
+      "capabilities": [
+        "customer",
+        "work_order",
+        "technician",
+        "schedule",
+        "field_report",
+        "material",
+        "acceptance",
+        "billing",
+        "offline_cache",
+        "sync_queue",
+        "conflict_policy",
+        "gps",
+        "camera",
+        "field_evidence"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "project_contractor_erp_operating_model",
+      "source_scenario_id": "project_contractor_erp",
+      "family_template": "construction_and_projects",
+      "industry": {
+        "family": "construction_and_projects",
+        "domain": "project_contracting"
+      },
+      "capabilities": [
+        "lead",
+        "estimate",
+        "contract",
+        "project",
+        "work_progress",
+        "material",
+        "subcontractor",
+        "payment_milestone",
+        "organization",
+        "crm",
+        "sales",
+        "purchase",
+        "inventory",
+        "accounting",
+        "hrms_optional"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "equipment_installation_operating_model",
+      "source_scenario_id": "equipment_installation",
+      "family_template": "construction_and_projects",
+      "industry": {
+        "family": "construction_and_projects",
+        "domain": "equipment_installation"
+      },
+      "capabilities": [
+        "customer",
+        "work_order",
+        "technician",
+        "schedule",
+        "field_report",
+        "material",
+        "acceptance",
+        "billing",
+        "offline_cache",
+        "sync_queue",
+        "conflict_policy",
+        "gps",
+        "camera",
+        "field_evidence"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "property_rental_operating_model",
+      "source_scenario_id": "property_rental",
+      "family_template": "property_and_hospitality",
+      "industry": {
+        "family": "property_and_hospitality",
+        "domain": "rental_property"
+      },
+      "capabilities": [
+        "property",
+        "unit",
+        "tenant",
+        "contract",
+        "billing",
+        "payment",
+        "maintenance"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "hotel_management_operating_model",
+      "source_scenario_id": "hotel_management",
+      "family_template": "property_and_hospitality",
+      "industry": {
+        "family": "property_and_hospitality",
+        "domain": "hotel"
+      },
+      "capabilities": [
+        "room_type",
+        "reservation",
+        "guest",
+        "check_in_out",
+        "folio",
+        "housekeeping",
+        "payment"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "serviced_apartment_operating_model",
+      "source_scenario_id": "serviced_apartment",
+      "family_template": "property_and_hospitality",
+      "industry": {
+        "family": "property_and_hospitality",
+        "domain": "serviced_apartment"
+      },
+      "capabilities": [
+        "property",
+        "unit",
+        "guest_tenant",
+        "booking_contract",
+        "billing",
+        "housekeeping",
+        "maintenance"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "hostel_management_operating_model",
+      "source_scenario_id": "hostel_management",
+      "family_template": "property_and_hospitality",
+      "industry": {
+        "family": "property_and_hospitality",
+        "domain": "hostel"
+      },
+      "capabilities": [
+        "room_type",
+        "reservation",
+        "guest",
+        "check_in_out",
+        "folio",
+        "housekeeping",
+        "payment"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "venue_booking_operating_model",
+      "source_scenario_id": "venue_booking",
+      "family_template": "property_and_hospitality",
+      "industry": {
+        "family": "property_and_hospitality",
+        "domain": "venue"
+      },
+      "capabilities": [
+        "provider",
+        "resource",
+        "availability",
+        "booking",
+        "payment",
+        "cancellation",
+        "review"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "coworking_management_operating_model",
+      "source_scenario_id": "coworking_management",
+      "family_template": "property_and_hospitality",
+      "industry": {
+        "family": "property_and_hospitality",
+        "domain": "coworking"
+      },
+      "capabilities": [
+        "location",
+        "desk_room",
+        "member",
+        "booking",
+        "membership",
+        "access_reference",
+        "billing"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "training_center_operating_model",
+      "source_scenario_id": "training_center",
+      "family_template": "education",
+      "industry": {
+        "family": "education",
+        "domain": "training_center"
+      },
+      "capabilities": [
+        "student_crm",
+        "course",
+        "class",
+        "schedule",
+        "attendance",
+        "tuition",
+        "teacher"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "school_management_operating_model",
+      "source_scenario_id": "school_management",
+      "family_template": "education",
+      "industry": {
+        "family": "education",
+        "domain": "school"
+      },
+      "capabilities": [
+        "student",
+        "guardian",
+        "class",
+        "timetable",
+        "attendance",
+        "grade",
+        "tuition",
+        "teacher"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "tutoring_booking_operating_model",
+      "source_scenario_id": "tutoring_booking",
+      "family_template": "education",
+      "industry": {
+        "family": "education",
+        "domain": "tutoring"
+      },
+      "capabilities": [
+        "student",
+        "teacher",
+        "subject",
+        "booking",
+        "lesson_record",
+        "attendance",
+        "payment"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "online_learning_operating_model",
+      "source_scenario_id": "online_learning",
+      "family_template": "education",
+      "industry": {
+        "family": "education",
+        "domain": "online_learning"
+      },
+      "capabilities": [
+        "learner",
+        "course",
+        "lesson",
+        "enrollment",
+        "progress",
+        "assessment",
+        "certificate"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "preschool_management_operating_model",
+      "source_scenario_id": "preschool_management",
+      "family_template": "education",
+      "industry": {
+        "family": "education",
+        "domain": "preschool"
+      },
+      "capabilities": [
+        "student",
+        "guardian",
+        "class",
+        "timetable",
+        "attendance",
+        "grade",
+        "tuition",
+        "teacher"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "language_center_operating_model",
+      "source_scenario_id": "language_center",
+      "family_template": "education",
+      "industry": {
+        "family": "education",
+        "domain": "language_center"
+      },
+      "capabilities": [
+        "student_crm",
+        "course",
+        "class",
+        "schedule",
+        "attendance",
+        "tuition",
+        "teacher"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "logistics_delivery_operating_model",
+      "source_scenario_id": "logistics_delivery",
+      "family_template": "logistics_and_field_service",
+      "industry": {
+        "family": "logistics_and_field_service",
+        "domain": "delivery"
+      },
+      "capabilities": [
+        "shipment",
+        "route",
+        "driver",
+        "tracking",
+        "proof_of_delivery",
+        "cash_on_delivery",
+        "offline_cache",
+        "sync_queue",
+        "conflict_policy",
+        "gps",
+        "camera",
+        "field_evidence"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "fleet_management_operating_model",
+      "source_scenario_id": "fleet_management",
+      "family_template": "logistics_and_field_service",
+      "industry": {
+        "family": "logistics_and_field_service",
+        "domain": "fleet"
+      },
+      "capabilities": [
+        "vehicle",
+        "driver",
+        "trip",
+        "fuel",
+        "maintenance",
+        "incident",
+        "cost"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "warehouse_management_operating_model",
+      "source_scenario_id": "warehouse_management",
+      "family_template": "logistics_and_field_service",
+      "industry": {
+        "family": "logistics_and_field_service",
+        "domain": "warehouse_logistics"
+      },
+      "capabilities": [
+        "item",
+        "location",
+        "inbound",
+        "putaway",
+        "picking",
+        "packing",
+        "outbound",
+        "cycle_count"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "field_service_management_operating_model",
+      "source_scenario_id": "field_service_management",
+      "family_template": "logistics_and_field_service",
+      "industry": {
+        "family": "logistics_and_field_service",
+        "domain": "field_service"
+      },
+      "capabilities": [
+        "customer",
+        "asset",
+        "work_order",
+        "dispatch",
+        "technician",
+        "field_evidence",
+        "parts",
+        "acceptance",
+        "offline_cache",
+        "sync_queue",
+        "conflict_policy",
+        "gps",
+        "camera"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "maintenance_management_operating_model",
+      "source_scenario_id": "maintenance_management",
+      "family_template": "logistics_and_field_service",
+      "industry": {
+        "family": "logistics_and_field_service",
+        "domain": "maintenance_service"
+      },
+      "capabilities": [
+        "asset",
+        "maintenance_plan",
+        "work_order",
+        "technician",
+        "spare_part",
+        "downtime",
+        "acceptance"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "freight_forwarding_operating_model",
+      "source_scenario_id": "freight_forwarding",
+      "family_template": "logistics_and_field_service",
+      "industry": {
+        "family": "logistics_and_field_service",
+        "domain": "freight_forwarding"
+      },
+      "capabilities": [
+        "shipment",
+        "route",
+        "driver",
+        "tracking",
+        "proof_of_delivery",
+        "cash_on_delivery"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "last_mile_platform_operating_model",
+      "source_scenario_id": "last_mile_platform",
+      "family_template": "logistics_and_field_service",
+      "industry": {
+        "family": "logistics_and_field_service",
+        "domain": "last_mile"
+      },
+      "capabilities": [
+        "shipment",
+        "route",
+        "driver",
+        "tracking",
+        "proof_of_delivery",
+        "cash_on_delivery",
+        "tenant_management",
+        "central_identity",
+        "platform_admin",
+        "tenant_admin",
+        "entitlement",
+        "audit",
+        "offline_cache",
+        "sync_queue",
+        "conflict_policy",
+        "gps",
+        "camera",
+        "field_evidence"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "agriculture_operations_operating_model",
+      "source_scenario_id": "agriculture_operations",
+      "family_template": "agriculture_and_forestry",
+      "industry": {
+        "family": "agriculture_and_forestry",
+        "domain": "farm_operations"
+      },
+      "capabilities": [
+        "farm_plot",
+        "crop_plan",
+        "work_activity",
+        "input_material",
+        "harvest",
+        "quality",
+        "field_evidence",
+        "offline_cache",
+        "sync_queue",
+        "conflict_policy",
+        "gps",
+        "camera"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "plantation_management_operating_model",
+      "source_scenario_id": "plantation_management",
+      "family_template": "agriculture_and_forestry",
+      "industry": {
+        "family": "agriculture_and_forestry",
+        "domain": "plantation"
+      },
+      "capabilities": [
+        "block_plot",
+        "crop_cycle",
+        "work_plan",
+        "labor",
+        "input_material",
+        "harvest",
+        "quality",
+        "gis_reference",
+        "offline_cache",
+        "sync_queue",
+        "conflict_policy",
+        "gps",
+        "camera",
+        "field_evidence"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "livestock_management_operating_model",
+      "source_scenario_id": "livestock_management",
+      "family_template": "agriculture_and_forestry",
+      "industry": {
+        "family": "agriculture_and_forestry",
+        "domain": "livestock"
+      },
+      "capabilities": [
+        "animal_herd",
+        "feeding",
+        "health_event",
+        "breeding",
+        "weight",
+        "inventory",
+        "sale"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "forestry_management_operating_model",
+      "source_scenario_id": "forestry_management",
+      "family_template": "agriculture_and_forestry",
+      "industry": {
+        "family": "agriculture_and_forestry",
+        "domain": "forestry"
+      },
+      "capabilities": [
+        "forest_unit",
+        "inventory",
+        "work_plan",
+        "patrol",
+        "harvest",
+        "compliance",
+        "gis_reference",
+        "offline_cache",
+        "sync_queue",
+        "conflict_policy",
+        "gps",
+        "camera",
+        "field_evidence"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "agri_supply_chain_operating_model",
+      "source_scenario_id": "agri_supply_chain",
+      "family_template": "agriculture_and_forestry",
+      "industry": {
+        "family": "agriculture_and_forestry",
+        "domain": "agri_supply_chain"
+      },
+      "capabilities": [
+        "supplier_farm",
+        "collection",
+        "lot",
+        "quality",
+        "transport",
+        "warehouse",
+        "traceability"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "aquaculture_management_operating_model",
+      "source_scenario_id": "aquaculture_management",
+      "family_template": "agriculture_and_forestry",
+      "industry": {
+        "family": "agriculture_and_forestry",
+        "domain": "aquaculture"
+      },
+      "capabilities": [
+        "farm_plot",
+        "crop_plan",
+        "work_activity",
+        "input_material",
+        "harvest",
+        "quality",
+        "field_evidence",
+        "offline_cache",
+        "sync_queue",
+        "conflict_policy",
+        "gps",
+        "camera"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "consulting_operations_operating_model",
+      "source_scenario_id": "consulting_operations",
+      "family_template": "professional_services",
+      "industry": {
+        "family": "professional_services",
+        "domain": "consulting"
+      },
+      "capabilities": [
+        "lead",
+        "proposal",
+        "contract",
+        "project",
+        "timesheet",
+        "deliverable",
+        "billing"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "agency_operations_operating_model",
+      "source_scenario_id": "agency_operations",
+      "family_template": "professional_services",
+      "industry": {
+        "family": "professional_services",
+        "domain": "agency"
+      },
+      "capabilities": [
+        "lead",
+        "proposal",
+        "campaign_project",
+        "task",
+        "approval",
+        "expense",
+        "billing"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "legal_practice_operating_model",
+      "source_scenario_id": "legal_practice",
+      "family_template": "professional_services",
+      "industry": {
+        "family": "professional_services",
+        "domain": "legal_service"
+      },
+      "capabilities": [
+        "client",
+        "matter",
+        "document",
+        "deadline",
+        "time_entry",
+        "expense",
+        "billing",
+        "confidentiality"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "accounting_service_operating_model",
+      "source_scenario_id": "accounting_service",
+      "family_template": "professional_services",
+      "industry": {
+        "family": "professional_services",
+        "domain": "accounting_service"
+      },
+      "capabilities": [
+        "client",
+        "engagement",
+        "document_request",
+        "workpaper_reference",
+        "deadline",
+        "billing"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "software_service_operating_model",
+      "source_scenario_id": "software_service",
+      "family_template": "professional_services",
+      "industry": {
+        "family": "professional_services",
+        "domain": "software_service"
+      },
+      "capabilities": [
+        "lead",
+        "proposal",
+        "contract",
+        "project",
+        "timesheet",
+        "deliverable",
+        "billing",
+        "ticket",
+        "category",
+        "sla",
+        "assignment",
+        "conversation",
+        "knowledge_base",
+        "report"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "recruitment_service_operating_model",
+      "source_scenario_id": "recruitment_service",
+      "family_template": "professional_services",
+      "industry": {
+        "family": "professional_services",
+        "domain": "recruitment_service"
+      },
+      "capabilities": [
+        "client",
+        "job_order",
+        "candidate",
+        "pipeline",
+        "interview",
+        "placement",
+        "commission"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "repair_service_business_operating_model",
+      "source_scenario_id": "repair_service_business",
+      "family_template": "professional_services",
+      "industry": {
+        "family": "professional_services",
+        "domain": "repair_service"
+      },
+      "capabilities": [
+        "customer",
+        "asset",
+        "work_order",
+        "dispatch",
+        "technician",
+        "field_evidence",
+        "parts",
+        "acceptance"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "standalone_crm_operating_model",
+      "source_scenario_id": "standalone_crm",
+      "family_template": "enterprise_management",
+      "industry": {
+        "family": "enterprise_management",
+        "domain": "crm"
+      },
+      "capabilities": [
+        "lead",
+        "customer",
+        "pipeline",
+        "activity",
+        "quotation",
+        "follow_up",
+        "sales_report"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "hrms_system_operating_model",
+      "source_scenario_id": "hrms_system",
+      "family_template": "enterprise_management",
+      "industry": {
+        "family": "enterprise_management",
+        "domain": "hrms"
+      },
+      "capabilities": [
+        "employee",
+        "organization",
+        "attendance",
+        "leave",
+        "payroll",
+        "recruitment",
+        "performance"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "accounting_system_operating_model",
+      "source_scenario_id": "accounting_system",
+      "family_template": "enterprise_management",
+      "industry": {
+        "family": "enterprise_management",
+        "domain": "accounting"
+      },
+      "capabilities": [
+        "chart_of_accounts",
+        "journal",
+        "receivable",
+        "payable",
+        "cash_bank",
+        "tax_report",
+        "period_close"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "procurement_system_operating_model",
+      "source_scenario_id": "procurement_system",
+      "family_template": "enterprise_management",
+      "industry": {
+        "family": "enterprise_management",
+        "domain": "procurement"
+      },
+      "capabilities": [
+        "request",
+        "approval",
+        "supplier",
+        "rfq",
+        "purchase_order",
+        "receipt",
+        "invoice_match"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "inventory_system_operating_model",
+      "source_scenario_id": "inventory_system",
+      "family_template": "enterprise_management",
+      "industry": {
+        "family": "enterprise_management",
+        "domain": "inventory_management"
+      },
+      "capabilities": [
+        "item",
+        "warehouse",
+        "receipt",
+        "issue",
+        "transfer",
+        "stock_count",
+        "valuation"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "asset_management_operating_model",
+      "source_scenario_id": "asset_management",
+      "family_template": "enterprise_management",
+      "industry": {
+        "family": "enterprise_management",
+        "domain": "asset_management"
+      },
+      "capabilities": [
+        "asset",
+        "assignment",
+        "maintenance",
+        "depreciation_reference",
+        "audit",
+        "disposal"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "helpdesk_system_operating_model",
+      "source_scenario_id": "helpdesk_system",
+      "family_template": "enterprise_management",
+      "industry": {
+        "family": "enterprise_management",
+        "domain": "helpdesk"
+      },
+      "capabilities": [
+        "ticket",
+        "category",
+        "sla",
+        "assignment",
+        "conversation",
+        "knowledge_base",
+        "report"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "document_management_operating_model",
+      "source_scenario_id": "document_management",
+      "family_template": "enterprise_management",
+      "industry": {
+        "family": "enterprise_management",
+        "domain": "document_management"
+      },
+      "capabilities": [
+        "document",
+        "folder",
+        "version",
+        "approval",
+        "permission",
+        "search",
+        "retention"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "task_operations_operating_model",
+      "source_scenario_id": "task_operations",
+      "family_template": "enterprise_management",
+      "industry": {
+        "family": "enterprise_management",
+        "domain": "task_operations"
+      },
+      "capabilities": [
+        "workspace",
+        "task",
+        "workflow",
+        "assignee",
+        "deadline",
+        "comment",
+        "dashboard"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "public_service_portal_operating_model",
+      "source_scenario_id": "public_service_portal",
+      "family_template": "public_and_regulated",
+      "industry": {
+        "family": "public_and_regulated",
+        "domain": "public_portal"
+      },
+      "capabilities": [
+        "citizen_account",
+        "submission",
+        "case",
+        "workflow",
+        "notification",
+        "status_tracking",
+        "backoffice"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "government_operations_operating_model",
+      "source_scenario_id": "government_operations",
+      "family_template": "public_and_regulated",
+      "industry": {
+        "family": "public_and_regulated",
+        "domain": "government_operations"
+      },
+      "capabilities": [
+        "organization",
+        "case_file",
+        "workflow",
+        "approval",
+        "document",
+        "audit",
+        "report"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "regulated_finance_app_operating_model",
+      "source_scenario_id": "regulated_finance_app",
+      "family_template": "public_and_regulated",
+      "industry": {
+        "family": "public_and_regulated",
+        "domain": "regulated_finance"
+      },
+      "capabilities": [],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "nonprofit_operations_operating_model",
+      "source_scenario_id": "nonprofit_operations",
+      "family_template": "public_and_regulated",
+      "industry": {
+        "family": "public_and_regulated",
+        "domain": "nonprofit_operations"
+      },
+      "capabilities": [
+        "lead",
+        "customer",
+        "pipeline",
+        "activity",
+        "quotation",
+        "follow_up",
+        "sales_report",
+        "chart_of_accounts",
+        "journal",
+        "receivable",
+        "payable",
+        "cash_bank",
+        "tax_report",
+        "period_close"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "marketplace_operating_model",
+      "source_scenario_id": "marketplace",
+      "family_template": "platform_economy",
+      "industry": {
+        "family": "platform_economy",
+        "domain": "marketplace"
+      },
+      "capabilities": [
+        "buyer",
+        "seller",
+        "listing",
+        "order",
+        "payment_reference",
+        "commission",
+        "dispute",
+        "review"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "booking_platform_operating_model",
+      "source_scenario_id": "booking_platform",
+      "family_template": "platform_economy",
+      "industry": {
+        "family": "platform_economy",
+        "domain": "booking_platform"
+      },
+      "capabilities": [
+        "provider",
+        "resource",
+        "availability",
+        "booking",
+        "payment",
+        "cancellation",
+        "review"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "multi_vendor_ecommerce_operating_model",
+      "source_scenario_id": "multi_vendor_ecommerce",
+      "family_template": "platform_economy",
+      "industry": {
+        "family": "platform_economy",
+        "domain": "multi_vendor"
+      },
+      "capabilities": [
+        "buyer",
+        "seller",
+        "listing",
+        "order",
+        "payment_reference",
+        "commission",
+        "dispute",
+        "review",
+        "product_catalog",
+        "cart",
+        "checkout",
+        "payment",
+        "fulfillment",
+        "returns",
+        "customer_account"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "creator_platform_operating_model",
+      "source_scenario_id": "creator_platform",
+      "family_template": "platform_economy",
+      "industry": {
+        "family": "platform_economy",
+        "domain": "creator_platform"
+      },
+      "capabilities": [
+        "creator",
+        "content",
+        "membership",
+        "entitlement",
+        "payout_reference",
+        "moderation"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "job_marketplace_operating_model",
+      "source_scenario_id": "job_marketplace",
+      "family_template": "platform_economy",
+      "industry": {
+        "family": "platform_economy",
+        "domain": "job_marketplace"
+      },
+      "capabilities": [
+        "employer",
+        "job",
+        "candidate",
+        "application",
+        "matching",
+        "subscription_or_fee"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "content_platform_operating_model",
+      "source_scenario_id": "content_platform",
+      "family_template": "media_and_community",
+      "industry": {
+        "family": "media_and_community",
+        "domain": "content_platform"
+      },
+      "capabilities": [
+        "author",
+        "content",
+        "category",
+        "publication",
+        "subscription_optional",
+        "moderation",
+        "analytics"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "membership_community_operating_model",
+      "source_scenario_id": "membership_community",
+      "family_template": "media_and_community",
+      "industry": {
+        "family": "media_and_community",
+        "domain": "membership_community"
+      },
+      "capabilities": [
+        "member",
+        "plan",
+        "content",
+        "event",
+        "discussion",
+        "entitlement",
+        "renewal"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "event_community_operating_model",
+      "source_scenario_id": "event_community",
+      "family_template": "media_and_community",
+      "industry": {
+        "family": "media_and_community",
+        "domain": "event_community"
+      },
+      "capabilities": [
+        "member",
+        "plan",
+        "content",
+        "event",
+        "discussion",
+        "entitlement",
+        "renewal",
+        "provider",
+        "resource",
+        "availability",
+        "booking",
+        "payment",
+        "cancellation",
+        "review"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "sme_multi_app_saas_operating_model",
+      "source_scenario_id": "sme_multi_app_saas",
+      "family_template": "enterprise_management",
+      "industry": {
+        "family": "enterprise_management",
+        "domain": "sme_erp"
+      },
+      "capabilities": [
+        "tenant_management",
+        "central_identity",
+        "platform_admin",
+        "tenant_admin",
+        "entitlement",
+        "audit",
+        "app_catalog",
+        "user_app_assignment",
+        "identity_sso",
+        "app_launcher",
+        "cross_app_entitlement",
+        "plan_catalog",
+        "subscription",
+        "payment_gateway",
+        "webhook_idempotency",
+        "invoice_history",
+        "dunning",
+        "entitlement_sync",
+        "organization",
+        "crm",
+        "sales",
+        "purchase",
+        "inventory",
+        "accounting",
+        "hrms_optional"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "white_label_vertical_saas_operating_model",
+      "source_scenario_id": "white_label_vertical_saas",
+      "family_template": "unknown",
+      "industry": {
+        "family": "unknown",
+        "domain": "unknown"
+      },
+      "capabilities": [
+        "tenant_management",
+        "central_identity",
+        "platform_admin",
+        "tenant_admin",
+        "entitlement",
+        "audit",
+        "custom_domain",
+        "branding",
+        "tenant_email_identity",
+        "theme_policy"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "hybrid_enterprise_saas_operating_model",
+      "source_scenario_id": "hybrid_enterprise_saas",
+      "family_template": "enterprise_management",
+      "industry": {
+        "family": "enterprise_management",
+        "domain": "sme_erp"
+      },
+      "capabilities": [
+        "tenant_management",
+        "central_identity",
+        "platform_admin",
+        "tenant_admin",
+        "entitlement",
+        "audit"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "internal_group_platform_operating_model",
+      "source_scenario_id": "internal_group_platform",
+      "family_template": "enterprise_management",
+      "industry": {
+        "family": "enterprise_management",
+        "domain": "sme_erp"
+      },
+      "capabilities": [
+        "app_catalog",
+        "user_app_assignment",
+        "identity_sso",
+        "app_launcher",
+        "cross_app_entitlement"
+      ],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    },
+    {
+      "id": "consumer_mobile_app_operating_model",
+      "source_scenario_id": "consumer_mobile_app",
+      "family_template": "unknown",
+      "industry": {
+        "family": "unknown",
+        "domain": "unknown"
+      },
+      "capabilities": [],
+      "actor_hints": [],
+      "route": {
+        "next_skill": "business-requirements-compiler",
+        "skill_status": "implemented"
+      }
+    }
+  ]
+}

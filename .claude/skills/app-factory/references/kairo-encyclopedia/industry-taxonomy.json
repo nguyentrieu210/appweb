@@ -1,0 +1,175 @@
+{
+  "version": "1.1.0",
+  "families": [
+    {
+      "id": "retail_and_distribution",
+      "domains": [
+        "general_retail",
+        "furniture_sales",
+        "electronics_repair",
+        "fashion",
+        "pharmacy_retail",
+        "wholesale_distribution",
+        "ecommerce_retail",
+        "building_materials",
+        "automotive_parts"
+      ]
+    },
+    {
+      "id": "food_and_beverage",
+      "domains": [
+        "coffee_shop",
+        "restaurant",
+        "fast_service",
+        "bakery",
+        "bar",
+        "cloud_kitchen",
+        "catering",
+        "food_wholesale"
+      ]
+    },
+    {
+      "id": "health_and_beauty",
+      "domains": [
+        "clinic",
+        "dental",
+        "spa",
+        "salon",
+        "fitness",
+        "wellness",
+        "optical",
+        "veterinary"
+      ]
+    },
+    {
+      "id": "manufacturing",
+      "domains": [
+        "discrete_manufacturing",
+        "process_manufacturing",
+        "furniture_manufacturing",
+        "garment",
+        "food_processing",
+        "packaging_manufacturing",
+        "electronics_manufacturing"
+      ]
+    },
+    {
+      "id": "construction_and_projects",
+      "domains": [
+        "construction",
+        "interior_project",
+        "engineering_service",
+        "project_contracting",
+        "equipment_installation"
+      ]
+    },
+    {
+      "id": "property_and_hospitality",
+      "domains": [
+        "rental_property",
+        "hotel",
+        "serviced_apartment",
+        "hostel",
+        "venue",
+        "coworking"
+      ]
+    },
+    {
+      "id": "education",
+      "domains": [
+        "training_center",
+        "school",
+        "tutoring",
+        "online_learning",
+        "preschool",
+        "language_center"
+      ]
+    },
+    {
+      "id": "logistics_and_field_service",
+      "domains": [
+        "delivery",
+        "fleet",
+        "warehouse_logistics",
+        "field_service",
+        "maintenance_service",
+        "freight_forwarding",
+        "last_mile"
+      ]
+    },
+    {
+      "id": "agriculture_and_forestry",
+      "domains": [
+        "farm_operations",
+        "plantation",
+        "livestock",
+        "forestry",
+        "agri_supply_chain",
+        "aquaculture"
+      ]
+    },
+    {
+      "id": "professional_services",
+      "domains": [
+        "consulting",
+        "agency",
+        "legal_service",
+        "accounting_service",
+        "software_service",
+        "recruitment_service",
+        "repair_service"
+      ]
+    },
+    {
+      "id": "enterprise_management",
+      "domains": [
+        "sme_erp",
+        "crm",
+        "hrms",
+        "accounting",
+        "task_operations",
+        "document_management",
+        "procurement",
+        "inventory_management",
+        "asset_management",
+        "helpdesk"
+      ]
+    },
+    {
+      "id": "public_and_regulated",
+      "domains": [
+        "citizen_data",
+        "public_portal",
+        "government_operations",
+        "regulated_finance",
+        "nonprofit_operations"
+      ]
+    },
+    {
+      "id": "platform_economy",
+      "domains": [
+        "marketplace",
+        "booking_platform",
+        "multi_vendor",
+        "creator_platform",
+        "service_marketplace",
+        "job_marketplace"
+      ]
+    },
+    {
+      "id": "media_and_community",
+      "domains": [
+        "content_platform",
+        "membership_community",
+        "event_community",
+        "news_portal"
+      ]
+    },
+    {
+      "id": "unknown",
+      "domains": [
+        "unknown"
+      ]
+    }
+  ]
+}
