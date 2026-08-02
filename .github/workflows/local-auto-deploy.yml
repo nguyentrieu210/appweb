@@ -17,5 +17,5 @@ jobs:
         shell: cmd
         run: |
           echo === [1/2] Kiem tra va Build code tai may local ===
-          npm run verify
+          call npm.cmd run verify
           echo === [2/2] Hoan tat Build va Deploy thanh cong! ===
