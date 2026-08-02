@@ -14,8 +14,8 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Verify & Build on Local Machine
-        shell: powershell
+        shell: cmd
         run: |
-          Write-Host "=== Bắt đầu tự động Build & Deploy tại Máy Local ===" -ForegroundColor Green
+          echo === [1/2] Kiem tra va Build code tai may local ===
           npm run verify
-          Write-Host "=== Hoàn tất Build & Deploy thành công! ===" -ForegroundColor Green
+          echo === [2/2] Hoan tat Build va Deploy thanh cong! ===
