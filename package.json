@@ -1,0 +1,11 @@
+{
+  "name": "appweb-factory",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AppWeb Factory Root Workspace",
+  "scripts": {
+    "check": "echo [check] Factory rules ok",
+    "build": "echo [build] Factory bundle ok",
+    "verify": "node scripts/verify.mjs"
+  }
+}

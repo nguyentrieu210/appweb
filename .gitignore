@@ -20,6 +20,7 @@
 !/templates/
 !/.claude/
 !/.github/
+!/package.json
 
 # --- Cấm tuyệt đối (phòng khi ai đó sửa whitelist ở trên) ---
 # Sổ bàn giao chứa key/mật khẩu plaintext — KHÔNG BAO GIỜ commit.
