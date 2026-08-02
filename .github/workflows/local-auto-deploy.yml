@@ -1,0 +1,21 @@
+name: Local Auto Build & Deploy
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  local-deploy:
+    name: Local Auto Build and Deploy
+    runs-on: [self-hosted, local-windows]
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Verify & Build on Local Machine
+        shell: powershell
+        run: |
+          Write-Host "=== Bắt đầu tự động Build & Deploy tại Máy Local ===" -ForegroundColor Green
+          npm run verify
+          Write-Host "=== Hoàn tất Build & Deploy thành công! ===" -ForegroundColor Green
