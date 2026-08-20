@@ -6,6 +6,8 @@
 
 ## 1. Kiến trúc: control plane + nhiều tenant instance
 
+> ⚠️ **CẬP NHẬT 2026-07-12 rev2 (ADR-001 — `docs/ADR_001_POOLED_SAAS_MULTITENANT.md`):** đơn vị DB là **KHÁCH** — tạo khách = **1 D1/khách**, **mọi app cắm chung** vào đó qua **D1 REST theo UUID**, Worker **dùng chung** (deploy 1 lần). 2 tier: `shared` (mặc định — SME + KeToan) · `isolated` (CSDB/QuanLyLuuTru công an, giữ mô hình cũ = sơ đồ dưới). Chi tiết TO-BE ở ADR-001.
+
 ```
                  ┌─────────────────────────────┐
                  │        PlatformAdmin         │  control plane (Worker + PLATFORM DB riêng)
@@ -19,7 +21,7 @@
    │ instance │     │ instance │    │ instance │    (single-tenant: cô lập hạ tầng, không rò chéo)
    └──────────┘     └──────────┘    └──────────┘
 ```
-- **Single-tenant** là mặc định thương mại (mỗi khách hệ thống riêng). Không lẫn với row-level multi-tenant (`WHERE tenant_id=?` — chỉ cho 1 app nội bộ nhiều tổ chức chung DB).
+- **Mặc định (từ ADR-001 rev2):** tier `shared` — **mỗi khách 1 D1**, mọi app cắm chung vào đó qua **D1 REST theo UUID** (Worker dùng chung); cách ly khách↔khách theo DB vật lý. `isolated` (CSDB/QuanLyLuuTru công an) giữ instance riêng như sơ đồ trên. **KHÔNG** dùng chung DB giữa các khách.
 - PlatformAdmin **không đọc thẳng DB khách** nếu không cần — lấy usage/health/version qua HMAC internal API.
 
 ## 2. Data model tối thiểu (PLATFORM DB)

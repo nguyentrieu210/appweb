@@ -392,16 +392,22 @@ Gom mọi rule về hiển thị bảng (view switcher, density, quản lý cộ
 
 > Áp khi làm **control plane bán hàng/vận hành nhiều khách**, KHÔNG áp cho code nghiệp vụ trong 1 tenant. Chi tiết + DDL + flow ở `docs/SAAS_PLATFORM_OPERATIONS.md`. Dùng skill **`saas-platform`** để đi đúng pha.
 
-**Chốt mô hình đa khách:** mặc định thương mại của AppWeb là **single-tenant instance / mỗi khách** (không phải row-level multi-tenant chung DB). PlatformAdmin là **control plane** quản nhiều instance đó. (Row-level multi-tenant `WHERE tenant_id=?` — mục "Multi-tenant + feature flag" ở trên — chỉ dùng cho 1 app nội bộ phục vụ NHIỀU tổ chức trong CÙNG 1 DB; đó là mô hình KHÁC, không lẫn với PlatformAdmin.)
+**Chốt mô hình đa khách (CẬP NHẬT 2026-07-12 rev2 — nguồn thẩm quyền: `docs/ADR_001_POOLED_SAAS_MULTITENANT.md`):** đơn vị database là **KHÁCH, không phải app**. Tạo 1 khách mới = khởi tạo **1 D1 của khách đó**; **mọi app** khách dùng đều **cắm chung vào D1 đó** (bỏ kiểu cũ "mỗi app 1 DB"). App = **Worker DÙNG CHUNG** (deploy 1 lần cho mọi khách), truy cập D1 của khách qua **D1 REST API theo UUID** (resolve từ khách mỗi request). 2 tier:
+> - **`shared`** (mặc định — app SME + **KeToan**): Worker/FE/BE dùng chung; **mỗi khách 1 D1**, app cắm vào qua D1 REST → cách ly khách↔khách theo DB vật lý.
+> - **`isolated`** (**CSDB, QuanLyLuuTru** — công an): giữ nguyên mô hình single-tenant cũ (Worker + hạ tầng riêng/khách), KHÔNG migrate.
+>
+> PlatformAdmin vẫn là **control plane**. ⚠️ **SUPERSEDES** mô hình "mỗi khách 1 Worker + mỗi app 1 DB". Bất biến an toàn (1 D1/khách, tiền tố bảng theo app, data-access layer bắt buộc + transport swappable, token D1-scoped, fail-closed) ở ADR-001 §5.
 
 ### A. PlatformAdmin là CONTROL PLANE — không trộn dữ liệu nghiệp vụ khách
 - PlatformAdmin CHỈ quản **metadata vận hành**: tenants, app_instances, domains, resources, plans, subscriptions, invoices, payments, licenses, usage, deploys, migrations, backups, support tickets, audit. Có **platform DB riêng**, tách hẳn dữ liệu nghiệp vụ của từng khách.
 - **KHÔNG** trộn dữ liệu nghiệp vụ khách (người thuê, hợp đồng, cư dân…) vào PlatformAdmin. **KHÔNG** đọc thẳng DB nghiệp vụ của khách nếu không thật sự cần (ưu tiên gọi qua tenant internal API — mục C — để lấy usage/health/version).
 - **Mọi hành động nguy hiểm PHẢI ghi audit** đầy đủ: `who` (actor + role), `what` (action), `tenant`, `when`, `reason` (bắt buộc nhập), `ip`, `user_agent`. Không log secret/signature/token.
 
-### B. Single-tenant instance — mỗi khách 1 hệ thống riêng, cô lập hoàn toàn
-- Mỗi khách: **D1 riêng** (`CUSTOMER_DB` của khách đó) · **R2 riêng hoặc prefix riêng** · **domain riêng** · **secret riêng** · **license riêng** · **version/migration status riêng**. Worker 1/khách.
-- Chọn single-tenant thì **KHÔNG dùng chung DB nghiệp vụ giữa các khách** — không có đường rò dữ liệu chéo về mặt hạ tầng (mạnh hơn row-level scope). Xem `CanHoDichVu` (PLATFORM_DB + CUSTOMER_DB) làm mẫu.
+### B. Hai tier `shared` (mặc định) & `isolated` — mỗi khách 1 DB riêng
+> ⚠️ Từ 2026-07-12 rev2 (ADR-001) mặc định là **`shared`**: mỗi khách 1 D1, mọi app cắm chung qua D1 REST, Worker dùng chung. Chi tiết ADR-001 §2–§6.
+- **`shared`** (SME + **KeToan**): Worker/FE/BE **dùng chung**; **mỗi khách 1 D1** chứa bảng của mọi app khách dùng (tiền tố theo app), truy cập qua **D1 REST API theo UUID**. Cách ly khách↔khách theo **DB vật lý**; chia sẻ dữ liệu **trong** 1 khách là truy vấn thẳng (không cần internal API chéo app).
+- **`isolated`** (**CSDB, QuanLyLuuTru** — công an): **Worker + domain + secret + hạ tầng riêng/khách** (nguyên single-tenant cũ), GIỮ nguyên, **không migrate** — vì dữ liệu cư dân nhạy cảm.
+- Cả hai tier: **KHÔNG dùng chung DB nghiệp vụ giữa các khách** — không có đường rò dữ liệu chéo về hạ tầng.
 
 ### C. Tenant internal API — bảo vệ bằng HMAC, chống replay
 Mỗi tenant app expose endpoint nội bộ (PlatformAdmin gọi vào, KHÔNG public cho người ngoài):

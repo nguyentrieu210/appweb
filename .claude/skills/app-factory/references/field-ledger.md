@@ -67,7 +67,16 @@ Mục đích: **loại bỏ mọi quyết định ngầm**. Kết thúc PHA 3, M
 | signature_key | TEXT | — | `z.string().optional()` | signature | — | — | all/staff+ | In lên phiếu |
 | status | TEXT | NOT NULL DEFAULT 'draft' | `z.enum(['draft','posted','voided'])` | select-enum ẩn (đổi qua action) | state machine | — | all/kế toán+ | draft→posted (ghi sổ, audit), posted→voided (giữ số, cần lý do) |
 
-## Cổng
+## Cổng 3 — Scorecard tự chấm (dán vào cuối tài liệu thiết kế kỹ thuật + tin nhắn xin duyệt)
 
-- **Cổng 3**: mọi bảng có ledger đủ 9 cột + state machine cho bảng có status — thiếu là chưa qua.
-- **PHA 5/PR**: reviewer đối chiếu code với ledger từng dòng; lệch ledger = trả về.
+| # | Tiêu chí | Đạt? | Bằng chứng |
+|---|---|---|---|
+| 1 | MỌI bảng trong app có ledger đủ 9 cột — ghi rõ đếm: X bảng / X ledger | ✅/❌ | |
+| 2 | MỌI bảng có `status` đã khai state machine (trạng thái nào → nút gì, chuyển được sang đâu) ngay dưới ledger | ✅/❌ | |
+| 3 | Cột hệ thống bắt buộc đủ ở mọi bảng liên quan (id/created_at/updated_at/created_by, +deleted_at nếu soft-delete, +code/status/branch_id nếu chứng từ) | ✅/❌ | |
+| 4 | Mọi FK trỏ đúng bảng.cột thật — không FK "mồ côi" trỏ bảng chưa có ledger | ✅/❌ | |
+| 5 | Danh mục (`master-data-contract.md`) đã tách bảng riêng — không lẫn giá trị đặc thù khách vào `select-enum` cứng | ✅/❌ | |
+
+Bất kỳ dòng ❌ → tự vá xong mới xin qua cổng.
+
+**PHA 5/PR**: reviewer đối chiếu code với ledger từng dòng; lệch ledger = trả về.

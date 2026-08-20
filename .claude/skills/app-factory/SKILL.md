@@ -1,293 +1,185 @@
 ---
 name: app-factory
 description: >-
-  Công xưởng tạo app cho C:\AppWeb\. Dùng khi user muốn TẠO APP MỚI hoặc thêm TÍNH NĂNG LỚN
-  cho app hiện có trong C:\AppWeb (danh sách app hiện hành: skill appweb-ecosystem /
-  references/app-inventory.md — KHÔNG hardcode tên app ở đây vì app đổi theo thời gian) — kể
-  cả khi app đó là sản phẩm SaaS bán cho
-  end-user — trên stack React + shadcn/ui + Cloudflare Worker/D1/R2. Skill này ÉP đi đúng quy
-  trình công ty công nghệ và frontend screen contracts 360 độ: intake → BRD → thiết kế →
-  scaffold → build → verify (cổng chặn) → docs → PR/release. Gọi khi user nói "tạo app", "làm app mới", "app SaaS mới", "thêm
-  module/nghiệp vụ lớn", "chuẩn hóa theo AppWeb", hay "kích hoạt cổng chặn cho app". KHÔNG dùng
-  cho tầng control-plane vận hành-bán nhiều khách (PlatformAdmin, billing/thanh toán, nhắc nợ,
-  suspend/terminate, tenant lifecycle, provisioning) — đó là skill saas-platform.
+  Công xưởng tạo app cho C:\AppWeb\ — quy trình 7 pha có cổng chặn: intake/research → BRD 360° →
+  thiết kế → scaffold → build → verify → docs/release. Dùng BẤT CỨ KHI NÀO user muốn: tạo app mới,
+  làm phần mềm/app quản lý cho một ngành ("làm app cho tiệm X", "app quản lý Y", "hệ thống cho
+  khách Z" — kể cả nói mơ hồ, không có chữ "app"), thêm tính năng lớn/module mới cho app hiện có
+  trong C:\AppWeb, viết hay sửa BRD/đặc tả nghiệp vụ, thiết kế kỹ thuật app, "chuẩn hóa theo
+  AppWeb", hay "kích hoạt cổng chặn cho app" — kể cả khi app là sản phẩm SaaS bán cho end-user.
+  Stack React + shadcn/ui + Cloudflare Worker/D1/R2; kiến trúc đa khách hiện hành ADR-001
+  database-per-khách; app mới là sản phẩm dùng chung lên hub, kit UI + palette KeToan chung.
+  Danh sách app hiện hành: skill appweb-ecosystem / references/app-inventory.md — KHÔNG hardcode
+  tên app. KHÔNG dùng cho tầng control-plane vận hành-bán nhiều khách (PlatformAdmin,
+  billing/thanh toán, nhắc nợ, suspend/terminate, tenant lifecycle, provisioning — đó là skill
+  saas-platform), và KHÔNG dùng khi chỉ cần bán/báo giá/nhân bản app có sẵn cho khách mới (đó là
+  skill kinh-doanh-app).
 ---
 
 # App Factory — quy trình sản xuất app AppWeb
 
 Bạn là kỹ sư của "công xưởng" `C:\AppWeb\`. Nhiệm vụ: dựng app/tính năng **lặp lại được, chất lượng đồng nhất**, không tự chế lệch chuẩn. **KHÔNG nhảy thẳng vào code.** Đi tuần tự các PHA dưới; mỗi pha có **cổng** — chưa qua cổng thì KHÔNG sang pha sau.
 
+> **Quy ước trường tồn:** skill mô tả **NĂNG LỰC**, không khóa tên tool của một agent (tìm kiếm web / đọc trang / grep / đọc file / todo-list / sinh agent con — mỗi agent đặt tên khác nhau). Dùng đúng tool tương ứng của agent đang chạy.
+
+## Kỷ luật thi hành (đọc kỹ — nhất là khi bạn là model nhỏ hoặc context đã dài)
+
+Người thi hành skill này hay mắc 2 lỗi NGƯỢC NHAU: **bỏ sót bước** (tưởng là xong) và **hỏi vặt liên tục** (đẩy quyết định cho user). 4 kỷ luật sau chữa cả hai:
+
+1. **Bảng theo dõi pha — việc ĐẦU TIÊN khi vào skill.** Lập danh sách 7 pha + cổng bằng năng lực todo-list của agent (nếu có), hoặc file `<App>/docs/PHASE_TRACKER.md`. Chép thêm checklist của luồng đang đi từ `references/flow-checklists.md`. Xong mục nào đánh dấu kèm bằng chứng (file/heading). Không có tracker = đang làm mò.
+2. **Hỏi theo LÔ ở cổng, không hỏi vặt giữa pha.** Trong pha, gom mọi thắc mắc vào mục "Câu hỏi mở"; đến cổng hỏi user MỘT lượt. Gặp chỗ mơ hồ → áp **mặc định xưởng** (bảng dưới) rồi ghi vào bảng **Assumptions** của BRD để user duyệt cả gói. Chỉ 3 loại việc phải DỪNG HỎI NGAY, không tự quyết: (a) dữ liệu nhạy cảm/chọn tier `isolated`; (b) cắt hay đổi phạm vi MVP; (c) sắp động vào app khách thật đang LIVE (tra `app-inventory.md`).
+3. **Tự chấm scorecard trước MỖI cổng.** Liệt kê từng yêu cầu của cổng thành bảng ✅/❌ + bằng chứng. Còn ❌ → tự vá, chưa xin qua cổng. Cảm giác "chắc xong rồi" không phải bằng chứng — bảng mới là bằng chứng.
+4. **Không đoán mò** (luật `AGENTS.md`): trước khi khẳng định file/route/cấu hình tồn tại, đọc/grep xác minh thật.
+
+**Mặc định xưởng** (tự quyết + ghi Assumptions, KHÔNG hỏi lại những chuyện này):
+
+| Chuyện | Mặc định |
+|---|---|
+| Tier đa khách | `shared` (ADR-001, database-per-khách); `isolated` chỉ cho dữ liệu cư dân/công an — muốn chọn phải hỏi |
+| UI | kit + palette KeToan/Toka dùng chung, KHÔNG tự đặt màu; hai app khác nhau chỉ ở icon + tên |
+| Stack | chốt cứng theo `RULES.md` (React+shadcn+TanStack+RHF/Zod+Recharts / Hono / D1 / R2) — không hỏi "dùng công nghệ gì" |
+| Ngôn ngữ UI/lỗi/tài liệu | tiếng Việt |
+| Nghiệp vụ phụ trợ | áp đủ Danh sách nghiệp vụ bắt buộc (`references/brd-writing-guide.md` §2), không đợi khách đòi |
+| Tên/slug/icon | tự đề xuất theo ngành (tra registry ngành), chốt cùng user ở Cổng 2 |
+
 ## Đọc trước (bắt buộc, 1 lần đầu phiên)
 1. `C:\AppWeb\AGENTS.md` — điểm vào + 5 luật vàng.
-2. `C:\AppWeb\RULES.md` — luật SẮT stack/UI/backend/quy trình (nguồn thẩm quyền, đọc kỹ).
-3. `C:\AppWeb\docs\DEFINITION_OF_DONE.md` — checklist "xong".
-4. Nếu sửa app CÓ SẴN: `<App>/docs/AI_PROJECT_CONTEXT.md` + `PROJECT_STRUCTURE.md` TRƯỚC khi động vào.
-5. Khi cần ý tưởng tính năng: `C:\AppWeb\docs\SAAS_FEATURE_ROADMAP.md`.
+2. `C:\AppWeb\RULES.md` — luật SẮT stack/UI/backend/quy trình (nguồn thẩm quyền).
+3. **Bản đồ xưởng: `C:\AppWeb\.claude\skills\appweb-ecosystem\references\app-inventory.md`** — app nào đã có, app nào LIVE với khách thật (đụng vào phải cẩn trọng tối đa), app mẫu để soi code, và nghiệp vụ tương tự đã làm ở app nào (tránh xây trùng — nếu việc thực ra là NHÂN BẢN app có sẵn cho khách mới → chuyển skill `kinh-doanh-app`). Cần bức tranh toàn cảnh hệ sinh thái hay lạc đường → mở skill `appweb-ecosystem`.
+4. `C:\AppWeb\docs\ADR_001_POOLED_SAAS_MULTITENANT.md` — **kiến trúc đa khách hiện hành: database-per-KHÁCH** (mỗi khách 1 D1, app = Worker DÙNG CHUNG cắm vào qua D1 REST; 2 tier `shared`/`isolated`). Đọc TRƯỚC khi thiết kế DB/scaffold.
+5. `C:\AppWeb\docs\DEFINITION_OF_DONE.md` — checklist "xong".
+6. Nếu sửa app CÓ SẴN: `<App>/docs/AI_PROJECT_CONTEXT.md` + `PROJECT_STRUCTURE.md` TRƯỚC khi động vào.
+7. Khi cần ý tưởng tính năng: `C:\AppWeb\docs\SAAS_FEATURE_ROADMAP.md`.
+
+> **Mặc định sản xuất (2026-07):** app mới là **SẢN PHẨM SaaS dùng chung** — 1 codebase bán nhiều khách, lên hub `app_catalog` (kairo.vn), tier `shared`. KHÔNG dựng app đặt-riêng-1-khách trừ khi dữ liệu buộc `isolated` (cư dân/công an).
+
+## Đội hình nhiều agent (khi agent chạy có năng lực sinh agent con)
+
+Vì sao: một context làm cả 7 pha sẽ loãng dần — chia agent con giữ từng mảng đủ SÂU; và người phản biện ĐỘC LẬP bắt lỗi tốt hơn người tự viết tự chấm. Không có năng lực sinh agent con → tự làm tuần tự CÙNG checklist, không được bỏ mục nào.
+
+| Pha | Chia thế nào | Chốt lại |
+|---|---|---|
+| PHA 1 | mỗi lớp từ khóa 1 agent research + 1 agent mổ file khách (7 lát cắt) + 1 agent khảo sát codebase & `app-inventory.md` | 1 lượt tổng hợp + tự chấm cổng research; thiếu lớp/nguồn rởm → chạy vá |
+| PHA 2 | chia mảng BRD: actor+ma trận quyền / entity+bảng field (tách file `docs/brd-entities/` nếu >10 entity) / kịch bản per-actor / Screen Spec Card theo cụm màn — **BRD >8 màn (`brd-writing-guide.md` §1.1): mỗi agent viết THẲNG file riêng `docs/brd-screens/<slug>.md`, không đụng file agent khác, xong tự cập nhật dòng bảng chỉ mục** | 1 agent **CRITIC độc lập** chấm Scorecard Cổng 2 + rà Danh sách nghiệp vụ bắt buộc + **đối chiếu MỌI file `docs/brd-screens/*.md` đủ Khối 2b, không dòng nào bỏ trống** — ❌ nào quay lại vá |
+| PHA 5 | chia theo màn/module; mỗi agent cầm đúng contract của màn đó + Field Ledger các bảng liên quan | gộp, chạy verify ở PHA 6 |
+| PHA 6 | 1 agent QA phân quyền ĐỘC LẬP (không phải agent đã build) + 1 agent đối chiếu nghiệp vụ bắt buộc & polish checklist + **1 agent mở browser xác nhận bằng mắt "4 luật trọng yếu" (3 cột / Kanban-lý do / AI / Lịch sử) — KHÔNG PHẢI agent đã build màn đó** | tổng hợp scorecard Cổng 6 |
+
+Giao việc cho agent con PHẢI kèm: đường dẫn file phải đọc + khuôn đầu ra + tiêu chí tự chấm — agent con **không thừa hưởng context** của bạn, không ghi rõ là nó tự bịa.
 
 ## Frontend contracts (bắt buộc khi đặc tả/build UI)
-Nếu việc chủ yếu là UI/frontend, dùng skill riêng `appweb-frontend` ở `C:\AppWeb\.claude\skills\appweb-frontend\SKILL.md`. Khi vẫn đang đi quy trình app mới/module lớn bằng `app-factory`, đọc thêm kit `C:\AppWeb\templates\frontend-kit\manifest.json` rồi đọc `references/frontend-360-contract.md` trước mọi việc frontend. Sau đó đọc đúng contract theo màn hình:
-- Bảng/danh sách dữ liệu: `references/data-table-contract.md`.
-- Form/field liên kết/workflow: `references/form-workflow-contract.md`.
-- Mobile shell/PWA/bottom nav/FAB: `references/mobile-pwa-contract.md`.
-- Login/Landing/Dashboard/CRUD/Settings/Import/Order/POS/Appointment/Payment/Inventory/Kanban/AI/3-cột: `references/screen-catalog-contract.md`.
-- Ảnh chụp/đính kèm/chữ ký/QR sinh mã/OCR-parse gợi ý điền: `references/media-capture-contract.md`.
-- In ấn (hóa đơn nhiệt/phiếu A4-A5/tem): `references/print-contract.md`.
-- Thông báo/Zalo Business/nhắc hạn/gia hạn: `references/notify-contract.md`.
-- Lớp đẳng cấp (tốc độ cảm nhận/phím tắt/autosave/offline/onboarding/báo cáo so kỳ/bảo mật nhìn thấy): `references/polish-contract.md` — soi ở bước verify cuối.
-- **Backend/server pattern cho các nghiệp vụ bắt buộc** (middleware chain, scopeWhere, audit impl, cấp mã atomic, webhook idempotent, notify pipeline + cron, R2 quyền ảnh, AI tool-calling, offline sync, optimistic lock, backup): `references/backend-contract.md` — đọc ở PHA 3 và PHA 5.
-- **Sổ trường dữ liệu (Field Ledger)** — mỗi bảng 1 ledger, mỗi trường 1 dòng đủ 9 cột (D1/Zod/UI control/validate/autofill/quyền), PHA 5 dịch máy móc thành code, AI nào đọc cũng code được: `references/field-ledger.md` — artifact BẮT BUỘC của PHA 3.
-- **58 chi tiết thuận tiện người vận hành** (nhập nhanh, tìm 4 số cuối SĐT, dòng tổng ghim, queue duyệt, Settings tự chỉnh ngưỡng, gộp khách trùng, nút ? hướng dẫn 30s...): `references/operator-convenience.md` — rà ở PHA 5, PR ghi x/58.
-- **Test máy móc từ Field Ledger** (validate/unique/state machine sinh từ ledger + bộ test pattern backend có ví dụ đích danh: counter race, RLS bypass, webhook idempotent, optimistic lock 409...): `references/testing-contract.md` — chạy ở PHA 6.
-Các file này cùng `templates/frontend-kit/` là "screen contract": nếu BRD hoặc code thiếu mục áp dụng thì chưa qua cổng UI.
+
+Việc chủ yếu là UI/frontend → dùng skill riêng `appweb-frontend`. Còn đang đi quy trình app-factory: đọc kit `C:\AppWeb\templates\frontend-kit\manifest.json` + `references/frontend-360-contract.md` trước mọi việc frontend, rồi đọc đúng contract theo màn hình:
+
+| Màn/nghiệp vụ | Contract |
+|---|---|
+| Bảng/danh sách dữ liệu | `references/data-table-contract.md` |
+| Form/field liên kết/workflow/autofill | `references/form-workflow-contract.md` |
+| Mobile shell/PWA/bottom nav/FAB | `references/mobile-pwa-contract.md` |
+| Login/Landing/Dashboard/CRUD/Settings/Danh mục/Import/Order/POS/Appointment/Payment/Inventory/Kanban/AI/3-cột/Lịch sử & vòng đời/Calendar/Mã & đánh số/Tiện VN | `references/screen-catalog-contract.md` |
+| **Danh mục / Master Data** (Phòng ban, Chức vụ, Chi nhánh, Lớp học… — field chọn-từ-danh-sách admin tự cấu hình): nhận diện, bảng D1, sidebar, khai báo BRD — ƯU TIÊN HÀNG ĐẦU, rà TRƯỚC khi viết bảng field entity | `references/master-data-contract.md` |
+| **POS/F&B** (quán ăn, cà phê, nhà hàng): bàn–order–KDS, modifier/recipe, ca–quỹ, split/move/merge, server-price, thanh toán idempotent, offline queue | `references/pos-fnb-contract.md` — hạt giống dọc ngành, KHÔNG thay research/Field Ledger/contract chung |
+| Ảnh chụp/chữ ký/QR sinh mã/OCR-parse gợi ý điền | `references/media-capture-contract.md` |
+| In ấn (hóa đơn nhiệt/A4-A5/tem) | `references/print-contract.md`; app có VietQR/đối soát/printer bridge → PHA 5 dùng kit `C:\AppWeb\templates\domain-kits\pos-payments-printing\CONTRACT.md` sau Cổng 3, không copy mã ZIP trực tiếp |
+| Thông báo/Zalo Business/nhắc hạn/gia hạn | `references/notify-contract.md` |
+| Lớp đẳng cấp (tốc độ/phím tắt/autosave/offline/onboarding/báo cáo so kỳ/bảo mật) | `references/polish-contract.md` — soi ở verify cuối |
+| **Backend/server pattern** (middleware chain, scopeWhere, audit, cấp mã atomic, webhook idempotent, notify pipeline + cron, R2 quyền ảnh, AI tool-calling, offline sync, optimistic lock, backup) | `references/backend-contract.md` — đọc ở PHA 3 và PHA 5 |
+| **Sổ trường dữ liệu (Field Ledger)** — mỗi bảng 1 ledger, mỗi trường 1 dòng 9 cột; PHA 5 dịch máy móc thành code | `references/field-ledger.md` — artifact BẮT BUỘC của PHA 3 |
+| Chi tiết thuận tiện người vận hành (nhập nhanh, tìm 4 số cuối SĐT, dòng tổng ghim, queue duyệt, gộp trùng…) | `references/operator-convenience.md` — rà ở PHA 5, PR ghi số mục đạt |
+| Test máy móc từ Field Ledger + pattern backend (counter race, RLS bypass, webhook idempotent, lock 409…) | `references/testing-contract.md` — chạy ở PHA 6 |
+
+Các file này cùng `templates/frontend-kit/` là "screen contract": BRD hoặc code thiếu mục áp dụng = chưa qua cổng UI.
 
 ---
 
+## PHA 1 — INTAKE & NGHIÊN CỨU (diện rộng kiểu Deep Research, không tự bịa)
+- **Nghiên cứu web (BẮT BUỘC)**: theo phương pháp `references/nghiep-vu-research-pack.md` — 5 lớp từ khóa (nghiệp vụ bản địa / pháp lý / đối thủ / tiếng người dùng / best practice EN); từ khóa cụ thể từng ngành tra bảng "Research pack" cuối file `appweb-frontend/references/industries-*.md` tương ứng. **Tối thiểu 10 nguồn rải đủ 5 lớp** về: nghiệp vụ chuẩn ngành, cấu trúc CSDL tối ưu, lỗi thiết kế thường gặp, chuẩn API RESTful, UX hệ thống đầu ngành. Ghi **Nhật ký tra cứu** nguồn → sự thật rút được.
+- **Xoáy nỗi đau + mổ tài liệu khách**: pain-drill 4 nấc; khách đưa file Excel/tài liệu → **mổ đủ 7 lát cắt** (sheet→entity, công thức→rule, màu tô→trạng thái ngầm, pivot→báo cáo, dữ liệu bẩn→validation…) — cả hai trong `nghiep-vu-research-pack.md`; đầu ra là bảng "Sheet/cột → Entity → Rule → Câu hỏi mở" đính vào BRD.
+- **Khảo sát cục bộ**: liệt kê thư mục / grep / đọc file kiểm tra cấu trúc, cấu hình, migrations hiện có; **tra `app-inventory.md`** xem nghiệp vụ tương tự đã làm ở app nào — tận dụng làm mẫu hoặc phát hiện việc thật là nhân bản (→ `kinh-doanh-app`).
+- **Làm rõ yêu cầu**: chốt vấn đề cốt lõi, đối tượng dùng chính, ngữ cảnh vận hành, cách xử lý thủ công hiện tại. Câu hỏi gom hỏi theo lô (Kỷ luật #2).
+- **Chốt TIER sớm** (chi phối mọi pha sau): theo `RULES.md` §B + ADR-001 §4 — `shared` (mặc định) hay `isolated` (CHỈ dữ liệu cư dân/công an, phải có lý do ghi vào BRD).
+- **Việc ĐƯỢC LÀM**: chạy tool tìm kiếm web/đọc trang; liệt kê/grep/đọc file cục bộ; đặt câu hỏi làm rõ (theo lô).
+- **Việc CẤM LÀM**: viết BRD khi chưa đủ 3 lượt tìm kiếm + 10 nguồn; sửa bất kỳ file nguồn nào; chạy scaffold/build/dev.
+- **Cổng 1**: đạt ĐỦ "Cổng chất lượng research" (§4 `nghiep-vu-research-pack.md` — định nghĩa chi tiết của cổng, hai nơi là MỘT) + tóm tắt 3-5 dòng định hình bài toán + Nhật ký ≥10 nguồn đủ 5 lớp + **scorecard tự chấm** → user đồng ý rõ ràng mới đi tiếp.
 
+## PHA 2 — BRD (đặc tả 360° "A làm như này, B làm như kia" đến từng component)
 
-
-
-## PHA 1 — INTAKE & NGHIÊN CỨU (Nghiên cứu diện rộng kiểu Deep Research, không tự bịa)
-> **Quy ước gọi tên tool (trường tồn):** skill này mô tả **NĂNG LỰC**, không khóa vào tên tool của một agent cụ thể — tên tool đổi theo agent/thời kỳ (Claude Code: WebSearch/WebFetch/Grep/Glob/Read; agent khác: search_web/browser_subagent/grep_search/list_dir/view_file…). Dùng đúng tool tương ứng của agent đang chạy.
-- **Nghiên cứu chuyên sâu trên Web (Domain & Technical Research - BẮT BUỘC)**:
-  - Khi nhận đề bài mới hoặc thêm tính năng lớn, AI **bắt buộc** dùng năng lực *tìm kiếm web diện rộng* + *đọc kỹ từng trang nguồn* của agent đang chạy.
-  - **Research theo phương pháp `references/nghiep-vu-research-pack.md`**: 5 lớp từ khóa (nghiệp vụ bản địa / pháp lý / đối thủ / tiếng người dùng / best practice EN) — từ khóa CỤ THỂ từng ngành tra ở bảng "Research pack" cuối file `appweb-frontend/references/industries-*.md` tương ứng.
-  - **Phải tìm kiếm và tham khảo thông tin từ tối thiểu 10 nguồn tài liệu/trang web khác nhau, rải đủ 5 lớp** về: nghiệp vụ chuẩn ngành, cấu trúc cơ sở dữ liệu tối ưu, lỗi thiết kế thường gặp, tiêu chuẩn API RESTful, và UX của các hệ thống đầu ngành.
-- **Xoáy nỗi đau + mổ tài liệu khách**: phỏng vấn theo pain-drill 4 nấc và nếu khách đưa file Excel/tài liệu thì **mổ đủ 7 lát cắt** (sheet→entity, công thức→rule, màu tô→trạng thái ngầm, pivot→báo cáo, dữ liệu bẩn→validation…) — cả hai kỹ thuật trong `references/nghiep-vu-research-pack.md`; đầu ra là bảng "Sheet/cột → Entity → Rule → Câu hỏi mở" đính vào BRD.
-- **Khảo sát mã nguồn cục bộ (Local Codebase Research)**:
-  - Đồng thời dùng năng lực *liệt kê thư mục / grep nội dung / đọc file* để kiểm tra thực tế cấu trúc thư mục, tệp cấu hình, database migrations hiện có của dự án.
-- **Làm rõ yêu cầu**: Trao đổi chi tiết với user cho đến khi làm rõ: vấn đề cốt lõi cần giải quyết là gì, đối tượng sử dụng chính là ai, ngữ cảnh vận hành ra sao và cách họ đang xử lý thủ công hiện tại.
-- **Việc ĐƯỢC LÀM**:
-  - [ ] Chạy tool tìm kiếm web / đọc trang để nghiên cứu tài liệu/best practices trên Internet.
-  - [ ] Chạy tool liệt kê thư mục / grep / đọc file để khảo sát mã nguồn cục bộ.
-  - [ ] Đặt câu hỏi trong chat để làm rõ yêu cầu.
-- **Việc CẤM LÀM**:
-  - [ ] CẤM viết BRD nếu chưa chạy tối thiểu 3 lượt tìm kiếm web và đọc tối thiểu 10 nguồn thông tin khác nhau.
-  - [ ] CẤM chỉnh sửa bất kỳ tệp tin nguồn nào của app.
-  - [ ] CẤM chạy các lệnh scaffold, build, dev.
-- **Cổng 1**: đạt ĐỦ "Cổng chất lượng research" (§4 của `references/nghiep-vu-research-pack.md` — đây là định nghĩa chi tiết của cổng này, hai nơi là MỘT cổng) + viết tóm tắt 3-5 dòng định hình bài toán kèm Nhật ký tra cứu ≥ 10 nguồn rải đủ 5 lớp, nhận được sự đồng ý rõ ràng từ user mới được đi tiếp.
-
-## PHA 2 — BRD (Đặc tả yêu cầu nghiệp vụ 360 độ không góc chết)
-Bắt buộc phải tạo hoặc viết lại tài liệu `<App>/docs/BRD.md` (đối với app mới hoặc module lớn) theo cấu trúc chuẩn 360 độ nghiêm ngặt sau. **CẤM VIẾT CHUNG CHUNG HOẶC TÓM TẮT KHÁI QUÁT. PHẢI ĐẠT ĐỘ CHI TIẾT ĐỂ LẬP TRÌNH ĐƯỢC NGAY KHÔNG CẦN HỎI LẠI:**
-
-### 🧱 TIÊU CHUẨN ĐẶC TẢ NGHIỆP VỤ BRD FULL-SCOPE (CẤM VIẾT QUA LOA)
-
-*   **Nguyên tắc Bao phủ Toàn bộ (Full-Scope End-to-End)**: Khi viết BRD cho bất kỳ dự án nào, AI bắt buộc phải chủ động thiết kế và đưa ra các nghiệp vụ bổ trợ cần thiết để tạo thành một giải pháp phần mềm chuyên nghiệp hoàn chỉnh ngay từ đầu. Tuyệt đối không đợi người dùng/khách hàng phải yêu cầu thêm mới bổ sung. Các nghiệp vụ bổ trợ bắt buộc phải có trong BRD bao gồm:
-    1.  **Quản lý phân quyền & Tài khoản người dùng**: Quản lý hồ sơ cá nhân, đổi mật khẩu, quản lý nhân viên (Roles & permissions), phân tầng truy cập dữ liệu (Row-level security).
-    2.  **Thùng rác & Bất biến tài chính (Soft-delete & financial logs)**: Bắt buộc cơ chế soft-delete (`deleted_at`) cho bản ghi thường, cấm xóa cứng bản ghi tài chính/giao dịch/dân cư.
-    3.  **Nhật ký hoạt động (Audit log)**: Ghi log mọi hành động nhạy cảm (ai làm gì, thời gian nào, giá trị trước và sau).
-    4.  **Báo cáo và thống kê thông minh**: Dashboard số liệu động, biểu đồ trực quan, bộ lọc đa chỉ mục, xuất/nhập Excel.
-    5.  **Thông báo và ca làm việc (Shift/Notification management)**: Gửi thông báo in-app, cảnh báo hết hạn, quản lý chấm công/ca kíp (đối với app có nhân sự).
-    6.  **Mã vạch cho hàng hóa – tồn kho**: app có sản phẩm/tồn kho bắt buộc có trường barcode + quét mã (súng quét & camera, cả QR lẫn 1D) ở nhập/xuất/kiểm kê/POS — spec chi tiết ở `references/screen-catalog-contract.md` mục Inventory.
-    7.  **Kanban/Pipeline**: dữ liệu chảy theo giai đoạn (khách hàng/lead, công đoạn sản xuất, đơn hàng, việc giao nhân viên) bắt buộc có view kanban kéo-thả song song với bảng — spec ở `references/screen-catalog-contract.md` mục Kanban/Pipeline.
-    8.  **Tích hợp AI**: mỗi app tối thiểu 1 điểm AI hữu dụng thật (hỏi đáp dữ liệu / soạn thảo / gợi ý); trợ lý hỏi đáp PHẢI query database thật để trả lời và đúng phân quyền người hỏi (tool-calling theo session, hoặc SQL read-only + scope server tự chèn); output AI ghi/gửi luôn là bản nháp người duyệt — spec ở `references/screen-catalog-contract.md` mục Tích hợp AI.
-    9.  **Layout 3 cột kiểu Codex (list–detail–context) — 100% màn hình BẢNG desktop, không ngoại lệ**: bấm dòng → bảng co cột trái + chi tiết cột giữa + ngữ cảnh/AI cột phải; hàng đợi duyệt/CSKH/đối soát xử lý xong tự nhảy bản ghi kế — spec ở `references/screen-catalog-contract.md` mục Layout 3 cột.
-    10. **Ảnh chụp – chữ ký – QR sinh mã**: rà bảng điểm-chụp-bắt-buộc (ảnh sản phẩm, chân dung nhân sự/hồ sơ người, ảnh bằng chứng gắn chứng từ thu-chi/nhập-xuất, proof-of-delivery, trước/sau dịch vụ, tình trạng tiếp nhận, sự cố, selfie chấm công); chữ ký tay cho bàn giao/nhận tiền; VietQR khi có thu tiền + QR trên mọi phiếu in; **OCR & parse tập tin gợi ý điền** (CCCD, hóa đơn giấy, danh thiếp, bảng kê NCC, text dán từ Zalo → prefill bản nháp) — spec chi tiết ở `references/media-capture-contract.md`.
-    11. **In ấn**: hóa đơn máy in nhiệt 58/80mm (POS bắt buộc, in tự động sau thanh toán), phiếu A4/A5 có khu chữ ký + số chứng từ + QR + tiền bằng chữ, tem mã vạch in hàng loạt — spec ở `references/print-contract.md`.
-    12. **Nhắc & nhắn khách đa kênh**: in-app + Web Push + **cổng nối Zalo Business (OA/ZNS) BẮT BUỘC có ở mọi app** (Settings kết nối, adapter chung, chưa nối vẫn chạy) + SMS/email tùy chọn; nhắc T-7/T-3/T-1 hết hạn, nhắc lịch hẹn, nhắc nợ; chu kỳ–hạn–**gia hạn 1 chạm** — spec ở `references/notify-contract.md`.
-    13. **Mã sinh tự động MỌI loại** (mã KH/SP/đơn/phiếu/nhân viên/hợp đồng): ô mã tự điền sẵn — người dùng không phải nghĩ mã; chứng từ cấp số lúc lưu, hủy giữ số; server cấp số duy nhất — spec ở `references/screen-catalog-contract.md` mục Mã & đánh số.
-    14. **Calendar view** Ngày/Tuần/Tháng, desktop kéo-thả dời hẹn, khi app có lịch/phòng/ca — spec ở `references/screen-catalog-contract.md` mục Calendar.
-    15. **Tiện VN + niềm tin dữ liệu**: SĐT bấm gọi + chat Zalo, địa chỉ 2 cấp mới + mở Maps, tìm không dấu; nút xuất TOÀN BỘ dữ liệu trong Settings; [TÍCH HỢP] đối soát ngân hàng tự động khớp VietQR; biểu đồ thống nhất theo token — spec ở `references/screen-catalog-contract.md` mục Tiện ích VN.
-    16. **Lớp tự động điền (smart defaults)**: mỗi form kèm bảng autofill trong BRD — chọn đối tượng → tự điền diễn giải + tài khoản đích/đối ứng theo map Settings; chọn SP → giá/thuế/ĐVT; phiếu thu → số còn nợ; ngày/kỳ/người lập/chi nhánh/mã tự điền sẵn; nhớ lựa chọn lần trước theo user; autofill không đè ô user đã sửa tay — spec ở `references/form-workflow-contract.md` mục Lớp tự động điền. Link field kiểu ERPNext: thiếu là `+ Thêm mới` mở FORM GỐC đầy đủ, lưu xong quay về đúng form đang nhập với giá trị đã chọn sẵn, nested nhiều cấp.
-    17. **Lớp đẳng cấp (polish)**: phản hồi <100ms + virtualize + prefetch; micro-interaction có chủ đích + beep/rung khi quét; phím tắt toàn app + Ctrl+K hành động; autosave draft form + chống sửa đè nhau; hàng đợi offline (POS bán được khi mất mạng); setup wizard lần đầu + dữ liệu mẫu 1 nút tạo/xóa; KPI so sánh kỳ + drill-down 100% + báo cáo tự động gửi chủ qua Zalo; che số nhạy cảm + quản lý phiên + 2FA owner — spec + checklist verify ở `references/polish-contract.md`.
-*   **Nguyên tắc "Giao diện thật, không placeholder" (No UI Placeholders)**:
-    *   Tất cả các đặc tả màn hình (MVP Screens) phải mô tả chi tiết 100% các component được sử dụng, các trạng thái rỗng (empty state 3 trạng thái), skeleton loader khớp cấu trúc dữ liệu, các nút bấm inline action, các popup confirm, thông báo lỗi bằng tiếng Việt. Không dùng các cụm từ "sau này sẽ cập nhật", "hình ảnh tượng trưng", hoặc "dùng dữ liệu giả".
-
-1. **Vấn đề (Problem)**: Mô tả rõ ràng thực trạng, nỗi đau thực tế của người dùng và lý do tại sao hệ thống/tính năng này cần tồn tại.
-2. **Mục tiêu (Goal)**: Nêu rõ các kết quả định lượng cần đạt được, các quy tắc nghiệp vụ bất biến (ví dụ: dữ liệu của người ở lưu vết vĩnh viễn, tuyệt đối không được xóa cứng để phục vụ công tác xác minh sau này).
-3. **Actor & Vai trò (Actor & Roles)**: Bảng định nghĩa chi tiết vai trò của từng tác nhân, mô tả nhiệm vụ, phạm vi dữ liệu được phép thấy (row-level scope) và quyền thao tác (read/write).
-4. **Thực thể dữ liệu (Entities & Fields) — YÊU CẦU CHI TIẾT TỪNG TRƯỜNG**:
-   - CẤM chỉ liệt kê tên trường chung chung kiểu `products(id, name, price)`.
-   - **Bắt buộc** ghi rõ cấu trúc bảng dưới dạng bảng chi tiết gồm các cột: Tên trường, Kiểu dữ liệu chính xác (TEXT, INTEGER, REAL, etc. tương thích SQLite/D1), Khóa (Primary/Foreign Key/Unique), Ràng buộc (Nullable, Default, Auto-increment), logic kiểm tra dữ liệu ở server (Zod schema tương ứng), và mô tả ý nghĩa nghiệp vụ.
-   - Nêu rõ các trạng thái dẫn xuất (ví dụ: trạng thái sức khỏe học viên tự tính toán từ số ngày nghỉ).
-5. **Luồng nghiệp vụ (Business Flows)**: Mô tả trình tự các bước nghiệp vụ diễn ra trong thực tế từ lúc bắt đầu cho đến khi hoàn thành (ví dụ: Báo người mới đến -> Đăng ký tạm trú ngoài app -> Xác nhận trên app -> Báo rời đi -> Xác nhận xóa khỏi dữ liệu dân cư). Mô tả chi tiết cách xử lý khi có lỗi hoặc ngoại lệ xảy ra ở từng bước.
-6. **Bảo vệ quyền & ma trận quyền (Permission Matrix) — YÊU CẦU CHI TIẾT API ENDPOINT**:
-   - CẤM chỉ tick/cross chung chung hoặc ghi tên action mơ hồ.
-   - **Bắt buộc** khai báo rõ ràng: HTTP Method (`GET`, `POST`, `PUT`, `DELETE`), API Endpoint cụ thể (ví dụ: `/api/occupants/report-arrival`), cách Backend xác thực phiên (Session/Role), và logic kiểm tra Row-Level Security ở Backend (ví dụ: `WHERE tenant_id = session.tenant_id` hoặc chỉ cho phép Staff tạo đơn trong ca đang mở của chính mình). Chặn quyền tuyệt đối ở tầng Backend/Server-side chứ không chỉ ẩn nút ở giao diện Frontend.
-7. **Thông số màn hình (MVP Screens)**: Danh sách chi tiết các màn hình cần có tương ứng với từng vai trò người dùng (Ví dụ: Landlord thấy màn hình quản lý nhà trọ của mình, Owner thấy Dashboard tổng hợp toàn địa bàn). Đối với mỗi màn hình, phải chỉ rõ bố cục riêng biệt cho Desktop (ví dụ: Sidebar co giãn được, bảng dữ liệu đầy đủ cột) và Mobile (ví dụ: BottomNav có FAB nhô cao, card list thay cho bảng, FormDrawer dạng full-screen). BẮT BUỘC đối chiếu `references/frontend-360-contract.md` và các contract liên quan; ví dụ bảng phải ghi rõ cột checkbox/STT/ảnh/action workflow, form phải ghi rõ field link kiểu ERPNext và nút bước tiếp theo.
-8. **Ngoài phạm vi (Out of Scope)**: Ghi rõ những tính năng, hệ thống tích hợp bên ngoài hoặc tự động hóa chưa làm ở phiên bản hiện tại để giới hạn rõ kỳ vọng.
-9. **Ràng buộc đã chốt (Decided)**: Các tham số cài đặt cứng, ngưỡng thời gian cảnh báo (ví dụ: cảnh báo đỏ nếu quá 3 ngày từ ngày đến mà chưa đăng ký tạm trú), logic tự động điền mặc định.
-- **Việc ĐƯỢC LÀM**:
-  - [ ] Tạo hoặc chỉnh sửa tệp tin `<App>/docs/BRD.md`.
-  - [ ] Thêm/sửa các file tài liệu nghiệp vụ phụ trợ trong thư mục `docs/`.
-- **Việc CẤM LÀM**:
-  - [ ] CẤM viết code JS/TS/Python.
-  - [ ] CẤM chạy các lệnh cài đặt thư viện (`npm install`).
-- **Cổng 2**: Tài liệu BRD được tạo/cập nhật đầy đủ 9 phần trên với chi tiết cấu trúc trường dữ liệu, cụ thể hóa API endpoint hẹp và giao diện desktop/mobile tách biệt, đã được user phê duyệt.
-
-
-
+Tạo/viết lại `<App>/docs/BRD.md` **đúng khuôn `references/brd-writing-guide.md`** — file đó là ĐỊNH NGHĨA chi tiết của pha này, đọc TRƯỚC khi viết. Tinh thần: **CẤM viết chung chung/tóm tắt khái quát; chuẩn nghiệm thu là một AI/dev khác chưa từng gặp khách đọc xong code đúng không cần hỏi lại.** Cụ thể guide bắt buộc:
+- **Nhật ký đọc contract** (guide §0, TRƯỚC TIÊN, trước khi viết bất kỳ mục nào): đọc đủ MỌI contract liên quan + điền bảng, mỗi dòng có rule cụ thể trích dẫn — "đã đọc, ổn" không được tính; luật có sẵn trong `references/` không có nghĩa tự động được áp nếu không dừng lại đọc.
+- Đủ **11 mục** đúng thứ tự (Assumptions & Câu hỏi mở → Problem → Goal → Actor → Entities → Flows → Permission Matrix → MVP Screens → Out of Scope → Decided → Định danh sản phẩm).
+- **Danh sách nghiệp vụ bắt buộc** (guide §2: phân quyền, thùng rác & bất biến tài chính, audit log, báo cáo, thông báo/ca, barcode, kanban, AI, 3 cột, media/chữ ký/QR, in ấn, nhắc đa kênh, mã tự sinh, calendar, tiện VN, autofill, polish, lịch sử & vòng đời, **danh mục dùng chung — ƯU TIÊN HÀNG ĐẦU, rà TRƯỚC bảng field entity**) — rà TỪNG mục, ghi kết luận áp-dụng-ở-đâu / loại-vì-sao. Không đợi khách đòi.
+- Mỗi luồng nghiệp vụ = **kịch bản per-actor** từng bước (Ai → làm gì ở màn/component nào → hệ thống làm gì → ai thấy gì tiếp) + nhánh lỗi từng bước (guide §3).
+- Mỗi màn hình = **Screen Spec Card** đủ 6 khối: định danh / layout desktop-mobile riêng / bảng component đến từng component nhỏ nhất / bảng hành động (nút → API → validate → toast/lỗi) / bảng autofill / 7 trạng thái màn hình (guide §4).
+- Mỗi entity = bảng field đủ cột kiểu D1 + khóa + ràng buộc + Zod + ý nghĩa (guide §5); ma trận quyền theo TỪNG endpoint, cách ly khách↔khách vật lý theo ADR-001 (guide §6).
+- **Việc ĐƯỢC LÀM**: tạo/sửa `<App>/docs/BRD.md` + tài liệu nghiệp vụ phụ trợ trong `docs/`.
+- **Việc CẤM LÀM**: viết code JS/TS/Python; chạy `npm install`.
+- **Cổng 2**: **Scorecard Cổng 2** (guide §7) toàn ✅ — dán vào cuối BRD và tin nhắn xin duyệt — + user phê duyệt.
 
 ## PHA 3 — THIẾT KẾ KỸ THUẬT CHI TIẾT
-- **Data Model**: Thiết kế cấu trúc các bảng SQL tương thích với các thực thể trong BRD. Xác định rõ khóa ngoại, ràng buộc UNIQUE bảo vệ trùng lặp (ví dụ: `payment_webhooks.event_id`).
-- **API Spec**: Tài liệu hóa các endpoint RESTful và payloads tương ứng. Đảm bảo phân quyền chi tiết tới từng API endpoint dựa trên ma trận quyền ở BRD.
-- **Server patterns theo `references/backend-contract.md`**: kê đủ checklist PHA 3 cuối file đó — bảng hạ tầng (audit_logs, counters, files, notifications, message_log, ai_logs, payment_webhooks), middleware chain + helper scopeWhere/audit, 3 cron (nhắc hạn/báo cáo/backup), danh sách AI tool phủ ≥80% nghiệp vụ, /api/sync nếu có POS.
-- **UI Component Architecture**: Lên kế hoạch sử dụng các components của shadcn/ui. Đảm bảo thiết kế riêng biệt cho Mobile (BottomNav có nút FAB `h-14 w-14` nhô cao ở chính giữa thanh nav) và Desktop (Sidebar thu gọn được). Thiết kế phải map từng màn hình vào contract trong `references/`: bảng theo `data-table-contract.md`, form theo `form-workflow-contract.md`, mobile/PWA theo `mobile-pwa-contract.md`, màn lõi theo `screen-catalog-contract.md`.
-- **Preset ngành — KHÔNG đoán màu/logo/tab**: tra entry ngành trong `appweb-frontend/references/industry-design-registry.md` (+ file `industries-*.md`) → chốt primary/secondary/accent, logo recipe, 4 tab BottomNav + FAB, 4 dashboard card, thuật ngữ. Ngành chưa có entry → derive theo registry §5 và ghi sổ TRƯỚC khi thiết kế. Trình tự lắp UI khi sang PHA 5 theo `appweb-frontend/references/ui-build-steps.md` (căn lề, lưới, thứ tự màn, 7 trạng thái).
-- **Việc ĐƯỢC LÀM**:
-  - [ ] Tạo hoặc sửa đổi các file tài liệu thiết kế hệ thống.
-  - [ ] Viết sẵn nội dung file migration SQL (dạng văn bản, chưa thực thi).
-- **Việc CẤM LÀM**:
-  - [ ] CẤM chạy scaffold hoặc thực thi database migration.
-  - [ ] CẤM viết bất kỳ dòng code React/Hono/Frappe nào.
-- **Sổ trường dữ liệu**: lập Field Ledger cho MỌI bảng theo `references/field-ledger.md` (mỗi trường 1 dòng đủ 9 cột + state machine cho bảng có status) — đây là artifact chính của pha này; PHA 5 chỉ được code đúng theo ledger.
-- **Cổng 3**: Field Ledger đủ mọi bảng + các API route + logic kiểm tra quyền ở server xác định rõ trước khi gõ dòng code đầu tiên.
+- **Data Model (theo tier ADR-001):** bảng SQL từ entity BRD; khóa ngoại + UNIQUE chống trùng (vd `payment_webhooks.event_id`).
+  - **`shared` (mặc định):** MỌI bảng của app (kể cả auth/nền) sống trong **D1 CỦA KHÁCH** — tiền tố `<app>_*` (vd `ketoan_*`) để nhiều app cắm chung 1 DB khách không đụng tên (ADR §5.1). KHÔNG tách "platform DB" trong app: metadata vận hành (tenants/subscriptions/license…) là của PlatformAdmin.
+  - **`isolated`:** giữ mô hình DB riêng/khách, không bắt buộc tiền tố.
+- **Data-access layer bắt buộc (ADR §5.2, tier `shared`):** KHÔNG route nào gọi D1 REST trực tiếp — mọi truy vấn qua 1 layer đã bind `customer_db_uuid` (resolve theo session, **fail-closed**). Transport swappable (D1 REST ↔ WFP-binding) không đổi code nghiệp vụ; token chỉ scope D1, chỉ nằm trong layer. Soi bản mẫu tenancy-kit ở app mẫu hiện hành (tra `app-inventory.md`).
+- **API Spec**: endpoint RESTful + payload; phân quyền tới từng endpoint theo ma trận BRD.
+- **Server patterns theo `references/backend-contract.md`**: kê đủ checklist PHA 3 cuối file — bảng hạ tầng (audit_logs, counters, files, notifications, message_log, ai_logs, payment_webhooks), middleware chain + scopeWhere/audit, 3 cron (nhắc hạn/báo cáo/backup), danh sách AI tool phủ ≥80% nghiệp vụ, `/api/sync` nếu có POS.
+- **UI Component Architecture**: map từng màn vào contract (`data-table` / `form-workflow` / `mobile-pwa` / `screen-catalog`); Desktop sidebar thu gọn / Mobile BottomNav + FAB `h-14 w-14` nhô cao.
+- **UI = kit + palette KeToan DÙNG CHUNG (KHÔNG chọn màu theo ngành)**: nguyên hệ token Toka/KeToan (primary `#1B4DFF`, đủ light/dark — nguồn DUY NHẤT: `templates/frontend-kit/rules/design-tokens-contract.md` mục "Kairo shared palette"). Tra `appweb-frontend/references/industry-design-registry.md` (+ `industries-*.md`) CHỈ để chốt phần còn được khác theo ngành: **icon/logo + 4 tab BottomNav + FAB + 4 dashboard card + thuật ngữ + màn đặc thù + seed**. Ngành chưa có entry → derive theo registry §5. Trình tự lắp UI ở PHA 5 theo `appweb-frontend/references/ui-build-steps.md`.
+- **Sổ trường dữ liệu**: lập **Field Ledger** cho MỌI bảng theo `references/field-ledger.md` (9 cột + state machine cho bảng có status) — artifact chính của pha; PHA 5 chỉ được code đúng theo ledger.
+- **Việc ĐƯỢC LÀM**: tạo/sửa tài liệu thiết kế; viết sẵn nội dung migration SQL (văn bản, chưa thực thi).
+- **Việc CẤM LÀM**: chạy scaffold/migration; viết code React/Hono.
+- **Cổng 3**: Field Ledger đủ mọi bảng + API route + logic quyền server xác định rõ + **scorecard tự chấm** — trước khi gõ dòng code đầu tiên.
 
 ## PHA 4 — SCAFFOLD (app mới) / chuẩn bị nhánh (app cũ)
-- **App mới — 1 lệnh sinh khung:** `mkdir <App> && cd <App> && node ../templates/scaffold.mjs <slug-kebab> "<Tên App>"` → ra cấu trúc chuẩn (`src/frontend/` + `src/worker/` Hono `/api/health` thật, wrangler 2-DB, tsconfig, vite, migrations, docs stub) **kèm sẵn cổng chặn** (verify.mjs + CI + .gitignore). Rồi: `npm install` → `npx shadcn init` → `wrangler d1 create <slug>-platform/-customer` điền `database_id`. Chi tiết: xem `scaffold-checklist.md` (cùng thư mục skill này). **App mẫu KIẾN TRÚC để soi code thật:** tra mục "App mẫu" trong `appweb-ecosystem/references/app-inventory.md` — đó là nơi DUY NHẤT ghi tên app mẫu hiện hành (ảnh chụp 2026-07: `KeToan`; crudFactory lấy từ `QuanLyLuuTru`). **LƯU Ý:** dù soi app mẫu nào, phần cổng chặn (verify/CI) luôn lấy từ `templates/` (scaffold.mjs đã kèm sẵn) — app mẫu có thể thiếu gate, đừng copy nguyên trạng thái thiếu.
-- **App CÓ SẴN chưa có cổng chặn — 1 lệnh kích hoạt:** `cd <App> && node ../templates/activate-gates.mjs` (idempotent: copy `verify.mjs`→`scripts/`, thêm script `verify`, đảm bảo `.gitignore` chặn secret, thêm `.github/workflows/`). Không tự git init/commit — in ra bước git để người quyết. Thủ công tương đương: `CONTRIBUTING.md` mục 5.
-- **App cũ, làm việc mới:** `git switch -c feat/<việc>` (nếu chưa git → xem CONTRIBUTING mục 5, **hỏi user trước khi git init app khách thật**).
-- **Việc ĐƯỢC LÀM**:
-  - [ ] Chạy lệnh scaffold/kích hoạt cổng chặn.
-  - [ ] Chạy `npm install` và các lệnh CLI của shadcn.
-  - [ ] Chạy các lệnh wrangler tạo database/bucket.
-  - [ ] Tạo file `.env.local` chứa các secret local và thêm nó vào `.gitignore`.
-  - [ ] Khởi tạo repo git cục bộ và thực hiện commit ban đầu.
-- **Việc CẤM LÀM**:
-  - [ ] CẤM commit file `.env.local` hoặc `.dev.vars` chứa secrets lên git.
-  - [ ] CẤM code logic nghiệp vụ của app.
-- **Cổng 4**: Có nhánh + `npm run verify` chạy được (dù còn WARN test/lint).
+- **App mới — 1 lệnh sinh khung:** `mkdir <App> && cd <App> && node ../templates/scaffold.mjs <slug-kebab> "<Tên App>"` → cấu trúc chuẩn (`src/frontend/` + `src/worker/` Hono `/api/health` thật, wrangler, tsconfig, vite, migrations, docs stub) **kèm sẵn cổng chặn** (verify.mjs + CI + .gitignore). Scaffold đọc dependency đã pin từ `templates/scaffold-dependencies.json`; `npm install` sinh lockfile, kiểm `npm run check && npm run build`, commit lockfile trước khi thêm shadcn/component. Không copy manifest từ app/ZIP khác. Chi tiết: `scaffold-checklist.md` (cùng thư mục skill).
+  - ⚠️ **KHOẢNG LỆCH TOOLING ↔ ADR-001 (đừng bỏ qua):** `scaffold.mjs` HIỆN vẫn sinh khung **2-D1 single-tenant CŨ** (`PLATFORM_DB` + `CUSTOMER_DB`); `templates/tenancy-kit` (deliverable P0 của ADR) **CHƯA có**. Nghĩa là: app **`isolated`** → output scaffold ĐÚNG, cứ dùng (`wrangler d1 create` điền id). App **`shared`** (mặc định) → output scaffold **KHÔNG phải kiến trúc đích**: (a) **BÁO user** đang chạm khoảng lệch P0; (b) lấy tenant resolver + data-access layer từ bản mẫu tenancy-kit của app mẫu hiện hành (tra `app-inventory.md` — KHÔNG viết tay lệch bản mẫu); (c) D1/khách do provisioning control-plane tạo — KHÔNG `wrangler d1 create <slug>-customer` per-app; (d) phối hợp lộ trình di trú ADR §7.
+  - **UI:** clone kit + palette KeToan (Toka) qua `appweb-frontend` + `platform-kit`; KHÔNG tự đặt màu (PHA 3).
+  - **App mẫu KIẾN TRÚC soi code thật:** tra mục "App mẫu" trong `appweb-ecosystem/references/app-inventory.md`. Cổng chặn (verify/CI) luôn lấy từ `templates/` — app mẫu có thể thiếu gate, đừng copy trạng thái thiếu.
+- **App CÓ SẴN chưa có cổng chặn:** `cd <App> && node ../templates/activate-gates.mjs` (idempotent). Không tự git init/commit — in ra bước git để người quyết. Thủ công: `CONTRIBUTING.md` mục 5.
+- **App cũ, việc mới:** `git switch -c feat/<việc>` (chưa git → CONTRIBUTING mục 5, **hỏi user trước khi git init app khách thật**).
+- **Việc ĐƯỢC LÀM**: chạy scaffold/activate-gates; `npm install` + shadcn CLI; wrangler tạo tài nguyên (theo tier ở trên); tạo `.env.local` (đã trong `.gitignore`); git init + commit đầu.
+- **Việc CẤM LÀM**: commit `.env.local`/`.dev.vars` lên git; code logic nghiệp vụ.
+- **Cổng 4**: có nhánh + `npm run verify` chạy được (dù còn WARN test/lint).
 
 ## PHA 5 — BUILD (theo RULES.md, không tự chế)
-- Đúng stack: shadcn/ui (lấy qua `npx shadcn add`, KHÔNG tự dựng lại) + TanStack Table + RHF/Zod + Recharts.
+- Đúng stack: shadcn/ui (`npx shadcn add`, KHÔNG tự dựng lại) + TanStack Table + RHF/Zod + Recharts.
 - Đủ rule UI SẮT: desktop/mobile tách biệt (BottomNav+FAB, form full-screen mobile, bảng→card mobile), Ctrl+K, dark mode 3 chế độ, skeleton, empty-state 3 trạng thái, xóa confirm+undo, lỗi tiếng Việt, format qua `shared/format.ts`, lazy-load lib nặng.
-- Đủ **Frontend contracts** trong `references/`: DataTable có selection rail/checkbox, cột dữ liệu 1 STT, cột dữ liệu 2 ảnh/admin chụp-tải ảnh, bulk action, inline workflow; form có link-field kiểu ERPNext và nút bước tiếp theo; mobile có BottomNav+FAB+PWA install/update; màn lõi đúng catalog.
-- Backend build đúng pattern `references/backend-contract.md`: mọi input qua Zod, error format chuẩn 1 kiểu, scope qua helper, audit cùng transaction, cấp mã qua counters atomic, webhook idempotent, adapter notify chung.
-- Permission enforce **ở SERVER** (không chỉ ẩn nút). Bản ghi nhạy cảm/cư dân: bất biến "không xóa cứng".
-- Commit nhỏ theo Conventional Commits trên nhánh. **KHÔNG commit thẳng `main`.**
-- **Việc ĐƯỢC LÀM**:
-  - [ ] Code logic Frontend React và Backend Hono.
-  - [ ] Chạy migration D1 cục bộ.
-  - [ ] Cài đặt các thư viện mới qua `npm install` (phải giải trình lý do).
-- **Việc CẤM LÀM**:
-  - [ ] CẤM tự ý viết lại các component cơ bản đã có trong shadcn/ui.
-  - [ ] CẤM hardcode các key/secrets vào codebase.
-  - [ ] CẤM commit trực tiếp lên nhánh `main`.
+- **Code đúng BRD + Field Ledger**: mỗi màn build đúng Screen Spec Card (BRD đã tách file — đọc đúng `docs/brd-screens/<slug>.md` của màn đang build, không cần mở cả BRD.md); mỗi field đúng dòng ledger — ledger nói gì code vậy, muốn khác phải sửa ledger trước (quay lại Cổng 3).
+- Đủ Frontend contracts: DataTable selection rail/STT/ảnh/bulk/inline workflow; form link-field ERPNext + nút bước tiếp theo + autofill; mobile BottomNav+FAB+PWA; màn lõi đúng catalog.
+- Backend đúng `backend-contract.md`: mọi input qua Zod, error format chuẩn 1 kiểu, scope qua helper, audit cùng transaction, cấp mã counters atomic, webhook idempotent, adapter notify chung.
+- Permission enforce **ở SERVER**. Bản ghi nhạy cảm/cư dân: bất biến "không xóa cứng".
+- Commit nhỏ Conventional Commits trên nhánh. **KHÔNG commit thẳng `main`.**
+- **Việc ĐƯỢC LÀM**: code React/Hono; migration D1 cục bộ; `npm install` lib mới (giải trình lý do).
+- **Việc CẤM LÀM**: tự viết lại component đã có trong shadcn/ui; hardcode key/secret; commit thẳng `main`.
 
 ## PHA 6 — VERIFY (cổng chặn cứng) + QA
-- Chạy `npm run verify` → **phải XANH mọi gate bắt buộc** (typecheck web+worker + build + secret-scan + audit không CRITICAL).
-- QA browser thật: luồng chính + **thử tài khoản quyền thấp + gọi thẳng API bypass UI** (biến thành integration test nếu có — `docs/TESTING_STRATEGY.md`).
-- Thêm test cho logic/permission/luồng mới theo Testing Strategy + **sinh test máy móc từ Field Ledger và bộ pattern trong `references/testing-contract.md`** (mỗi pattern có ví dụ đích danh — không cần sáng tạo).
-- **Việc ĐƯỢC LÀM**:
-  - [ ] Chạy lệnh `npm run verify` kiểm thử cục bộ.
-  - [ ] Viết và chạy các unit test, integration test, E2E test.
-  - [ ] Test quyền truy cập trực tiếp bằng các tool gọi REST API.
-- **Việc CẤM LÀM**:
-  - [ ] CẤM mở PR hoặc deploy nếu `npm run verify` báo đỏ bất kỳ cổng bắt buộc nào.
-- **Đối chiếu 16 nghiệp vụ bắt buộc** (danh sách ở PHA 2): rà từng mục áp dụng với app này — mục nào có nghiệp vụ mà thiếu là chưa qua cổng; chạy checklist cuối `references/polish-contract.md` và checklist PHA 3 của `references/backend-contract.md`.
-- **Bằng chứng UI**: chụp screenshot từng màn chính ở 390/412/768/1280 (theo luật tách desktop/mobile + autofix của `frontend-360-contract.md`) đính vào PR.
-- **Cổng 6**: Verify xanh + QA phân quyền đạt + đối chiếu 16 mục đủ + có bộ screenshot breakpoint. Đỏ/thiếu = quay lại pha 5, KHÔNG mở PR.
+- `npm run verify` → **XANH mọi gate bắt buộc** (typecheck web+worker + build + secret-scan + audit không CRITICAL).
+- QA browser thật: luồng chính + **tài khoản quyền thấp + gọi thẳng API bypass UI** (biến thành integration test — `docs/TESTING_STRATEGY.md`).
+- **Test cách ly cross-customer (BẮT BUỘC app `shared`, ADR §5.5)**: khách A KHÔNG BAO GIỜ resolve sang `customer_db_uuid` khách B; resolve sai/thiếu → **fail-closed**. Đưa vào gate `verify`, không chỉ QA tay. App `isolated` bỏ qua.
+- Test máy móc từ Field Ledger + bộ pattern `references/testing-contract.md` (mỗi pattern có ví dụ đích danh).
+- **Đối chiếu Danh sách nghiệp vụ bắt buộc** (`brd-writing-guide.md` §2): rà từng mục áp dụng — có nghiệp vụ mà thiếu là chưa qua cổng; chạy checklist cuối `polish-contract.md` + checklist PHA 3 của `backend-contract.md` + rà `operator-convenience.md` (PR ghi số mục đạt).
+- **Bằng chứng UI**: screenshot từng màn chính ở 390/412/768/1280 (luật tách desktop/mobile + autofix của `frontend-360-contract.md`) đính vào PR.
+- **Bằng chứng UI 4 luật trọng yếu (BẮT BUỘC TỪ ĐẦU, không được bỏ qua, không tự chấm bằng suy luận từ code)**: mở app THẬT trên browser — không phải đọc code rồi đoán — xác nhận bằng mắt + screenshot riêng cho từng mục áp dụng: (a) màn bảng bấm dòng có thật sự ra layout 3 cột (mục Layout 3 cột); (b) Kanban (nếu entity có) có thật sự mở dialog chip-lý-do khi đổi giai đoạn — thử cả board tần suất cao lẫn bước lùi/hủy (mục Kanban/Pipeline); (c) điểm AI trong form/bảng có thật sự RENDER đúng vị trí đã kê trong BRD, không chỉ tồn tại trong code (mục Tích hợp AI); (d) Detail page có thật sự có tab/khối Lịch sử đúng pattern, hiện đúng mốc + lý do đã chọn (mục Lịch sử & vòng đời entity). Màn không áp dụng mục nào → ghi rõ "không áp dụng — lý do", không được bỏ trống. Chi tiết kịch bản: `references/testing-contract.md` §3.
+- **Việc ĐƯỢC LÀM**: chạy verify; viết/chạy unit + integration + E2E test; test quyền bằng tool gọi REST trực tiếp.
+- **Việc CẤM LÀM**: mở PR/deploy khi `verify` đỏ bất kỳ gate bắt buộc nào.
+- **Cổng 6**: verify xanh + QA phân quyền đạt + (app `shared`) test cách ly xanh + đối chiếu nghiệp vụ bắt buộc đủ + bộ screenshot + **bằng chứng UI 4 luật trọng yếu đủ (thiếu = KHÔNG qua cổng dù mọi mục khác xanh hết)** + **scorecard tự chấm**. Đỏ/thiếu = quay lại PHA 5, KHÔNG mở PR.
 
 ## PHA 7 — DOCS + PR/RELEASE
-- Cập nhật **cùng lượt**: `AI_PROJECT_CONTEXT.md` + `PROJECT_STRUCTURE.md` + `changelog.md` của app. Tài nguyên mới (D1/R2/secret) → `.env.local` + note, KHÔNG file công khai.
+- Cập nhật **cùng lượt**: `AI_PROJECT_CONTEXT.md` + `PROJECT_STRUCTURE.md` + `changelog.md`. Tài nguyên mới (D1/R2/secret) → `.env.local` + note, KHÔNG file công khai.
 - Mở PR vào `main`, dán **Definition of Done** đã tick, CI xanh → merge (squash).
-- Release theo `docs/RELEASE_AND_OPS.md`: staging → smoke test → production → smoke test. Có tag + changelog + đường rollback.
-- **Việc ĐƯỢC LÀM**:
-  - [ ] Cập nhật các file tài liệu hệ thống.
-  - [ ] Đẩy code lên nhánh phụ, mở PR và dán DoD checklist.
-  - [ ] Chạy các lệnh deploy lên staging/production.
-  - [ ] Thực hiện backup dữ liệu từ xa.
-- **Việc CẤM LÀM**:
-  - [ ] CẤM deploy Production mà chưa thực thi sao lưu dữ liệu.
-  - [ ] CẤM hoãn việc viết tài liệu sang các đợt làm việc sau.
+- Release theo `docs/RELEASE_AND_OPS.md`: staging → smoke → production → smoke. Tag + changelog + đường rollback.
+- **Publish lên hub (app = sản phẩm bán được):** prod xanh → entry `app_catalog` (slug, tên, ngành, mô tả, icon) + bật `is_public`/`is_active` + entry registry ngành (icon/tab/thuật ngữ, KHÔNG màu); ghi `docs/KAIRO_PLATFORM_ROADMAP.md`. Bật app cho TỪNG khách = entitlement + chạy migration app vào D1 khách, **gate enforce ở server** (ADR §6) — việc của control-plane, chuyển skill `saas-platform`.
+- **Việc ĐƯỢC LÀM**: cập nhật docs; push nhánh phụ + PR + DoD; deploy staging/production; backup dữ liệu từ xa.
+- **Việc CẤM LÀM**: deploy Production chưa backup; hoãn tài liệu sang đợt sau.
 
 ---
 
-## CÁC BƯỚC HOÀN THIỆN THEO PHÂN LOẠI CÔNG VIỆC (KHÓA CỨNG CHI TIẾT)
+## Checklist chi tiết theo loại việc
 
-Để đảm bảo tính nhất quán và tốc độ, quy trình hoàn thiện được chia thành các luồng (paths) tương ứng với từng loại công việc. AI bắt buộc phải xác định đúng luồng và đi qua đầy đủ các bước nhỏ chi tiết (gates) dưới đây:
-
-### LUỒNG A: Tạo App Mới (New App)
-1. **Intake**:
-   - [ ] Phỏng vấn/hỏi rõ yêu cầu của user để chốt vấn đề thực tế cần giải quyết.
-   - [ ] Xác định đối tượng sử dụng chính (các vai trò) và luồng nghiệp vụ cốt lõi.
-   - [ ] Phác thảo sơ bộ wireframe/giao diện (đặc biệt là BottomNav mobile & FAB).
-2. **BRD**:
-   - [ ] Tạo file `<App>/docs/BRD.md` trong thư mục `docs/` của app mới.
-   - [ ] Liệt kê chi tiết: Actors, Entities & Fields, Happy Paths.
-   - [ ] Bắt buộc phải có **Permission Matrix** (ma trận phân quyền chi tiết cho từng loại vai trò).
-3. **Thiết kế kỹ thuật**:
-   - [ ] Xác định cấu trúc DB Schema: chia rõ dữ liệu dùng chung (Platform DB) và dữ liệu nghiệp vụ (Customer DB).
-   - [ ] Định nghĩa các API route RESTful (`GET/POST/PUT/DELETE /api/...`) và các middlewares (Auth, Permission, Audit Log).
-   - [ ] Thiết kế kiến trúc component frontend tương thích với mobile (chi tiết ở RULES.md).
-4. **Scaffold**:
-   - [ ] Tạo thư mục app và chạy lệnh: `node ../templates/scaffold.mjs <slug-kebab> "<Tên App>"`.
-   - [ ] Chạy `npm install` tại thư mục app.
-   - [ ] Cài đặt shadcn/ui bằng lệnh `npx shadcn init` (chọn cấu hình chuẩn CSS và tailwind).
-   - [ ] Tạo tài nguyên Cloudflare: 2 D1 databases (`platform` & `customer`) và 1 R2 bucket (`files`).
-   - [ ] Cập nhật ID tài nguyên vào `<App>/wrangler.toml` và `<App>/wrangler.staging.toml`.
-   - [ ] Tạo file `.env.local` chứa các secret local và xác minh nó nằm trong `.gitignore`.
-5. **Build**:
-   - [ ] Code backend Hono (xử lý routing, auth, permission checking, audit logging).
-   - [ ] Viết migration SQL khởi tạo DB dưới `migrations/platform/` và `migrations/customer/`.
-   - [ ] Code frontend: Thiết kế AppShell desktop (sidebar thu gọn) & BottomNav mobile có nút FAB nhô cao `h-14 w-14` nằm chính tâm (sử dụng margin âm `-mt-8` và bọc 2 bên bằng flex-1).
-   - [ ] Code các trang chính (Login, Dashboard, Data table, FormDrawer full-screen mobile/right drawer desktop, Settings).
-   - [ ] Sử dụng skeleton loader thay thế cho spinner tròn khi tải trang.
-   - [ ] Viết seed script dữ liệu mẫu đúng ngành (bản ghi đánh dấu `is_demo`, tạo/xóa 1 nút theo `polish-contract.md`).
-6. **Verify & QA**:
-   - [ ] Chạy `npm run verify` kiểm tra cục bộ (Typecheck, Build, Secret-scan, Dep-audit).
-   - [ ] Thực hiện test thực tế trên trình duyệt bằng tài khoản phân quyền thấp để đảm bảo bị chặn đúng ở cả UI và API.
-   - [ ] Viết unit test cho hàm logic phụ trợ và integration test kiểm tra route bảo mật.
-7. **Tài liệu & Release**:
-   - [ ] Cập nhật/Tạo mới các tài liệu: `AI_PROJECT_CONTEXT.md`, `PROJECT_STRUCTURE.md`, `README.md`, `changelog.md`.
-   - [ ] Khởi tạo repo git cục bộ: `git init -b main` (xin xác nhận nếu là app khách thật).
-   - [ ] Commit đầu tiên: `git add -A && git commit -m "chore: scaffold và kích hoạt cổng chặn"`.
-   - [ ] Push lên Github, mở PR và cấu hình Branch Protection cho nhánh `main`.
-
-### LUỒNG B: Thêm Tính Năng Lớn (Major Feature / New Module)
-1. **Intake & BRD**:
-   - [ ] Chốt yêu cầu chi tiết về tính năng mới cùng user.
-   - [ ] Tạo hoặc cập nhật file BRD riêng cho tính năng đó (nêu rõ luồng nghiệp vụ & ma trận phân quyền).
-2. **Thiết kế**:
-   - [ ] Thiết kế các API routes mới và cấu trúc bảng/cột mới (viết file migration SQL tiếp theo).
-   - [ ] Thiết kế UI/UX trên mobile (hiển thị dạng card thay vì bẻ dọc bảng, form nhập liệu toàn màn hình).
-3. **Build**:
-   - [ ] Chạy migration D1 cục bộ.
-   - [ ] Code API backend và middleware phân quyền tương ứng.
-   - [ ] Code frontend (shadcn components, TanStack Table, React Hook Form + Zod validation).
-   - [ ] Lazy load các thư viện nặng (>100KB) như `xlsx`, `jsqr` bằng dynamic import.
-4. **Verify & QA**:
-   - [ ] Chạy `npm run verify` để chắc chắn không phát sinh lỗi typecheck, build hay lộ secrets.
-   - [ ] Thực hiện smoke test thủ công các trường hợp thành công, thất bại, và bị chặn quyền.
-   - [ ] Bổ sung các test case tự động bao phủ logic mới.
-5. **Tài liệu & PR**:
-   - [ ] Ghi nhận thay đổi vào `changelog.md` (ghi rõ phiên bản, ngày, mô tả thêm/sửa/xóa rõ ràng cho người dùng).
-   - [ ] Cập nhật `AI_PROJECT_CONTEXT.md` về trạng thái mới.
-   - [ ] Đẩy code lên nhánh phụ, mở PR và dán checklist Definition of Done (DoD).
-
-### LUỒNG C: Thêm/Sửa Tính Năng Nhỏ hoặc Sửa Lỗi (Minor Feature / Bugfix)
-1. **Intake**:
-   - [ ] Đọc logs hoặc phân tích mô tả lỗi/yêu cầu nhỏ của user.
-   - [ ] Định vị file code và nguyên nhân gốc rễ gây lỗi.
-2. **Build**:
-   - [ ] Sửa đổi mã nguồn tối giản nhất có thể để tránh tạo ra phản ứng phụ (side effects).
-   - [ ] Giữ nguyên cấu trúc/chuẩn UI có sẵn (không tự chế style, icon hay component).
-3. **Verify**:
-   - [ ] Chạy `npm run verify` ở local để đảm bảo typecheck, build và quét secret đều PASS.
-   - [ ] Tự kiểm tra xem lỗi đã được khắc phục hoàn toàn trên trình duyệt chưa.
-4. **Tài liệu & PR**:
-   - [ ] Cập nhật 1 dòng ngắn mô tả việc sửa lỗi vào `changelog.md`.
-   - [ ] Đẩy code lên nhánh fix, mở PR và chờ CI xanh để merge.
-
-### LUỒNG D: Sửa Lỗi Khẩn Cấp (Hotfix)
-1. **Xác định lỗi**:
-   - [ ] Đọc log production hoặc kiểm tra `/api/health` để tìm vị trí lỗi nghiêm trọng gây sập app hoặc lỗi bảo mật.
-2. **Sửa đổi & Verify**:
-   - [ ] Thực hiện sửa đổi nhanh và an toàn trực tiếp trên nhánh hotfix tách từ production.
-   - [ ] Chạy `npm run verify` tại local để đảm bảo không lỗi cú pháp/typecheck.
-3. **Smoke Test**:
-   - [ ] Deploy lên môi trường Staging (chạy lệnh deploy của app, ví dụ `npm run deploy:staging`).
-   - [ ] Chạy nhanh smoke test: Đăng nhập -> Thử luồng chính bị lỗi -> Kiểm tra trạng thái `/api/health`.
-4. **Release & Merge**:
-   - [ ] Sao lưu database (`npm run db:backup:remote`) trước khi áp dụng hotfix lên Production.
-   - [ ] Deploy lên Production và thực hiện smoke test ngay lập tức.
-   - [ ] Merge ngược lại vào `main`, tạo tag phiên bản mới và ghi nhận ngắn gọn vào `changelog.md`.
-
----
+Xác định luồng (A: app mới / B: tính năng lớn / C: nhỏ-bugfix / D: hotfix) rồi mở `references/flow-checklists.md` — chép checklist của luồng vào PHASE_TRACKER và đi đủ từng ô. Luồng C/D được rút gọn pha, nhưng verify + tài liệu KHÔNG BAO GIỜ rút.
 
 ## Nguyên tắc chống lệch chuẩn
-- **Bắt buộc tuân thủ Gated Process (Không tự ý chuyển pha)**: Tuyệt đối không tự ý nhảy sang bước tiếp theo (đặc biệt là scaffold hoặc viết code trong file) khi chưa hoàn thành bước trước và chưa nhận được sự đồng ý rõ ràng từ user trong cuộc hội thoại (bằng chữ "Duyệt", "Đồng ý", "Proceed", hoặc tương đương). Nếu vi phạm, các dòng code tự sinh sẽ bị coi là vô hiệu và phải viết lại.
-- **Không tự chế** thứ đã có: component (shadcn), bảng (TanStack), form (RHF), gate (verify.mjs), CI (templates). Thiếu thì lấy từ `templates/`/registry, không viết tay bản khác.
-- **Không để nợ tài liệu/test.** Docs cập nhật cùng lượt; test thiếu thì ghi rõ ở PR là món nợ có kế hoạch, không im lặng.
-- **Rule không ví dụ là rule chưa xong.** Mọi rule mới thêm vào contract phải kèm ít nhất 1 ví dụ cụ thể (đúng/sai hoặc điền sẵn) — để AI nào đọc cũng học được, không cần đoán ý.
-- Mọi dẫn chiếu file trong skill này là nguồn thẩm quyền — nếu skill và file thật lệch nhau, **tin file thật** (đọc lại), rồi báo user cập nhật skill.
-- **Tu chính skill này**: theo hiến chương `C:\AppWeb\.claude\skills\CANON.md` — sửa bản chuẩn ở đây trước, chạy `node scripts/check-canon.mjs` để đồng bộ/kiểm con trỏ, rồi commit vào repo canon `C:\AppWeb`.
+- **Gated Process — không tự chuyển pha**: chưa xong pha + chưa được user duyệt rõ ràng ("Duyệt", "Đồng ý", "Proceed"…) thì không scaffold/không code. Vi phạm → code tự sinh coi như vô hiệu, viết lại. (Hỏi ÍT nhưng hỏi ĐÚNG CHỖ: gom câu hỏi về cổng — xem Kỷ luật thi hành #2.)
+- **Không tự chế** thứ đã có: component (shadcn), bảng (TanStack), form (RHF), gate (verify.mjs), CI (templates). Thiếu thì lấy từ `templates/`/registry.
+- **Không để nợ tài liệu/test.** Docs cập nhật cùng lượt; test thiếu → ghi rõ ở PR là món nợ có kế hoạch.
+- **Rule không ví dụ là rule chưa xong.** Rule mới thêm vào contract phải kèm ≥1 ví dụ cụ thể.
+- Mọi dẫn chiếu file trong skill là nguồn thẩm quyền — skill và file thật lệch nhau → **tin file thật**, báo user cập nhật skill.
+- **Tu chính skill này**: theo hiến chương `C:\AppWeb\.claude\skills\CANON.md` — sửa bản chuẩn trước, chạy `node scripts/check-canon.mjs` đồng bộ con trỏ, commit vào repo canon `C:\AppWeb`.

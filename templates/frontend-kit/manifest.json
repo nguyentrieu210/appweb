@@ -33,13 +33,13 @@
   "allowedPerAppVariation": [
     "app name",
     "logo or icon",
-    "primary color tokens",
     "business entities",
     "field definitions",
     "workflow states and actions",
     "role permission matrix"
   ],
   "forbiddenPerAppVariation": [
+    "primary/secondary/accent color tokens (shared KeToan/Toka palette — new shared apps do not change colors; only isolated-tier apps may rebrand)",
     "sidebar collapse behavior",
     "Ctrl+K command palette pattern",
     "bottom nav and FAB structure",

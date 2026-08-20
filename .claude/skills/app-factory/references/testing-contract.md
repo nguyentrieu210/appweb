@@ -31,6 +31,9 @@ Từ mỗi dòng ledger sinh tối thiểu:
 
 - Mỗi luồng chính 1 kịch bản browser: đăng nhập → tạo bản ghi qua FAB (mobile 390px) và qua nút desktop → thấy trong bảng → mở 3 cột → action trạng thái → toast đúng câu.
 - Ví dụ (app spa): đặt lịch trùng giờ KTV → thấy cảnh báo đụng ca ngay khi chọn giờ, không phải sau khi submit.
+- **Kanban (nếu app có, BẮT BUỘC test trên browser thật)**: kéo 1 thẻ sang cột khác → PHẢI thấy dialog chip-lý-do bật lên TRƯỚC KHI thẻ đổi cột; bấm 1 chip → thẻ mới đổi cột + audit log có dòng mới kèm lý do; hủy dialog → thẻ trả về cột cũ, status không đổi. Test riêng bước lùi/hủy/từ chối (vd `lost`, `cancelled`) → xác nhận PHẢI chọn chip lý do mới lưu được, không cho bỏ trống. Test cả board tần suất cao (vd bếp/KDS) — dialog vẫn phải xuất hiện, không có ngoại lệ "bỏ qua vì nhanh".
+- **AI touchpoint (nếu form/bảng có, BẮT BUỘC test trên browser thật)**: mở đúng form/bảng đã kê trong BRD mục Tích hợp AI → điểm AI phải RENDER ra màn hình đúng vị trí (không chỉ tồn tại trong code); bấm thử → nhận output đánh dấu là bản nháp (nền nhạt/icon ✨), KHÔNG tự ghi DB/tự gửi cho tới khi người dùng chạm vào xác nhận.
+- **Lịch sử/vòng đời (nếu entity có, BẮT BUỘC test trên browser thật)**: mở Detail page 1 bản ghi đã qua ít nhất 1 lần đổi trạng thái (từ test Kanban ở trên) → tab/khối Lịch sử phải hiện đúng mốc trạng thái kèm lý do đã chọn, theo thứ tự thời gian mới nhất trên cùng.
 - Chụp screenshot 390/412/768/1280 mỗi màn chính (Cổng 6) — soi bằng bảng autofix.
 
 ## 4. Quy ước

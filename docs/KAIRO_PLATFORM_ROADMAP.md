@@ -4,7 +4,7 @@
 > **QUYẾT ĐỊNH 2026-07-10 — "bỏ ERPNext, build cái của mình đúng stack":** hướng frontend-trên-ERPNext (C:\Kairo, VPS erp.kairo.vn) khai tử;
 > "ERPNext + MISA" chỉ còn là CHUẨN THAM CHIẾU nghiệp vụ (FE-spec.md cũ tại C:\Kairo\<module>\ dùng để đối chiếu scope khi viết BRD).
 > Mọi phân hệ build MỚI 100% trên stack AppWeb (React + Hono + D1/R2), bán qua PlatformAdmin.
-> Mỗi phân hệ = 1 app AppWeb (single-tenant/khách) đi đủ 7 PHA app-factory; bán qua PlatformAdmin
+> Mỗi phân hệ = 1 app AppWeb đi đủ 7 PHA app-factory; bán qua PlatformAdmin. **Mô hình đa khách (ADR-001 rev2, 2026-07-12): database-per-KHÁCH — mỗi khách 1 D1, mọi app cắm chung qua D1 REST, app = Worker dùng chung (THAY "single-tenant/khách" cũ).**
 > (kairo.vn landing — catalog động `app_catalog.is_public`). Cập nhật file này MỖI KHI đổi trạng thái.
 
 | # | Phân hệ | App / slug | Trạng thái | Ghi chú |
@@ -20,6 +20,7 @@
 | 8 | Cổng nhân viên + Văn phòng số | VanPhong `vanphong` | 🔒 **CLAIMED 2026-07-10 — session riêng đang build tại `C:\AppWeb\VanPhong` (nhánh `feat/build-v1`)**: PHA 1–3 XONG (RESEARCH 27 nguồn + BRD 360° + FIELD_LEDGER + TECHNICAL_DESIGN), scaffold từ khung NhanSu (giữ kit KeToan) + D1/R2 prod+staging đã tạo, đang build 5 module MVP; các session khác KHÔNG đụng | ESS 1 login mọi CBNV: văn thư NĐ30 (sổ in được), phòng họp chống trùng tầng DB, xe công lệnh TT107, trình ký ủy quyền/leo thang, ticket SLA 2 đồng hồ, đề xuất động; module bật/tắt theo đơn vị |
 | 9 | Hub launcher (màn AMIS) | Kairo Desk = Portal nâng cấp (PlatformAdmin 0.5.0) | ✅ **LIVE PROD https://id.kairo.vn (2026-07-10)** — full desk MỌI nhân viên: 1 login → tile app được cấp → SSO Ed25519 120s single-use vào thẳng app; owner tự quản nhân viên (mời/khóa/reset MK) + cấp-thu app 2 mức; auto-provision role thấp nhất. QA 51/51 platform + 15/15 KeToan + staging 9/9 + **E2E PROD cổng→demo.gpcds.site PASS (replay 401)**; demo tenant chạy KeToan 0.44; mật khẩu portal owner demo: `.tenants-secrets.local.md` | id.gpcds.site giữ tương thích; gốc "/" tự về /portal; SanXuatNhua nhúng SSO khi lên prod; provisioning cần bổ sung: TỰ TẠO portal owner cho tenant mới (demo phải seed tay) |
 | 10 | Phòng khám ĐẦY ĐỦ nghiệp vụ | nâng GiaoViecPhongKham (nhánh feat/enterprise-v2) hoặc app mới `phong-kham` | 🕐 hàng đợi — user phản ánh 2026-07-10: tile "Phòng khám" chưa có nghiệp vụ khám (đã sửa label landing thành "Giao việc phòng khám" cho trung thực) | Cần: bệnh nhân, lịch hẹn, dịch vụ/liệu trình, hồ sơ điều trị + ảnh trước-sau, thu ngân, tồn vật tư — research PHA 1 khi có slot |
+| 11 | Quy trình (BPM/BPMS) | QuanLyQuyTrinh `quy-tri` | ✅ **LIVE PROD https://vanhieu.kairo.vn (2026-07-11)** + staging quanlyquytrinh-staging.trieu-nt93.workers.dev (redeploy 2026-07-11): Process Designer/Workplace/Reports/Public Form/System Admin. Registry đăng ký `app_catalog` (migration `0006_add_quanlyquytrinh_catalog.sql`, is_active=1/is_public=1) + tile landing `APP_META["quy-tri"]` — CHỜ apply migration remote + deploy PlatformAdmin để hiện thật trên kairo.vn | Còn: đổi mật khẩu admin thật, dọn data demo trước bàn giao khách, git init riêng app |
 
 ## Hạ tầng thương mại (control plane)
 - PlatformAdmin **LIVE**: kairo.vn + www (landing + đăng ký thật) · admin.kairo.vn (quản trị) · id.gpcds.site (portal khách). Staging: platform-admin-staging.trieu-nt93.workers.dev.

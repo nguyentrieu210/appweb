@@ -73,7 +73,7 @@ Bộ validate chuẩn VN — dùng chung MỘT chỗ (`shared/validation.ts`), c
 
 ## Trường liên kết kiểu ERPNext/Frappe
 
-Áp dụng cho field liên kết record khác: khách hàng, nhà cung cấp, phòng, sản phẩm, nhân sự, dịch vụ, hợp đồng, khu vực, người phụ trách.
+Áp dụng cho field liên kết record khác: khách hàng, nhà cung cấp, phòng, sản phẩm, nhân sự, dịch vụ, hợp đồng, khu vực, người phụ trách. **Riêng field liên kết tới "danh mục"** (Phòng ban, Chức vụ, Chi nhánh, Lớp học, Nhóm khách…) — LUÔN dùng cơ chế này, không có ngoại lệ "danh mục nhỏ thì select thường"; xem `master-data-contract.md` để biết cách nhận diện field nào là danh mục và bảng D1 phải dựng ra sao.
 
 Hành vi bắt buộc:
 

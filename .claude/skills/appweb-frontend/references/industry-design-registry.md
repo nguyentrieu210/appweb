@@ -1,10 +1,16 @@
 # Sổ thiết kế ngành (Industry Design Registry) — sổ cái
 
-> **Mục đích: khi build UI cho một ngành thì KHÔNG PHẢI ĐOÁN** — màu chủ đạo, logo, giọng chữ,
+> **⚠️ CẬP NHẬT 2026-07 — MÀU KHÔNG CÒN CHỌN THEO NGÀNH:** mọi app mới (tier `shared`) dùng **palette CHUNG
+> KeToan/Toka** (primary `#1B4DFF`, đủ light/dark — nguồn DUY NHẤT: `C:\AppWeb\templates\frontend-kit\rules\design-tokens-contract.md`
+> mục "Kairo shared palette"). Sổ này CHỈ CÒN quyết phần **được khác theo ngành**: **icon/logo, 4 tab BottomNav + FAB,
+> 4 card Dashboard, màn đặc thù, thuật ngữ, seed demo** — hai app khác nhau chỉ ở **icon + tên**, KHÔNG khác màu.
+> Dòng "Màu:" trong mỗi entry ngành = **LEGACY** (chỉ còn giá trị cho app tier `isolated` hoặc đã build trước 2026-07).
+>
+> **Mục đích: khi build UI cho một ngành thì KHÔNG PHẢI ĐOÁN** — icon/logo, giọng chữ,
 > 4 tab BottomNav + FAB, 4 card Dashboard, màn đặc thù, thuật ngữ, seed demo… đều tra ra ngay.
 > Đây là **nơi DUY NHẤT** ghi preset thiết kế theo ngành (luật "mỗi sự thật một nơi" — CANON §3.2).
 > Preset chỉ điền vào các **nút vặn được phép** của `C:\AppWeb\templates\frontend-kit\rules\design-tokens-contract.md`:
-> `primary`/`secondary`/`accent` + logo/icon + ảnh + nhãn chữ + cấu hình workflow. **Xương UI KHÔNG đổi**
+> logo/icon + ảnh + nhãn chữ + cấu hình workflow (**KHÔNG còn `primary`/`secondary`/`accent`** — màu dùng chung). **Xương UI KHÔNG đổi**
 > (shell, bảng, FormDrawer, spacing, radius, state block — theo contract sẵn có).
 
 ## 1. Tra cứu: ngành → file preset
@@ -29,7 +35,7 @@ nỗi đau phải xoáy, file khách thường đưa & soi gì) — dùng ở PH
 ```markdown
 ### <Tên ngành> (`slug`)
 - Cảm xúc đích: <3 từ — người dùng phải CẢM thấy gì khi mở app>
-- Màu: primary <hex + tên>, secondary <hex>, accent <hex>; nền <ấm/lạnh/trung tính>; dark-mode note; CẤM <màu kỵ + lý do>
+- Màu (⚠️ LEGACY — chỉ app `isolated`): primary <hex + tên>, secondary <hex>, accent <hex>; nền <ấm/lạnh/trung tính>; dark-mode note; CẤM <màu kỵ + lý do>. **App `shared` (mặc định) BỎ dòng này — dùng palette chung KeToan/Toka.**
 - Logo: <danh từ biểu tượng> + <khối chứa> + <màu>; phong cách phẳng 1–2 màu; CẤM <cliché/pháp lý nếu có>
 - Chữ & icon: <sans hình học/humanist/serif điểm nhấn>; icon outline 1.5px trừ khi ghi khác
 - BottomNav: <Tab1 · Tab2 · [FAB: hành động tạo nhanh #1 của ngành] · Tab3 · Tab4>
@@ -39,7 +45,10 @@ nỗi đau phải xoáy, file khách thường đưa & soi gì) — dùng ở PH
 - Demo seed: <data mẫu trông như thật: bao nhiêu bản ghi gì>
 ```
 
-## 3. Công thức màu (map vào token — làm đúng thứ tự, không nghĩ lại từ đầu)
+## 3. Công thức màu — ⚠️ LEGACY (chỉ áp cho app `isolated` hoặc build trước 2026-07)
+
+> App `shared` (mặc định — MỌI app mới) **KHÔNG dùng mục này**: màu lấy nguyên từ "Kairo shared palette"
+> (KeToan/Toka) trong `design-tokens-contract.md`. Mục dưới chỉ để bảo trì app cũ / app `isolated`.
 
 1. **`primary`** = màu cảm xúc ngành ở **mức đậm đạt AA với chữ trắng** (tương phản ≥ 4.5:1 — thực tế:
    dùng mức ~700 của thang Tailwind trở lên là an toàn). Primary dùng cho: nút chính, FAB, tab active,
@@ -85,7 +94,7 @@ nỗi đau phải xoáy, file khách thường đưa & soi gì) — dùng ở PH
 - `app-factory` PHA 3 (thiết kế UI) và `appweb-frontend` (mọi task UI app ngành): **tra sổ này TRƯỚC khi chọn màu/logo/tab** — có entry thì dùng nguyên, chưa có thì derive §5 rồi ghi sổ.
 - `kinh-doanh-app` Mảng A (đóng gói): instance demo + seed data lấy đúng dòng "Demo seed" của entry ngành.
 - Preset là **điểm khởi đầu chuẩn**, không phải xiềng — luật trọng tài khi xung đột:
-  1. **Màu/logo**: brand riêng của khách THẮNG preset (vẫn qua kiểm AA §3.5 + map vào token, không hardcode).
+  1. **Màu**: app `shared` (mặc định) dùng **palette chung KeToan/Toka** — KHÔNG đổi theo khách/ngành, kể cả khách có brand riêng (khách chỉ đổi được **logo/icon**, không đổi primary/neutral). Chỉ app `isolated` mới được brand màu riêng (qua kiểm AA §3.5 + map token, không hardcode).
   2. **Tab/FAB/dashboard card**: kết quả research THẮNG preset — nỗi đau #1 xếp hạng ở PHA 1 quyết màn hình
      chính và card đầu tiên (vd research phòng khám lộ công nợ ngầm là nỗi đau #1 → thêm/thay card "Công nợ
      bệnh nhân" dù entry không có). Lệch preset thì ghi 1 dòng trong BRD "lệch chuẩn ngành vì <bằng chứng>";

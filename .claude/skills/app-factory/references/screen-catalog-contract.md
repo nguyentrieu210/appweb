@@ -102,11 +102,28 @@ Khi cần xem sâu một record:
 
 - Header: tên/mã, badge trạng thái, action chính.
 - Summary fields.
-- Tabs/sections: Thông tin, Lịch sử/Audit, Tệp/Ảnh, Liên quan.
+- Tabs/sections: Thông tin, **Lịch sử** (khuôn chuẩn — xem mục Lịch sử & vòng đời entity bên dưới), Tệp/Ảnh, Liên quan.
 - Timeline trạng thái nếu entity có workflow.
 - Nút bước tiếp theo.
 
 Nếu record chỉ cần sửa nhanh, dùng drawer thay page.
+
+## Lịch sử & vòng đời entity (History & Lifecycle)
+
+**Bắt buộc** cho mọi entity nghiệp vụ chính có Detail page VÀ có trạng thái/giai đoạn — khách hàng, ứng viên, học viên/hội viên, sản phẩm, hợp đồng, deal, đơn hàng… Tab "Lịch sử" KHÔNG chỉ là audit log chay (ai sửa field gì, lúc nào) — phải kể được câu chuyện vòng đời bản ghi, gộp 3 nguồn vào 1 timeline theo thời gian, mới nhất trên cùng:
+
+1. **Mốc trạng thái/giai đoạn**: mỗi lần đổi status/stage (kể cả qua Kanban — kèm chip lý do + ghi chú theo luật mục Kanban/Pipeline), hiện dạng "14:32 20/07 — Nguyễn A chuyển từ `Đang tư vấn` → `Đã chốt` — Lý do: khách đồng ý báo giá".
+2. **Sự kiện nghiệp vụ gắn với bản ghi**: đơn hàng/hẹn/thanh toán/liên hệ (gọi điện, nhắn Zalo) — mỗi sự kiện 1 dòng, bấm vào mở đúng bản ghi gốc.
+3. **Audit trail field-level khi cần**: giá trị trước→sau của các field nhạy cảm (giá, hạn mức, phân công) — tái dùng dữ liệu từ mục Audit log, lọc theo bản ghi đang xem.
+
+**Ví dụ theo domain (đổi tên field/mốc theo ngành, giữ pattern):**
+
+- **Khách hàng (customer lifecycle)**: `Lead mới` → `Đang tư vấn` → `Đã chốt`/`Đã mất` → `Đang hoạt động` → `Có nguy cơ rời` → `Đã rời`. Kèm mọi lần liên hệ/mua hàng/thanh toán.
+- **Ứng viên (candidate/tuyển dụng)**: `Nộp hồ sơ` → `Sàng lọc` → `Phỏng vấn` → `Offer` → `Đã nhận việc`/`Từ chối` (lý do từ chối bắt buộc). Kèm CV/hồ sơ đính kèm, lịch phỏng vấn.
+- **Học viên/hội viên**: `Đăng ký` → `Đang học/Đang hoạt động` → `Hoàn thành`/`Nghỉ ngang` (lý do nghỉ). Kèm lịch sử điểm danh/thanh toán học phí.
+- **Sản phẩm**: ngày tạo → mỗi lần đổi giá (giá cũ→mới, người đổi) → ngừng bán (lý do).
+
+**Component**: dùng 1 component timeline chuẩn tái sử dụng across entity (không tự chế mỗi entity 1 kiểu khác nhau) — đặt ở tab "Lịch sử" trong Detail page, HOẶC ở cột phải của layout 3 cột (mục Layout 3 cột) khi không đủ chỗ cho tab riêng. Empty state khi bản ghi mới chưa có lịch sử: "Chưa có lịch sử — lịch sử sẽ xuất hiện khi có thay đổi đầu tiên."
 
 ## Settings
 
@@ -126,6 +143,21 @@ Nhóm chuẩn — đây là NƠI GOM mọi thứ các contract khác bắt phả
 - **Cá nhân**: hồ sơ, đổi mật khẩu, theme 3 chế độ, cỡ chữ, tắt âm/rung quét.
 
 Bắt buộc: ô tìm kiếm cài đặt (gõ "hóa đơn" ra mục in ấn + ngưỡng liên quan). Mobile: list + route con, không form khổng lồ. Mọi thay đổi Settings ghi audit (ai đổi ngưỡng nào, trước→sau).
+
+## Danh mục (Master Data) — BẮT BUỘC, luôn trên sidebar
+
+**Luật cứng — ƯU TIÊN HÀNG ĐẦU cho MỌI app**: mọi field "chọn 1 trong danh sách admin tự cấu hình được"
+(Phòng ban, Chức vụ, Chi nhánh, Lớp học, Nhóm khách, Nguồn khách, Loại/nhóm sản phẩm…) BẮT BUỘC có bảng
+D1 riêng + màn quản lý CRUD — không hardcode giá trị vào code/dropdown. Chi tiết đầy đủ (nhận diện field
+nào là danh mục, cấu trúc bảng, khai báo BRD): `master-data-contract.md`.
+
+- **Sidebar**: mục **"Danh mục"** RIÊNG, độc lập với Settings (khác nhóm "Nghiệp vụ & ngưỡng" — đó là
+  tham số/ngưỡng, không phải danh sách giá trị). Không được gộp chìm 2 tầng khiến khó tìm.
+- **Màn quản lý**: bảng phẳng (code, tên, mô tả, trạng thái, thứ tự) + Thêm/Sửa/Ẩn, kéo-thả đổi thứ tự
+  hiển thị; xóa cứng CHẶN nếu đã có bản ghi tham chiếu ("Đang dùng ở N bản ghi"). Không cần layout 3
+  cột trừ khi danh mục có cấu trúc cha-con phức tạp.
+- **Form dùng danh mục**: PHẢI là Link Field (mục Trường liên kết ERPNext ở `form-workflow-contract.md`)
+  có "+ Thêm mới" ngay tại chỗ — không dùng select cứng kể cả danh mục chỉ vài giá trị lúc demo.
 
 ## Nhập liệu / Import / Migrate
 
@@ -203,6 +235,10 @@ Checkout:
 
 ## POS / Staff order
 
+Nếu là POS quán ăn/cà phê/nhà hàng, **bắt buộc đọc thêm** `pos-fnb-contract.md` trước khi viết BRD/Field
+Ledger/code. Mục này chỉ định bố cục màn hình; contract dọc ngành mới là nguồn cho bàn, KDS đa trạm,
+modifier, recipe/tồn, ca–quỹ, tách/gộp/chuyển, server-price, webhook/offline và test nghiệp vụ.
+
 Desktop/tablet:
 
 - Layout 2 cột: menu/grid bên trái, đơn hiện tại bên phải 360-420px.
@@ -220,8 +256,8 @@ Mobile POS:
 Workflow order:
 
 - Draft/open -> confirmed -> preparing -> ready -> paid/completed hoặc cancelled.
-- Mỗi trạng thái có action inline rõ trong bảng đơn.
-- Hủy/void bắt buộc lý do.
+- Mỗi trạng thái có action inline rõ trong bảng đơn HOẶC view Kanban/KDS (bàn/bếp) — cả 2 cách đều đổi cùng 1 status.
+- **Mọi lần đổi trạng thái đơn — kể cả bàn/bếp tần suất cao — đi theo đúng luật dialog chip lý do ở mục Kanban/Pipeline** (không ngoại lệ cho POS): bước tiến thuận dùng chip nhanh kiểu "Bình thường"/"Hết nguyên liệu"/"Khách đổi ý" (bấm 1 chạm, không gõ chữ, mở/đóng dưới 1 giây); riêng hủy/void bắt buộc chọn chip lý do + có thể thêm ghi chú tự do.
 - Đơn đã paid không sửa item trực tiếp; dùng refund/adjustment nếu có.
 
 ## Đặt lịch / Appointment
@@ -265,9 +301,10 @@ Form:
 - **BẮT BUỘC** cho mọi dữ liệu chảy tuần tự qua giai đoạn: **khách hàng/lead (CRM pipeline)**, **công đoạn sản xuất/gia công**, đơn hàng chế biến-giao, việc giao nhân viên, deal/hợp đồng. Nếu entity có cột `status` dạng tiến trình (không phải chỉ on/off) thì phải có view kanban.
 - Cột = giai đoạn; thẻ hiện thông tin quyết định (tên, giá trị tiền, hạn, người phụ trách, tuổi thẻ — quá hạn đổi màu).
 - Kéo-thả đổi giai đoạn = đổi status thật (ghi audit log ai-lúc nào-từ đâu-sang đâu); chuyển lùi/nhảy cóc bị chặn theo luật nghiệp vụ (vd QC fail mới được quay lại).
+- **Luật cứng, KHÔNG NGOẠI LỆ — kể cả board vận hành tần suất cao (bếp/bàn F&B, giao việc lặp)**: mọi lần đổi giai đoạn (kéo-thả HOẶC action sheet mobile HOẶC nút inline trong bảng) bắt buộc mở dialog xác nhận nhỏ trước khi commit; không có "kéo xong là xong" im lặng. Để không làm chậm board tần suất cao, dialog mặc định dạng **chip bấm nhanh** (không bắt gõ chữ — vd "Bình thường"/"Khách đổi ý"/"Hết nguyên liệu"/"Đối tác trễ hẹn", danh sách chip gợi ý theo giai đoạn đích) + 1 ô **ghi chú tự do** (optional, không bắt buộc gõ). Riêng bước LÙI/HỦY/TỪ CHỐI (vd `lost`, `cancelled`, `rejected`, QC fail) bắt buộc chọn 1 chip lý do, không được bỏ trống. Dialog có nút **"AI gợi ý lý do"** điền nháp theo ngữ cảnh thẻ (nguồn, tuổi thẻ, giá trị, lịch sử tương tác) — người dùng vẫn phải xác nhận/chạm vào trước khi lưu, đúng luật "output AI là bản nháp" ở mục Tích hợp AI. Lý do (chip) + ghi chú lưu CÙNG transaction với audit log, hiện lại trong khối Lịch sử của bản ghi (mục Lịch sử & vòng đời entity); hủy dialog → thẻ trả lại cột cũ, không đổi status. Mục tiêu UX: dialog mở/đóng dưới 1 giây bằng chip, không rơi vào việc gõ chữ trừ khi người dùng chủ động muốn ghi thêm.
 - Đầu mỗi cột: đếm số thẻ + tổng giá trị (tiền/số lượng) của cột.
 - Luôn có toggle **Bảng ↔ Kanban** dùng chung bộ lọc/tìm kiếm; kanban không thay thế bảng.
-- Mobile: không kéo-thả — bấm thẻ mở action sheet "Chuyển sang giai đoạn…".
+- Mobile: không kéo-thả — bấm thẻ mở action sheet "Chuyển sang giai đoạn…" → cùng dialog chip lý do + ghi chú như trên.
 
 ## Tích hợp AI trong app
 
@@ -295,6 +332,8 @@ Hai chỉ tiêu cứng, BRD phải kê bảng chứng minh:
 | Đơn hàng | Gợi ý sản phẩm theo lịch sử mua của khách đang chọn |
 | Tin nhắn/nhắc nợ/nhắc lịch | AI soạn nháp theo template + ngữ cảnh khách (nợ bao nhiêu, hẹn khi nào) — người bấm gửi |
 | Giao việc | Gợi ý người nhận phù hợp (đang ít việc, đúng kỹ năng/ca) |
+| Hồ sơ ứng viên (tuyển dụng) | Nút "Điền từ CV": upload PDF/ảnh CV → parse họ tên/SĐT/email/học vấn/kinh nghiệm/kỹ năng → prefill form ứng viên (bản nháp); cảnh báo ứng viên trùng (SĐT/email/tên gần giống) |
+| Tin tuyển dụng (JD) | Nút "AI viết mô tả công việc": nhập vị trí + yêu cầu chính + mức lương → AI sinh JD đầy đủ (mô tả công việc, yêu cầu, quyền lợi) theo giọng văn công ty — bản nháp, người tuyển dụng sửa/đăng |
 | Mọi ô mô tả/ghi chú dài | Nút "Viết giúp" / "Tóm tắt lại" |
 
 ### AI trong BẢNG — danh mục điểm đặt cụ thể (chọn theo bảng app có)
